@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!-- Balance the Budget | Revision: 2026-12-18 19:29 UTC
+     Recent updates:
+     - Single "Share Plan" button & active preset toggle-off deselection
+     - Title Case headings/options & mobile typography (Download Card hidden on mobile; "Search Options" placeholder)
+     - Symmetric cross-tab contradiction locks (ctc/l_ctc, ss5/SS cuts, l_mcd/Medicaid, cfa/pell2, item0/l_salt/l_saltp)
+     - Live overlap/interaction warnings (l_def/defx, item15/l_salt/l_saltp, l_rates/brk/top4, l_std/l_amt) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -562,6 +568,8 @@ function conflictInfo(o){
  if(SS_CUTS.includes(id)&&S.ss5)return {block:true,msg:"Disabled while \"Raise Social Security Benefits 5% Across the Board\" is selected."};
  if(id==="l_mcd"&&(S.mcap||S.fmap))return {block:true,msg:"Disabled while new federal Medicaid cuts are selected."};
  if((id==="mcap"||id==="fmap")&&S.l_mcd)return {block:true,msg:"Disabled while \"Reverse the Law's Medicaid and ACA Cuts\" is selected."};
+ if((id==="l_salt"||id==="l_saltp")&&S.item0)return {block:true,msg:"Disabled while \"Eliminate Itemized Deductions\" is selected."};
+ if(id==="item0"&&(S.l_salt||S.l_saltp))return {block:true,msg:S.l_saltp?"Disabled while \"Make the $40,000 SALT Cap Permanent\" is selected.":"Disabled while \"Repeal the SALT Cap Increase\" is selected."};
  // Duplicated / subsumed options (not double-counted)
  if(id==="bmt"&&wealthOn())return {block:false,msg:"Not counted while a wealth tax is set, since both hit the same people."};
  if(id==="pell2"&&S.cfa)return {block:true,msg:"Already included in \"Tuition-Free Public College (College for All Act),\" so disabled to avoid double-counting."};
@@ -574,6 +582,12 @@ function conflictInfo(o){
  if(id==="l_std"&&(S.item0||S.item15))return {block:false,msg:"Baseline note: Interacts with your itemized deduction changes, which were scored assuming the bigger standard deduction stays."};
  if(id==="l_amt"&&S.item0)return {block:false,msg:"Overlap note: Eliminating itemized deductions overlaps with undoing the 2025 itemized deduction changes."};
  if(id==="item0"&&S.l_amt)return {block:false,msg:"Overlap note: Overlaps with \"Undo the AMT and Itemized Deduction Changes.\""};
+ if((id==="l_salt"||id==="l_saltp")&&S.item15)return {block:false,msg:"Interaction note: Capping itemized deductions at 15% shrinks the revenue impact of changing the SALT cap."};
+ if(id==="item15"&&(S.l_salt||S.l_saltp))return {block:false,msg:"Interaction note: Changing the SALT cap alters the base affected by the 15% itemized deduction cap."};
+ if(id==="l_def"&&(S.defx||0)<0)return {block:false,msg:"Overlap note: Overlaps slightly (~1.5%) with your across-the-board defense cut, since the 2025 law's funding is already in the baseline."};
+ if(id==="l_def"&&(S.defx||0)>0)return {block:false,msg:"Contradiction note: Canceling the 2025 law's extra defense money pulls in the opposite direction of your defense budget increase."};
+ if(id==="defx"&&S.l_def&&(S.defx||0)<0)return {block:false,msg:"Overlap note: Overlaps slightly (~1.5%) with \"Cancel the Law's Extra Defense Money.\""};
+ if(id==="defx"&&S.l_def&&(S.defx||0)>0)return {block:false,msg:"Contradiction note: Raising defense across the board pulls in the opposite direction of \"Cancel the Law's Extra Defense Money.\""};
  return null;
 }
 function impact(o){
@@ -583,6 +597,7 @@ function impact(o){
   if(o.id==="l_ctc"&&S.l_ctc&&S.ctc)return 0;
   if(o.id==="ss5"&&S.ss5&&SS_CUTS.some(k=>S[k]))return 0;
   if(o.id==="l_mcd"&&S.l_mcd&&(S.mcap||S.fmap))return 0;
+  if((o.id==="l_salt"||o.id==="l_saltp")&&S[o.id]&&S.item0)return 0;
   if(o.fn)return S[o.id]?o.fn():0;
   if(o.type==="slider"){const v=S[o.id]!==undefined?S[o.id]:o.def;let x=(v-o.def)*o.per; if(o.neg)x=-x; return x;}
   return S[o.id]?o.b:0;

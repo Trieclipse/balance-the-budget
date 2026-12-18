@@ -37,19 +37,21 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
 .serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
 .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none}
 .theme-btn:hover{border-color:var(--gold);color:var(--ink)}
+.hdr-in{max-width:1180px;margin:0 auto;padding:32px 16px 18px}
+.hdr-lead{margin:0;max-width:760px;color:var(--muted);font-size:17px}
 </style>
 </head>
 <body>
 <header>
-<div style="max-width:1180px;margin:0 auto;padding:32px 16px 18px">
+<div class="hdr-in">
 <div class="hdr-top">
-<p style="margin:0;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:700">An interactive budget game · data through FY2026</p>
+<p style="margin:0;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:11.5px;font-weight:700">An interactive budget game · data through FY2026</p>
 <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
 </div>
 <h1 class="serif" style="margin:10px 0 8px;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:700">Balance the Budget</h1>
-<p style="margin:0;max-width:760px;color:var(--muted);font-size:17px">Washington spent <b style="color:var(--ink)">$7.40 trillion</b> in fiscal 2026 and collected <b style="color:var(--ink)">$5.40 trillion</b>, leaving a <b style="color:var(--red)">$1.99 trillion deficit</b>. On current law, CBO sees the yearly gap reaching about <b style="color:var(--ink)">$3.1 trillion by 2036</b>, with debt at 120% of the economy. Pick taxes and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $20 trillion of 10-year savings.</p>
+<p class="hdr-lead">Washington spent <b style="color:var(--ink)">$7.40 trillion</b> in fiscal 2026 and collected <b style="color:var(--ink)">$5.40 trillion</b>, leaving a <b style="color:var(--red)">$1.99 trillion deficit</b>. On current law, CBO sees the yearly gap reaching about <b style="color:var(--ink)">$3.1 trillion by 2036</b>, with debt at 120% of the economy. Pick taxes and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $20 trillion of 10-year savings.</p>
 </div>
 </header>
 
@@ -198,13 +200,41 @@ svg text{font-family:inherit}
 .foot{color:var(--muted);font-size:12.5px;padding:10px 0 50px}
 .foot a{color:var(--blue)}
 .noscript{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px}
+.tag.conflict{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+@media (max-width:600px){
+ .hdr-in{padding:20px 14px 14px}
+ .hdr-lead{font-size:15px;line-height:1.45}
+ header h1{font-size:clamp(26px,7vw,48px)!important}
+ .facts{gap:8px;margin:4px 0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fact{padding:10px 12px}
+ .fact .k{font-size:10.5px}
+ .fact .v{font-size:18px}
+ .fact .n{font-size:11px}
+ .panel{padding:13px}
+ .panel h2{font-size:17.5px}
+ .panel .sub{font-size:12.5px}
+ .opt{padding:9px 10px}
+ .opt-title{font-size:13.5px}
+ .opt-amt{font-size:12.5px}
+ .opt-desc{font-size:12px}
+ .opt-src{font-size:10.5px}
+ .tab{font-size:12px;padding:5px 10px}
+ .pill{font-size:11.5px;padding:4px 9px}
+ .btn{font-size:12px;padding:6px 10px}
+ .search{font-size:16px}
+ .ctr{padding:7px 10px}
+ .ctr .k{font-size:10px}
+ .ctr .v{font-size:16.5px}
+ .ctr .d{font-size:10.5px}
+ .meter-lbl{font-size:11.5px}
+}
 </style>
 
 <div class="shared-bar" id="sharedBar" role="status">
 <div class="shared-in">
 <div><b>Viewing a shared budget plan.</b> Explore the picks below, tweak any lever, or start from scratch.</div>
 <div class="shared-acts">
-<button class="btn" id="sharedReset" type="button">Reset to baseline</button>
+<button class="btn" id="sharedReset" type="button">Reset to Baseline</button>
 <button class="btn" id="sharedClose" type="button" aria-label="Dismiss banner">Dismiss</button>
 </div>
 </div>
@@ -214,7 +244,7 @@ svg text{font-family:inherit}
 
 <div class="charts">
 <div class="panel">
-<h2 class="serif">The 2036 budget, your way</h2>
+<h2 class="serif">The 2036 Budget, Your Way</h2>
 <p class="sub">Revenue vs. spending in 2036. The red sliver is the gap you still need to close.</p>
 <div class="stk-row"><div class="lbl">Revenue</div><div class="stack" id="stRev"></div><div class="tot" id="stRevT">$8.30T</div></div>
 <div class="stk-row"><div class="lbl">Spending</div><div class="stack" id="stSpe"></div><div class="tot" id="stSpeT">$11.40T</div></div>
@@ -222,23 +252,23 @@ svg text{font-family:inherit}
 <div class="gap" id="gapTxt"></div>
 </div>
 <div class="panel">
-<h2 class="serif">Debt held by the public, % of GDP</h2>
+<h2 class="serif">Debt Held by the Public (% of GDP)</h2>
 <p class="sub">Dashed line is CBO's current-law path. Solid is yours.</p>
 <svg id="debtChart" viewBox="0 0 600 250" width="100%" role="img" aria-label="Debt to GDP chart"></svg>
 </div>
 <div class="panel">
-<h2 class="serif">Yearly deficit, $ trillions</h2>
+<h2 class="serif">Yearly Deficit ($ Trillions)</h2>
 <p class="sub">Faded bars are the baseline. Bars below the line are surpluses.</p>
 <svg id="defChart" viewBox="0 0 600 220" width="100%" role="img" aria-label="Yearly deficit chart"></svg>
 </div>
 <div class="panel">
-<h2 class="serif">Who feels it? &amp; political odds</h2>
+<h2 class="serif">Who Feels It? &amp; Political Odds</h2>
 <p class="sub">Rough distributional burden (right, red) vs. net relief (left, green), plus congressional feasibility.</p>
 <div class="who-list" id="whoList"></div>
 <div class="pol-box" id="polBox"></div>
 </div>
 <div class="panel">
-<h2 class="serif">Your plan's mix</h2>
+<h2 class="serif">Your Plan's Mix</h2>
 <div class="mix" id="mix"></div>
 <div class="gap" id="mixTxt">Pick some options to see the split between new revenue and spending cuts.</div>
 <div style="height:10px"></div>
@@ -247,21 +277,20 @@ svg text{font-family:inherit}
 </div>
 
 <div class="panel policy">
-<h2 class="serif">Your policy menu</h2>
+<h2 class="serif">Your Policy Menu</h2>
 <p class="sub">Each figure is the 10-year effect on the deficit. Green lowers it, red raises it. Interest savings are added on top automatically.</p>
 <div class="tools">
 <input class="search" id="q" type="search" placeholder="Search options (e.g. carbon, Medicare)">
 <button class="btn" id="reset" type="button">Reset</button>
-<button class="btn" id="share" type="button">Copy link</button>
-<button class="btn" id="copySum" type="button">Copy summary</button>
-<button class="btn pri" id="dlCard" type="button">Download card</button>
+<button class="btn" id="share" type="button">Share Plan</button>
+<button class="btn pri" id="dlCard" type="button">Download Card</button>
 </div>
 <div class="strip">
-<div class="strip-lbl"><span>Load a preset plan</span><span style="font-weight:500;text-transform:none;letter-spacing:0">Starting points you can remix</span></div>
+<div class="strip-lbl"><span>Load a Preset Plan</span><span style="font-weight:500;text-transform:none;letter-spacing:0">Starting points you can remix</span></div>
 <div class="strip-btns" id="presets"></div>
 </div>
 <div class="strip">
-<div class="strip-lbl"><span>Challenge mode</span><span style="font-weight:500;text-transform:none;letter-spacing:0">Locks disallowed options</span></div>
+<div class="strip-lbl"><span>Challenge Mode</span><span style="font-weight:500;text-transform:none;letter-spacing:0">Locks disallowed options</span></div>
 <div class="strip-btns" id="challenges"></div>
 <div id="chStatus"></div>
 </div>
@@ -277,14 +306,14 @@ svg text{font-family:inherit}
 </style>
 <section class="wrap" aria-label="How this works and sources">
 <div class="panel" style="margin-bottom:16px">
-<h2 class="serif" style="margin-bottom:10px">How the math works</h2>
+<h2 class="serif" style="margin-bottom:10px">How the Math Works</h2>
 <div class="notes">
-<div><h3>The baseline</h3><p>FY2026 actuals come from Treasury's final Monthly Treasury Statement (Sept. 2026) and CBO's Nov. 2026 Monthly Budget Review ($5.40T revenue, $7.40T outlays, $1.99T deficit, debt at 100% of GDP). The 10-year path follows CBO's February 2026 outlook: about $24.4 trillion in deficits over 2027–2036, a $3.1 trillion deficit in 2036, and debt near 120% of GDP. The 2036 revenue and spending splits shown here are rounded approximations of that baseline.</p></div>
-<div><h3>The options</h3><p>Most estimates come directly from CBO's <i>Options for Reducing the Deficit: 2027 to 2036</i> (Dec. 2026), scored on the post-2025-law baseline, supplemented by CBO's Dec. 2024 compendium (via CRFB) for options not rescored in 2026. Options marked <span class="tag">rough</span> use Treasury, CBO cost estimates for past bills, or simple arithmetic on the baseline. Treat every number as a well-sourced ballpark, not an official legislative score.</p></div>
+<div><h3>The Baseline</h3><p>FY2026 actuals come from Treasury's final Monthly Treasury Statement (Sept. 2026) and CBO's Nov. 2026 Monthly Budget Review ($5.40T revenue, $7.40T outlays, $1.99T deficit, debt at 100% of GDP). The 10-year path follows CBO's February 2026 outlook: about $24.4 trillion in deficits over 2027–2036, a $3.1 trillion deficit in 2036, and debt near 120% of GDP. The 2036 revenue and spending splits shown here are rounded approximations of that baseline.</p></div>
+<div><h3>The Options</h3><p>Most estimates come directly from CBO's <i>Options for Reducing the Deficit: 2027 to 2036</i> (Dec. 2026), scored on the post-2025-law baseline, supplemented by CBO's Dec. 2024 compendium (via CRFB) for options not rescored in 2026. Options marked <span class="tag">Rough</span> use Treasury, CBO cost estimates for past bills, or simple arithmetic on the baseline. Treat every number as a well-sourced ballpark, not an official legislative score.</p></div>
 <div><h3>Simplifications</h3><p>Savings ramp up with the economy over 10 years. Each dollar of deficit reduction also cuts interest costs (about 3.6% a year on the lower debt). Options don't interact, so stacking overlapping ideas (say, two Medicare Advantage cuts) can double count, which is why some options are grouped so you can pick only one. Economic feedback is left out.</p></div>
-<div><h3>Who feels it &amp; political odds</h3><p>Distributional bars and passage odds are illustrative indicators, not CBO scores. Each option carries rough incidence weights across five groups (High earners, Middle class, Seniors, Corporations, Safety net &amp; public) and a political difficulty score (1–5), scaled by dollar size to highlight real-world trade-offs.</p></div>
-<div><h3>The wealth tax model</h3><p>Taxable wealth above each line comes from Forbes billionaire data ($8.2T across 938 households in Jan. 2026) and Saez and Zucman's tax bases, grown with Federal Reserve wealth data; the $10M and $100M lines are interpolated. Fortunes grow 4.5% a year before tax, and the tax itself slowly shrinks them. The avoidance slider is the big unknown, which is why expert estimates for the same plan differ by almost 2 to 1.</p></div>
-<div><h3>The new big ideas</h3><p>The 2025 tax law options use CBO's scores of the enacted law as tallied by CRFB (2025–34). The public option is scaled up from CBO's 2013 estimate. UBI and free college have no official scores, so they're straight arithmetic: people covered × dollars per person, raised with inflation.</p></div>
+<div><h3>Who Feels It &amp; Political Odds</h3><p>Distributional bars and passage odds are illustrative indicators, not CBO scores. Each option carries rough incidence weights across five groups (High earners, Middle class, Seniors, Corporations, Safety net &amp; public) and a political difficulty score (1–5), scaled by dollar size to highlight real-world trade-offs.</p></div>
+<div><h3>The Wealth Tax Model</h3><p>Taxable wealth above each line comes from Forbes billionaire data ($8.2T across 938 households in Jan. 2026) and Saez and Zucman's tax bases, grown with Federal Reserve wealth data; the $10M and $100M lines are interpolated. Fortunes grow 4.5% a year before tax, and the tax itself slowly shrinks them. The avoidance slider is the big unknown, which is why expert estimates for the same plan differ by almost 2 to 1.</p></div>
+<div><h3>The New Big Ideas</h3><p>The 2025 tax law options use CBO's scores of the enacted law as tallied by CRFB (2025–34). The public option is scaled up from CBO's 2013 estimate. UBI and free college have no official scores, so they're straight arithmetic: people covered × dollars per person, raised with inflation.</p></div>
 </div>
 </div>
 <p class="foot">Sources: U.S. Treasury Monthly Treasury Statement (FY2026); CBO, <i>The Budget and Economic Outlook: 2026 to 2036</i> (Feb. 2026) and <i>Monthly Budget Review: Summary for Fiscal Year 2026</i> (Nov. 2026); CBO, <i>Options for Reducing the Deficit: 2027 to 2036</i> (Dec. 2026) and 2024 compendium via CRFB; Treasury FY2025 Green Book; CBO cost estimates for past legislation. Tariff note: the Supreme Court ruled on Feb. 20, 2026 (<i>Learning Resources, Inc. v. Trump</i>) that IEEPA does not authorize tariffs; FY2026 customs receipts were about $173B after refunds.</p>
@@ -297,7 +326,7 @@ svg text{font-family:inherit}
 const themeBtn=document.getElementById("themeBtn");
 function applyTheme(t){if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme");
  const isDark=t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
- themeBtn.textContent=isDark?"Light mode":"Dark mode";}
+ themeBtn.textContent=isDark?"Light Mode":"Dark Mode";}
 try{applyTheme(localStorage.getItem("btb_theme"));}catch(e){applyTheme(null);}
 themeBtn.onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");
  const isDark=cur==="dark"||(!cur&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -310,15 +339,15 @@ const DEBT0=31900, GDP0=31600, GDP_G=0.04, RATE=0.036;
 const GDP=YEARS.map((y,i)=>GDP0*Math.pow(1+GDP_G,i+1));
 const R36={indiv:4400,payroll:2600,corp:500,customs:300,otherrev:500};
 const S36={ss:2800,medicare:2000,medicaid:1100,defense:1300,interest:2100,other:2100};
-const REV_META={indiv:["Income tax","var(--c1)"],payroll:["Payroll","var(--c2)"],corp:["Corporate","var(--c3)"],customs:["Tariffs","var(--c4)"],otherrev:["Other & new taxes","var(--c5)"]};
-const SPE_META={ss:["Social Security","var(--s1)"],medicare:["Medicare","var(--s2)"],medicaid:["Medicaid & ACA","var(--s4)"],defense:["Defense","var(--s5)"],interest:["Interest","var(--s3)"],other:["Everything else","var(--s6)"]};
+const REV_META={indiv:["Income Tax","var(--c1)"],payroll:["Payroll","var(--c2)"],corp:["Corporate","var(--c3)"],customs:["Tariffs","var(--c4)"],otherrev:["Other & New Taxes","var(--c5)"]};
+const SPE_META={ss:["Social Security","var(--s1)"],medicare:["Medicare","var(--s2)"],medicaid:["Medicaid & ACA","var(--s4)"],defense:["Defense","var(--s5)"],interest:["Interest","var(--s3)"],other:["Everything Else","var(--s6)"]};
 const W=(()=>{const a=YEARS.map((y,i)=>Math.pow(1.045,i));const s=a.reduce((x,y)=>x+y,0);return a.map(x=>x/s);})();
 
 // ---------- Categories & Sources ----------
 const CATS=[
  {k:"selected",n:"Selected"},
- {k:"indiv",n:"Income taxes"},{k:"payroll",n:"Payroll taxes"},{k:"corp",n:"Business taxes"},{k:"wealth",n:"Wealth tax"},{k:"newtax",n:"New taxes & tariffs"},{k:"law25",n:"2025 tax law"},
- {k:"ss",n:"Social Security"},{k:"health",n:"Medicare & Medicaid"},{k:"defense",n:"Defense"},{k:"other",n:"Other programs"},{k:"big",n:"Big ideas"},{k:"new",n:"Spend more / cut taxes"}];
+ {k:"indiv",n:"Income Taxes"},{k:"payroll",n:"Payroll Taxes"},{k:"corp",n:"Business Taxes"},{k:"wealth",n:"Wealth Tax"},{k:"newtax",n:"New Taxes & Tariffs"},{k:"law25",n:"2025 Tax Law"},
+ {k:"ss",n:"Social Security"},{k:"health",n:"Medicare & Medicaid"},{k:"defense",n:"Defense"},{k:"other",n:"Other Programs"},{k:"big",n:"Big Ideas"},{k:"new",n:"Spend More / Cut Taxes"}];
 const SRC_CBO="CBO, Options for Reducing the Deficit: 2027–2036 (Dec. 2026)";
 const SRC_CBO24="CBO, Options for Reducing the Deficit (2024, via CRFB)";
 const SRC_LAW="CBO via CRFB, enacted 2025 law (2025–34 estimate)";
@@ -343,123 +372,123 @@ function wealthOn(){const w=wState();return w.rate>0||w.sur>0;}
 // heat: 1-5 political difficulty score (higher = harder to pass Congress)
 const O=[
 // Income taxes
-{id:"brk",c:"indiv",side:"rev",k:"indiv",t:"Change every income tax bracket",d:"Moves all seven rates (10% to 37%) up or down together. Each point is roughly $1.2T over 10 years.",type:"slider",per:1200,min:-3,max:5,step:1,def:0,unit:"pts",who:{hi:.45,mid:.50,sen:.05},heat:5,midTax:1,src:SRC_CBO},
-{id:"top4",c:"indiv",side:"rev",k:"indiv",t:"Raise rates on the top four brackets (24% and up)",d:"Hits roughly the top quarter of earners. About $300B per point.",type:"slider",per:300,min:0,max:8,step:1,def:0,unit:"pts",who:{hi:.80,mid:.20},heat:3,src:SRC_CBO},
-{id:"sur",c:"indiv",side:"rev",k:"indiv",t:"Surtax on income above $100K single / $200K married",d:"A new flat add-on rate on high incomes. About $560B per point.",type:"slider",per:560,min:0,max:5,step:1,def:0,unit:"pts",who:{hi:.75,mid:.25},heat:3,src:SRC_CBO},
-{id:"cgd",c:"indiv",g:"basis",side:"rev",k:"indiv",t:"Tax capital gains at death",d:"Ends the 'step-up in basis' that lets unrealized gains escape income tax forever.",b:758,who:{hi:.85,sen:.15},heat:4,src:SRC_CBO},
-{id:"carry",c:"indiv",g:"basis",side:"rev",k:"indiv",t:"Carryover basis for inherited assets",d:"Heirs keep the original cost basis and pay tax when they sell. Milder than taxing at death.",b:280,who:{hi:.85,sen:.15},heat:3,src:SRC_CBO},
-{id:"cg2",c:"indiv",side:"rev",k:"indiv",t:"Raise capital gains and dividend rates 2 points",d:"Top rate goes from 20% to 22%.",b:129,who:{hi:.90,corp:.10},heat:2,src:SRC_CBO},
-{id:"cint",c:"indiv",side:"rev",k:"indiv",t:"Tax carried interest as ordinary income",d:"Taxes profit allocations like carried interest as ordinary compensation. CBO's Dec. 2026 score is much larger than older narrow estimates.",b:197,who:{hi:.95,corp:.05},heat:2,src:SRC_CBO},
-{id:"niit",c:"indiv",side:"rev",k:"indiv",t:"Apply the 3.8% investment tax to pass-through business income",d:"Closes a gap that lets active owners of S corporations and partnerships avoid both payroll and investment taxes.",b:342,who:{hi:.80,corp:.20},heat:3,src:SRC_CBO},
-{id:"item0",c:"indiv",g:"item",side:"rev",k:"indiv",t:"Eliminate itemized deductions",d:"No more deductions for mortgage interest, state and local taxes, or charity. Smaller post-2025 since the bigger standard deduction is now permanent.",b:1484,who:{hi:.65,mid:.35},heat:5,midTax:1,src:SRC_CBO},
-{id:"item15",c:"indiv",g:"item",side:"rev",k:"indiv",t:"Cap the value of itemized deductions at 15%",d:"High earners can still deduct, but each dollar saves at most 15 cents.",b:711,who:{hi:.85,mid:.15},heat:3,src:SRC_CBO},
-{id:"char2",c:"indiv",g:"item",side:"rev",k:"indiv",t:"Charitable deduction only above 2% of income",d:"Keeps the incentive for big gifts, trims small ones.",b:350,who:{hi:.70,mid:.20,net:.10},heat:2,src:SRC_CBO24},
-{id:"ehi50",c:"indiv",g:"ehi",side:"rev",k:"indiv",t:"Cap tax-free employer health insurance at median premium",d:"Premiums above the 50th percentile become taxable starting in 2028.",b:1206,who:{mid:.70,hi:.20,corp:.10},heat:5,midTax:1,src:SRC_CBO},
-{id:"ehi75",c:"indiv",g:"ehi",side:"rev",k:"indiv",t:"Cap tax-free employer health insurance at 75th percentile",d:"Only the most generous employer plans are affected.",b:677,who:{mid:.55,hi:.35,corp:.10},heat:4,midTax:1,src:SRC_CBO},
-{id:"hoh",c:"indiv",side:"rev",k:"indiv",t:"Eliminate head-of-household filing status",d:"Single parents would file as singles.",b:324,who:{mid:.60,net:.40},heat:4,midTax:1,src:SRC_CBO},
-{id:"bmt",c:"indiv",side:"rev",k:"indiv",t:"Billionaire minimum income tax (25%, including unrealized gains)",d:"Applies to households worth over $100M.",b:500,rough:1,who:{hi:1},heat:4,src:"Treasury FY2025 Green Book (~$500B)"},
-{id:"irs",c:"indiv",side:"rev",k:"indiv",t:"Restore IRS enforcement funding",d:"More audits of high-income filers. Net of the added cost.",b:100,rough:1,who:{hi:.70,corp:.30},heat:3,src:"CBO estimates of IRS funding (net)"},
+{id:"brk",c:"indiv",side:"rev",k:"indiv",t:"Change Every Income Tax Bracket",d:"Moves all seven rates (10% to 37%) up or down together. Each point is roughly $1.2T over 10 years.",type:"slider",per:1200,min:-3,max:5,step:1,def:0,unit:"pts",who:{hi:.45,mid:.50,sen:.05},heat:5,midTax:1,src:SRC_CBO},
+{id:"top4",c:"indiv",side:"rev",k:"indiv",t:"Raise Rates on the Top Four Brackets (24% and Up)",d:"Hits roughly the top quarter of earners. About $300B per point.",type:"slider",per:300,min:0,max:8,step:1,def:0,unit:"pts",who:{hi:.80,mid:.20},heat:3,src:SRC_CBO},
+{id:"sur",c:"indiv",side:"rev",k:"indiv",t:"Surtax on Income Above $100K Single / $200K Married",d:"A new flat add-on rate on high incomes. About $560B per point.",type:"slider",per:560,min:0,max:5,step:1,def:0,unit:"pts",who:{hi:.75,mid:.25},heat:3,src:SRC_CBO},
+{id:"cgd",c:"indiv",g:"basis",side:"rev",k:"indiv",t:"Tax Capital Gains at Death",d:"Ends the 'step-up in basis' that lets unrealized gains escape income tax forever.",b:758,who:{hi:.85,sen:.15},heat:4,src:SRC_CBO},
+{id:"carry",c:"indiv",g:"basis",side:"rev",k:"indiv",t:"Carryover Basis for Inherited Assets",d:"Heirs keep the original cost basis and pay tax when they sell. Milder than taxing at death.",b:280,who:{hi:.85,sen:.15},heat:3,src:SRC_CBO},
+{id:"cg2",c:"indiv",side:"rev",k:"indiv",t:"Raise Capital Gains and Dividend Rates 2 Points",d:"Top rate goes from 20% to 22%.",b:129,who:{hi:.90,corp:.10},heat:2,src:SRC_CBO},
+{id:"cint",c:"indiv",side:"rev",k:"indiv",t:"Tax Carried Interest as Ordinary Income",d:"Taxes profit allocations like carried interest as ordinary compensation. CBO's Dec. 2026 score is much larger than older narrow estimates.",b:197,who:{hi:.95,corp:.05},heat:2,src:SRC_CBO},
+{id:"niit",c:"indiv",side:"rev",k:"indiv",t:"Apply the 3.8% Investment Tax to Pass-Through Business Income",d:"Closes a gap that lets active owners of S corporations and partnerships avoid both payroll and investment taxes.",b:342,who:{hi:.80,corp:.20},heat:3,src:SRC_CBO},
+{id:"item0",c:"indiv",g:"item",side:"rev",k:"indiv",t:"Eliminate Itemized Deductions",d:"No more deductions for mortgage interest, state and local taxes, or charity. Smaller post-2025 since the bigger standard deduction is now permanent.",b:1484,who:{hi:.65,mid:.35},heat:5,midTax:1,src:SRC_CBO},
+{id:"item15",c:"indiv",g:"item",side:"rev",k:"indiv",t:"Cap the Value of Itemized Deductions at 15%",d:"High earners can still deduct, but each dollar saves at most 15 cents.",b:711,who:{hi:.85,mid:.15},heat:3,src:SRC_CBO},
+{id:"char2",c:"indiv",g:"item",side:"rev",k:"indiv",t:"Charitable Deduction Only Above 2% of Income",d:"Keeps the incentive for big gifts, trims small ones.",b:350,who:{hi:.70,mid:.20,net:.10},heat:2,src:SRC_CBO24},
+{id:"ehi50",c:"indiv",g:"ehi",side:"rev",k:"indiv",t:"Cap Tax-Free Employer Health Insurance at Median Premium",d:"Premiums above the 50th percentile become taxable starting in 2028.",b:1206,who:{mid:.70,hi:.20,corp:.10},heat:5,midTax:1,src:SRC_CBO},
+{id:"ehi75",c:"indiv",g:"ehi",side:"rev",k:"indiv",t:"Cap Tax-Free Employer Health Insurance at 75th Percentile",d:"Only the most generous employer plans are affected.",b:677,who:{mid:.55,hi:.35,corp:.10},heat:4,midTax:1,src:SRC_CBO},
+{id:"hoh",c:"indiv",side:"rev",k:"indiv",t:"Eliminate Head-of-Household Filing Status",d:"Single parents would file as singles.",b:324,who:{mid:.60,net:.40},heat:4,midTax:1,src:SRC_CBO},
+{id:"bmt",c:"indiv",side:"rev",k:"indiv",t:"Billionaire Minimum Income Tax (25%, Including Unrealized Gains)",d:"Applies to households worth over $100M.",b:500,rough:1,who:{hi:1},heat:4,src:"Treasury FY2025 Green Book (~$500B)"},
+{id:"irs",c:"indiv",side:"rev",k:"indiv",t:"Restore IRS Enforcement Funding",d:"More audits of high-income filers. Net of the added cost.",b:100,rough:1,who:{hi:.70,corp:.30},heat:3,src:"CBO estimates of IRS funding (net)"},
 // Payroll
-{id:"ss250",c:"payroll",g:"cap",side:"rev",k:"payroll",t:"Apply Social Security tax to all wages above the cap",d:"Taxes earnings above today's ~$192K cap with no extra benefits earned. Also delays Social Security's 2032 insolvency cliff by ~6 years.",b:1893,who:{hi:.90,corp:.10},heat:3,src:SRC_CBO},
-{id:"ss90",c:"payroll",g:"cap",side:"rev",k:"payroll",t:"Raise the taxable cap to cover 90% of wages",d:"Lifts the cap to roughly $330K, with higher benefits for those who pay.",b:800,who:{hi:.85,corp:.15},heat:2,src:SRC_CBO24},
-{id:"hi",c:"payroll",side:"rev",k:"payroll",t:"Raise the Medicare payroll tax",d:"Today 2.9%, split between worker and employer. About $135B per 0.1 point.",type:"slider",per:1350,min:0,max:1,step:0.1,def:0,unit:"pts",who:{mid:.55,hi:.25,corp:.20},heat:4,midTax:1,src:SRC_CBO24},
-{id:"pnew",c:"payroll",side:"rev",k:"payroll",t:"New payroll tax on all wages, no cap",d:"About $1.3T per point.",type:"slider",per:1300,min:0,max:3,step:0.5,def:0,unit:"pts",who:{mid:.55,hi:.25,corp:.20},heat:5,midTax:1,src:SRC_CBO},
+{id:"ss250",c:"payroll",g:"cap",side:"rev",k:"payroll",t:"Apply Social Security Tax to All Wages Above the Cap",d:"Taxes earnings above today's ~$192K cap with no extra benefits earned. Also delays Social Security's 2032 insolvency cliff by ~6 years.",b:1893,who:{hi:.90,corp:.10},heat:3,src:SRC_CBO},
+{id:"ss90",c:"payroll",g:"cap",side:"rev",k:"payroll",t:"Raise the Taxable Cap to Cover 90% of Wages",d:"Lifts the cap to roughly $330K, with higher benefits for those who pay.",b:800,who:{hi:.85,corp:.15},heat:2,src:SRC_CBO24},
+{id:"hi",c:"payroll",side:"rev",k:"payroll",t:"Raise the Medicare Payroll Tax",d:"Today 2.9%, split between worker and employer. About $135B per 0.1 point.",type:"slider",per:1350,min:0,max:1,step:0.1,def:0,unit:"pts",who:{mid:.55,hi:.25,corp:.20},heat:4,midTax:1,src:SRC_CBO24},
+{id:"pnew",c:"payroll",side:"rev",k:"payroll",t:"New Payroll Tax on All Wages, No Cap",d:"About $1.3T per point.",type:"slider",per:1300,min:0,max:3,step:0.5,def:0,unit:"pts",who:{mid:.55,hi:.25,corp:.20},heat:5,midTax:1,src:SRC_CBO},
 // Business
-{id:"corp",c:"corp",side:"rev",k:"corp",t:"Set the corporate tax rate",d:"Currently 21% (it was 35% before 2018). About $140B per point.",type:"slider",per:140,min:15,max:28,step:1,def:21,unit:"%",abs:1,who:{corp:.75,hi:.20,mid:.05},heat:3,src:SRC_CBO},
-{id:"glob",c:"corp",side:"rev",k:"corp",t:"Tax foreign profits more uniformly",d:"Raises the tax rate on foreign income of U.S. multinationals.",b:468,who:{corp:.85,hi:.15},heat:2,src:SRC_CBO},
-{id:"lifo",c:"corp",side:"rev",k:"corp",t:"Repeal LIFO inventory accounting",d:"A favorite of oil companies and retailers.",b:95,who:{corp:.90,mid:.10},heat:2,src:SRC_CBO},
-{id:"adv",c:"corp",side:"rev",k:"corp",t:"Spread half of ad costs over 10 years",d:"Companies deduct advertising more slowly.",b:180,who:{corp:1},heat:2,src:SRC_CBO24},
+{id:"corp",c:"corp",side:"rev",k:"corp",t:"Set the Corporate Tax Rate",d:"Currently 21% (it was 35% before 2018). About $140B per point.",type:"slider",per:140,min:15,max:28,step:1,def:21,unit:"%",abs:1,who:{corp:.75,hi:.20,mid:.05},heat:3,src:SRC_CBO},
+{id:"glob",c:"corp",side:"rev",k:"corp",t:"Tax Foreign Profits More Uniformly",d:"Raises the tax rate on foreign income of U.S. multinationals.",b:468,who:{corp:.85,hi:.15},heat:2,src:SRC_CBO},
+{id:"lifo",c:"corp",side:"rev",k:"corp",t:"Repeal LIFO Inventory Accounting",d:"A favorite of oil companies and retailers.",b:95,who:{corp:.90,mid:.10},heat:2,src:SRC_CBO},
+{id:"adv",c:"corp",side:"rev",k:"corp",t:"Spread Half of Ad Costs Over 10 Years",d:"Companies deduct advertising more slowly.",b:180,who:{corp:1},heat:2,src:SRC_CBO24},
 {id:"lihtc",c:"corp",side:"rev",k:"corp",t:"Repeal the Low-Income Housing Tax Credit",d:"The main federal subsidy for building affordable rentals.",b:95,who:{net:.60,corp:.40},heat:4,src:SRC_CBO},
 // New taxes & tariffs
-{id:"vat",c:"newtax",side:"rev",k:"otherrev",t:"Value-added tax (broad base)",d:"A national sales-style tax most rich countries use. About $700B per point.",type:"slider",per:700,min:0,max:10,step:1,def:0,unit:"%",who:{mid:.60,net:.25,hi:.15},heat:5,midTax:1,src:SRC_CBO},
-{id:"carb",c:"newtax",g:"carbon",side:"rev",k:"otherrev",t:"Carbon tax: $25/ton, rising 5% a year",d:"Prices greenhouse gas emissions. Raises energy costs.",b:981,who:{mid:.50,corp:.30,net:.20},heat:4,midTax:1,src:SRC_CBO},
-{id:"carbg",c:"newtax",g:"carbon",side:"rev",k:"otherrev",t:"Carbon tax: $25/ton, rising 5%, gasoline exempt",d:"Spares drivers at the pump.",b:689,who:{corp:.45,mid:.40,net:.15},heat:3,midTax:1,src:SRC_CBO},
-{id:"ftt",c:"newtax",side:"rev",k:"otherrev",t:"0.01% tax on financial transactions",d:"A penny per $100 of stock, bond and derivative trades.",b:340,who:{hi:.60,corp:.35,mid:.05},heat:3,src:SRC_CBO},
-{id:"gas",c:"newtax",side:"rev",k:"otherrev",t:"Raise the gas tax and index it to inflation",d:"The federal gas tax has been 18.4 cents since 1993.",b:284,who:{mid:.70,net:.20,corp:.10},heat:4,midTax:1,src:SRC_CBO},
-{id:"alc",c:"newtax",side:"rev",k:"otherrev",t:"Raise and standardize alcohol taxes",d:"Taxes beer, wine and spirits at the same rate per drink.",b:95,who:{mid:.75,net:.25},heat:3,midTax:1,src:SRC_CBO},
-{id:"tob",c:"newtax",side:"rev",k:"otherrev",t:"Raise tobacco taxes",d:"Also expected to reduce smoking.",b:50,who:{mid:.50,net:.50},heat:2,midTax:1,src:SRC_CBO},
-{id:"tar10",c:"newtax",side:"rev",k:"customs",t:"Congress enacts a 10% tariff on all imports",d:"After the Supreme Court struck down IEEPA tariffs in Feb. 2026, this would need a law. Paid mostly by US buyers; estimates vary.",b:1800,rough:1,who:{mid:.55,corp:.25,net:.20},heat:4,midTax:1,src:"Range of Tax Foundation / Yale Budget Lab estimates"},
-{id:"tar0",c:"newtax",side:"rev",k:"customs",t:"Roll back the remaining tariffs added since 2025",d:"Returns customs revenue to its pre-2025 level of roughly $80B a year.",b:-900,rough:1,who:{mid:.55,corp:.25,net:.20},heat:2,src:"Arithmetic on Treasury FY2026 customs receipts"},
+{id:"vat",c:"newtax",side:"rev",k:"otherrev",t:"Value-Added Tax (Broad Base)",d:"A national sales-style tax most rich countries use. About $700B per point.",type:"slider",per:700,min:0,max:10,step:1,def:0,unit:"%",who:{mid:.60,net:.25,hi:.15},heat:5,midTax:1,src:SRC_CBO},
+{id:"carb",c:"newtax",g:"carbon",side:"rev",k:"otherrev",t:"Carbon Tax: $25/Ton, Rising 5% a Year",d:"Prices greenhouse gas emissions. Raises energy costs.",b:981,who:{mid:.50,corp:.30,net:.20},heat:4,midTax:1,src:SRC_CBO},
+{id:"carbg",c:"newtax",g:"carbon",side:"rev",k:"otherrev",t:"Carbon Tax: $25/Ton, Rising 5%, Gasoline Exempt",d:"Spares drivers at the pump.",b:689,who:{corp:.45,mid:.40,net:.15},heat:3,midTax:1,src:SRC_CBO},
+{id:"ftt",c:"newtax",side:"rev",k:"otherrev",t:"0.01% Tax on Financial Transactions",d:"A penny per $100 of stock, bond and derivative trades.",b:340,who:{hi:.60,corp:.35,mid:.05},heat:3,src:SRC_CBO},
+{id:"gas",c:"newtax",side:"rev",k:"otherrev",t:"Raise the Gas Tax and Index It to Inflation",d:"The federal gas tax has been 18.4 cents since 1993.",b:284,who:{mid:.70,net:.20,corp:.10},heat:4,midTax:1,src:SRC_CBO},
+{id:"alc",c:"newtax",side:"rev",k:"otherrev",t:"Raise and Standardize Alcohol Taxes",d:"Taxes beer, wine and spirits at the same rate per drink.",b:95,who:{mid:.75,net:.25},heat:3,midTax:1,src:SRC_CBO},
+{id:"tob",c:"newtax",side:"rev",k:"otherrev",t:"Raise Tobacco Taxes",d:"Also expected to reduce smoking.",b:50,who:{mid:.50,net:.50},heat:2,midTax:1,src:SRC_CBO},
+{id:"tar10",c:"newtax",g:"tariff",side:"rev",k:"customs",t:"Congress Enacts a 10% Tariff on All Imports",d:"After the Supreme Court struck down IEEPA tariffs in Feb. 2026, this would need a law. Paid mostly by US buyers; estimates vary.",b:1800,rough:1,who:{mid:.55,corp:.25,net:.20},heat:4,midTax:1,src:"Range of Tax Foundation / Yale Budget Lab estimates"},
+{id:"tar0",c:"newtax",g:"tariff",side:"rev",k:"customs",t:"Roll Back Remaining Tariffs Added Since 2025",d:"Returns customs revenue to its pre-2025 level of roughly $80B a year.",b:-900,rough:1,who:{mid:.55,corp:.25,net:.20},heat:2,src:"Arithmetic on Treasury FY2026 customs receipts"},
 // Social Security
-{id:"cpi",c:"ss",side:"spend",k:"ss",t:"Use 'chained CPI' for Social Security raises",d:"A slightly slower inflation measure. Benefits grow a bit less each year.",b:230,who:{sen:.90,net:.10},heat:4,entCut:1,src:SRC_CBO},
-{id:"fra70",c:"ss",side:"spend",k:"ss",t:"Raise the full retirement age to 70",d:"Rises 2 months per year. Big long-run savings, small in the first decade.",b:127,who:{mid:.70,sen:.30},heat:5,entCut:1,src:SRC_CBO},
-{id:"pi50",c:"ss",g:"form",side:"spend",k:"ss",t:"Slow benefit growth for the top half of earners",d:"Phased in by 2030. Closes a large share of Social Security's 75-year shortfall.",b:212,who:{hi:.60,mid:.25,sen:.15},heat:3,entCut:1,src:SRC_CBO},
-{id:"pi30",c:"ss",g:"form",side:"spend",k:"ss",t:"Slow benefit growth for the top 30% of earners",d:"Phased in by 2034.",b:53,who:{hi:.80,sen:.20},heat:2,entCut:1,src:SRC_CBO},
-{id:"flat",c:"ss",g:"form",side:"spend",k:"ss",t:"Flat benefit at 150% of the poverty line",d:"Turns Social Security into an anti-poverty floor rather than wage replacement.",b:324,who:{sen:.55,mid:.35,hi:.10},heat:5,entCut:1,src:SRC_CBO},
-{id:"slg",c:"ss",side:"rev",k:"payroll",t:"Cover newly hired state and local workers",d:"About a quarter of these workers are outside Social Security today. Brings in payroll tax revenue.",b:158,who:{mid:.60,net:.40},heat:2,src:SRC_CBO},
-{id:"ssdi",c:"ss",side:"spend",k:"ss",t:"Tighten the recent-work test for disability",d:"Applicants must have worked 4 of the last 6 years.",b:59,who:{net:.85,mid:.15},heat:3,entCut:1,src:SRC_CBO},
+{id:"cpi",c:"ss",side:"spend",k:"ss",t:"Use 'Chained CPI' for Social Security Raises",d:"A slightly slower inflation measure. Benefits grow a bit less each year.",b:230,who:{sen:.90,net:.10},heat:4,entCut:1,src:SRC_CBO},
+{id:"fra70",c:"ss",side:"spend",k:"ss",t:"Raise the Full Retirement Age to 70",d:"Rises 2 months per year. Big long-run savings, small in the first decade.",b:127,who:{mid:.70,sen:.30},heat:5,entCut:1,src:SRC_CBO},
+{id:"pi50",c:"ss",g:"form",side:"spend",k:"ss",t:"Slow Benefit Growth for the Top Half of Earners",d:"Phased in by 2030. Closes a large share of Social Security's 75-year shortfall.",b:212,who:{hi:.60,mid:.25,sen:.15},heat:3,entCut:1,src:SRC_CBO},
+{id:"pi30",c:"ss",g:"form",side:"spend",k:"ss",t:"Slow Benefit Growth for the Top 30% of Earners",d:"Phased in by 2034.",b:53,who:{hi:.80,sen:.20},heat:2,entCut:1,src:SRC_CBO},
+{id:"flat",c:"ss",g:"form",side:"spend",k:"ss",t:"Flat Benefit at 150% of the Poverty Line",d:"Turns Social Security into an anti-poverty floor rather than wage replacement.",b:324,who:{sen:.55,mid:.35,hi:.10},heat:5,entCut:1,src:SRC_CBO},
+{id:"slg",c:"ss",side:"rev",k:"payroll",t:"Cover Newly Hired State and Local Workers",d:"About a quarter of these workers are outside Social Security today. Brings in payroll tax revenue.",b:158,who:{mid:.60,net:.40},heat:2,src:SRC_CBO},
+{id:"ssdi",c:"ss",side:"spend",k:"ss",t:"Tighten the Recent-Work Test for Disability",d:"Applicants must have worked 4 of the last 6 years.",b:59,who:{net:.85,mid:.15},heat:3,entCut:1,src:SRC_CBO},
 // Health
-{id:"ma10",c:"health",g:"ma",side:"spend",k:"medicare",t:"Cut Medicare Advantage benchmarks 10%",d:"Private Medicare plans get paid less per enrollee.",b:524,who:{sen:.55,corp:.45},heat:4,entCut:1,src:SRC_CBO},
-{id:"maup",c:"health",g:"ma",side:"spend",k:"medicare",t:"Crack down on Medicare Advantage 'upcoding'",d:"Raises the adjustment for plans that make patients look sicker on paper.",b:136,who:{corp:.80,sen:.20},heat:2,entCut:1,src:SRC_CBO},
-{id:"site",c:"health",side:"spend",k:"medicare",t:"Site-neutral payments",d:"Medicare pays the same for a service whether it's done in a hospital outpatient department or a doctor's office.",b:183,who:{corp:.85,sen:.15},heat:2,entCut:1,src:SRC_CBO},
-{id:"partb",c:"health",side:"spend",k:"medicare",t:"Raise Part B premiums from 25% to 35% of costs",d:"Seniors pay more for doctor coverage.",b:575,who:{sen:.95,hi:.05},heat:5,entCut:1,src:SRC_CBO},
-{id:"medig",c:"health",side:"spend",k:"medicare",t:"Limit Medigap first-dollar coverage",d:"Supplemental plans can't cover the first $850 of costs.",b:165,who:{sen:.90,corp:.10},heat:3,entCut:1,src:SRC_CBO24},
-{id:"gme",c:"health",side:"spend",k:"medicare",t:"Turn medical residency payments into a capped grant",d:"Replaces open-ended graduate medical education payments.",b:140,who:{corp:.65,net:.35},heat:2,entCut:1,src:SRC_CBO},
-{id:"340b",c:"health",side:"spend",k:"medicare",t:"Cut 340B hospital drug payments",d:"Pays 340B hospitals less for Part B drugs.",b:101,who:{corp:.60,net:.40},heat:3,entCut:1,src:SRC_CBO},
-{id:"bad",c:"health",side:"spend",k:"medicare",t:"End Medicare reimbursement of hospital bad debt",d:"",b:51,who:{corp:.75,net:.25},heat:2,entCut:1,src:SRC_CBO},
-{id:"mcap",c:"health",g:"mcd",side:"spend",k:"medicaid",t:"Per-person caps on federal Medicaid funding",d:"Comes on top of the roughly $1T in Medicaid cuts in the 2025 tax and spending law.",b:500,who:{net:.85,corp:.15},heat:5,src:SRC_CBO},
-{id:"fmap",c:"health",g:"mcd",side:"spend",k:"medicaid",t:"Lower the Medicaid matching floor from 50% to 40%",d:"Wealthier states get a smaller federal share.",b:530,who:{net:.70,mid:.30},heat:4,src:SRC_CBO},
+{id:"ma10",c:"health",g:"ma",side:"spend",k:"medicare",t:"Cut Medicare Advantage Benchmarks 10%",d:"Private Medicare plans get paid less per enrollee.",b:524,who:{sen:.55,corp:.45},heat:4,entCut:1,src:SRC_CBO},
+{id:"maup",c:"health",g:"ma",side:"spend",k:"medicare",t:"Crack Down on Medicare Advantage 'Upcoding'",d:"Raises the adjustment for plans that make patients look sicker on paper.",b:136,who:{corp:.80,sen:.20},heat:2,entCut:1,src:SRC_CBO},
+{id:"site",c:"health",side:"spend",k:"medicare",t:"Site-Neutral Payments",d:"Medicare pays the same for a service whether it's done in a hospital outpatient department or a doctor's office.",b:183,who:{corp:.85,sen:.15},heat:2,entCut:1,src:SRC_CBO},
+{id:"partb",c:"health",side:"spend",k:"medicare",t:"Raise Part B Premiums From 25% to 35% of Costs",d:"Seniors pay more for doctor coverage.",b:575,who:{sen:.95,hi:.05},heat:5,entCut:1,src:SRC_CBO},
+{id:"medig",c:"health",side:"spend",k:"medicare",t:"Limit Medigap First-Dollar Coverage",d:"Supplemental plans can't cover the first $850 of costs.",b:165,who:{sen:.90,corp:.10},heat:3,entCut:1,src:SRC_CBO24},
+{id:"gme",c:"health",side:"spend",k:"medicare",t:"Turn Medical Residency Payments Into a Capped Grant",d:"Replaces open-ended graduate medical education payments.",b:140,who:{corp:.65,net:.35},heat:2,entCut:1,src:SRC_CBO},
+{id:"340b",c:"health",side:"spend",k:"medicare",t:"Cut 340B Hospital Drug Payments",d:"Pays 340B hospitals less for Part B drugs.",b:101,who:{corp:.60,net:.40},heat:3,entCut:1,src:SRC_CBO},
+{id:"bad",c:"health",side:"spend",k:"medicare",t:"End Medicare Reimbursement of Hospital Bad Debt",d:"",b:51,who:{corp:.75,net:.25},heat:2,entCut:1,src:SRC_CBO},
+{id:"mcap",c:"health",g:"mcd",side:"spend",k:"medicaid",t:"Per-Person Caps on Federal Medicaid Funding",d:"Comes on top of the roughly $1T in Medicaid cuts in the 2025 tax and spending law.",b:500,who:{net:.85,corp:.15},heat:5,src:SRC_CBO},
+{id:"fmap",c:"health",g:"mcd",side:"spend",k:"medicaid",t:"Lower the Medicaid Matching Floor From 50% to 40%",d:"Wealthier states get a smaller federal share.",b:530,who:{net:.70,mid:.30},heat:4,src:SRC_CBO},
 // Defense
-{id:"defx",c:"defense",side:"spend",k:"defense",t:"Change the defense budget across the board",d:"Defense will cost about $11.5T over the decade. Each 1% is about $115B.",type:"slider",per:115,min:-20,max:20,step:1,def:0,unit:"%",neg:1,rough:1,who:{corp:.45,net:.55},heat:4,src:"Arithmetic on CBO baseline"},
-{id:"mil17",c:"defense",side:"spend",k:"defense",t:"Shrink active-duty forces 17% by 2034",d:"Or find equal savings elsewhere in the Pentagon. Overlaps with the slider above.",b:1145,who:{net:.60,corp:.40},heat:5,src:SRC_CBO24},
-{id:"f22",c:"defense",side:"spend",k:"defense",t:"Retire the F-22 fleet",d:"",b:44,who:{corp:.70,net:.30},heat:2,src:SRC_CBO},
-{id:"ford",c:"defense",side:"spend",k:"defense",t:"Stop building Ford-class carriers after 2030",d:"",b:24,who:{corp:.75,net:.25},heat:3,src:SRC_CBO},
-{id:"lrso",c:"defense",side:"spend",k:"defense",t:"Cancel the nuclear Long-Range Standoff weapon",d:"",b:15,who:{corp:.80,net:.20},heat:2,src:SRC_CBO},
-{id:"tricare",c:"defense",side:"spend",k:"defense",t:"Add TRICARE for Life enrollment fees",d:"Military retirees pay modest yearly enrollment fees.",b:15,who:{sen:.80,net:.20},heat:4,src:SRC_CBO},
+{id:"defx",c:"defense",side:"spend",k:"defense",t:"Change the Defense Budget Across the Board",d:"Defense will cost about $11.5T over the decade. Each 1% is about $115B.",type:"slider",per:115,min:-20,max:20,step:1,def:0,unit:"%",neg:1,rough:1,who:{corp:.45,net:.55},heat:4,src:"Arithmetic on CBO baseline"},
+{id:"mil17",c:"defense",side:"spend",k:"defense",t:"Shrink Active-Duty Forces 17% by 2034",d:"Or find equal savings elsewhere in the Pentagon. Overlaps with the slider above.",b:1145,who:{net:.60,corp:.40},heat:5,src:SRC_CBO24},
+{id:"f22",c:"defense",side:"spend",k:"defense",t:"Retire the F-22 Fleet",d:"",b:44,who:{corp:.70,net:.30},heat:2,src:SRC_CBO},
+{id:"ford",c:"defense",side:"spend",k:"defense",t:"Stop Building Ford-Class Carriers After 2030",d:"",b:24,who:{corp:.75,net:.25},heat:3,src:SRC_CBO},
+{id:"lrso",c:"defense",side:"spend",k:"defense",t:"Cancel the Nuclear Long-Range Standoff Weapon",d:"",b:15,who:{corp:.80,net:.20},heat:2,src:SRC_CBO},
+{id:"tricare",c:"defense",side:"spend",k:"defense",t:"Add TRICARE for Life Enrollment Fees",d:"Military retirees pay modest yearly enrollment fees.",b:15,who:{sen:.80,net:.20},heat:4,src:SRC_CBO},
 // Other programs
-{id:"ndd",c:"other",side:"spend",k:"other",t:"Change non-defense discretionary spending",d:"Everything Congress funds yearly outside defense: NIH, parks, FBI, air traffic control, education grants. About $110B per 1%.",type:"slider",per:110,min:-20,max:20,step:1,def:0,unit:"%",neg:1,rough:1,who:{net:.60,mid:.40},heat:4,src:"Arithmetic on CBO baseline"},
-{id:"aid",c:"other",side:"spend",k:"other",t:"Cut international affairs spending 25%",d:"Foreign aid is under 1% of the budget, and even smaller after 2025 cuts.",b:106,who:{net:1},heat:2,src:SRC_CBO},
-{id:"grant",c:"other",side:"spend",k:"other",t:"Cut transportation and education grants to states by one third",d:"",b:353,who:{net:.55,mid:.45},heat:4,src:SRC_CBO},
-{id:"vamt",c:"other",side:"spend",k:"other",t:"Means-test VA disability pay",d:"Benefits shrink for veterans with high incomes.",b:511,who:{hi:.45,mid:.35,net:.20},heat:5,src:SRC_CBO},
-{id:"vaiu",c:"other",side:"spend",k:"other",t:"End 'unemployability' payments for veterans 67+",d:"",b:70,who:{sen:.70,net:.30},heat:4,src:SRC_CBO24},
-{id:"chain2",c:"other",side:"spend",k:"other",t:"Chained CPI for other federal programs",d:"Federal pensions, SSI and others, excluding Social Security.",b:71,who:{sen:.50,net:.50},heat:3,src:SRC_CBO},
-{id:"pay",c:"other",side:"spend",k:"other",t:"Smaller raises for federal civilian workers",d:"0.5 points less per year.",b:64,who:{mid:.80,net:.20},heat:2,src:SRC_CBO},
-{id:"fers",c:"other",side:"spend",k:"other",t:"Federal workers contribute more to pensions",d:"",b:35,who:{mid:.85,sen:.15},heat:2,src:SRC_CBO},
-{id:"crop",c:"other",side:"spend",k:"other",t:"Cut crop insurance premium subsidies",d:"Federal share drops to 40%.",b:35,who:{corp:.70,mid:.30},heat:3,src:SRC_CBO24},
+{id:"ndd",c:"other",side:"spend",k:"other",t:"Change Non-Defense Discretionary Spending",d:"Everything Congress funds yearly outside defense: NIH, parks, FBI, air traffic control, education grants. About $110B per 1%.",type:"slider",per:110,min:-20,max:20,step:1,def:0,unit:"%",neg:1,rough:1,who:{net:.60,mid:.40},heat:4,src:"Arithmetic on CBO baseline"},
+{id:"aid",c:"other",side:"spend",k:"other",t:"Cut International Affairs Spending 25%",d:"Foreign aid is under 1% of the budget, and even smaller after 2025 cuts.",b:106,who:{net:1},heat:2,src:SRC_CBO},
+{id:"grant",c:"other",side:"spend",k:"other",t:"Cut Transportation and Education Grants to States by One Third",d:"",b:353,who:{net:.55,mid:.45},heat:4,src:SRC_CBO},
+{id:"vamt",c:"other",side:"spend",k:"other",t:"Means-Test VA Disability Pay",d:"Benefits shrink for veterans with high incomes.",b:511,who:{hi:.45,mid:.35,net:.20},heat:5,src:SRC_CBO},
+{id:"vaiu",c:"other",side:"spend",k:"other",t:"End 'Unemployability' Payments for Veterans 67+",d:"",b:70,who:{sen:.70,net:.30},heat:4,src:SRC_CBO24},
+{id:"chain2",c:"other",side:"spend",k:"other",t:"Chained CPI for Other Federal Programs",d:"Federal pensions, SSI and others, excluding Social Security.",b:71,who:{sen:.50,net:.50},heat:3,src:SRC_CBO},
+{id:"pay",c:"other",side:"spend",k:"other",t:"Smaller Raises for Federal Civilian Workers",d:"0.5 points less per year.",b:64,who:{mid:.80,net:.20},heat:2,src:SRC_CBO},
+{id:"fers",c:"other",side:"spend",k:"other",t:"Federal Workers Contribute More to Pensions",d:"",b:35,who:{mid:.85,sen:.15},heat:2,src:SRC_CBO},
+{id:"crop",c:"other",side:"spend",k:"other",t:"Cut Crop Insurance Premium Subsidies",d:"Federal share drops to 40%.",b:35,who:{corp:.70,mid:.30},heat:3,src:SRC_CBO24},
 {id:"cdbg",c:"other",side:"spend",k:"other",t:"Halve Community Development Block Grants",d:"",b:25,who:{net:1},heat:2,src:SRC_CBO24},
 {id:"amc",c:"other",side:"spend",k:"other",t:"Eliminate AmeriCorps",d:"",b:10,who:{net:1},heat:2,src:SRC_CBO},
-{id:"gse",c:"other",side:"spend",k:"other",t:"Raise Fannie Mae and Freddie Mac fees",d:"",b:23,who:{mid:.75,corp:.25},heat:2,src:SRC_CBO},
+{id:"gse",c:"other",side:"spend",k:"other",t:"Raise Fannie Mae and Freddie Mac Fees",d:"",b:23,who:{mid:.75,corp:.25},heat:2,src:SRC_CBO},
 // New spending & tax cuts
-{id:"ctc",c:"new",side:"rev",k:"indiv",t:"Bring back the 2021 expanded child tax credit",d:"Up to $3,600 per young child, fully refundable. Cut child poverty sharply when it ran.",b:-1100,rough:1,who:{net:.55,mid:.45},heat:2,src:"CBO/JCT-based estimates"},
-{id:"nossb",c:"new",side:"rev",k:"indiv",t:"End income taxes on Social Security benefits",d:"Would also speed up the trust funds' depletion.",b:-1500,rough:1,who:{sen:.85,hi:.15},heat:1,src:"CRFB estimate"},
-{id:"prek",c:"new",side:"spend",k:"other",t:"Universal pre-K for 3- and 4-year-olds",d:"",b:-400,rough:1,who:{mid:.55,net:.45},heat:2,src:"Scaled from CBO score of 2021 proposal"},
-{id:"leave",c:"new",side:"spend",k:"other",t:"12 weeks of national paid family leave",d:"",b:-500,rough:1,who:{mid:.60,net:.40},heat:2,src:"Scaled from CBO score of 2021 proposal"},
-{id:"infra",c:"new",side:"spend",k:"other",t:"Extra $50B a year for infrastructure",d:"Roads, bridges, transit, water, broadband.",b:-500,rough:1,who:{mid:.50,net:.30,corp:.20},heat:1,src:"Arithmetic"},
-{id:"sci",c:"new",side:"spend",k:"other",t:"Boost NIH and science funding 25%",d:"",b:-250,rough:1,who:{net:.70,corp:.30},heat:1,src:"Arithmetic on current budgets"},
-{id:"aca",c:"new",side:"spend",k:"medicaid",t:"Restore the enhanced ACA premium subsidies",d:"They lapsed at the end of 2025, raising premiums for millions.",b:-350,rough:1,who:{mid:.50,net:.50},heat:2,src:"CBO estimate"},
-{id:"dvh",c:"new",side:"spend",k:"medicare",t:"Add dental, vision and hearing to Medicare",d:"",b:-360,rough:1,who:{sen:1},heat:1,src:"CBO score of 2021 proposal"},
-{id:"ss5",c:"new",side:"spend",k:"ss",t:"Raise Social Security benefits 5% across the board",d:"",b:-1100,rough:1,who:{sen:.90,net:.10},heat:1,src:"Arithmetic on CBO baseline"},
-{id:"loans",c:"new",side:"spend",k:"other",t:"Cancel $10,000 of student debt per borrower",d:"One-time cost.",b:-400,rough:1,who:{mid:.65,net:.35},heat:3,src:"CBO estimate of 2022 plan"},
+{id:"ctc",c:"new",side:"rev",k:"indiv",t:"Bring Back the 2021 Expanded Child Tax Credit",d:"Up to $3,600 per young child, fully refundable. Cut child poverty sharply when it ran.",b:-1100,rough:1,who:{net:.55,mid:.45},heat:2,src:"CBO/JCT-based estimates"},
+{id:"nossb",c:"new",side:"rev",k:"indiv",t:"End Income Taxes on Social Security Benefits",d:"Would also speed up the trust funds' depletion.",b:-1500,rough:1,who:{sen:.85,hi:.15},heat:1,src:"CRFB estimate"},
+{id:"prek",c:"new",side:"spend",k:"other",t:"Universal Pre-K for 3- and 4-Year-Olds",d:"",b:-400,rough:1,who:{mid:.55,net:.45},heat:2,src:"Scaled from CBO score of 2021 proposal"},
+{id:"leave",c:"new",side:"spend",k:"other",t:"12 Weeks of National Paid Family Leave",d:"",b:-500,rough:1,who:{mid:.60,net:.40},heat:2,src:"Scaled from CBO score of 2021 proposal"},
+{id:"infra",c:"new",side:"spend",k:"other",t:"Extra $50B a Year for Infrastructure",d:"Roads, bridges, transit, water, broadband.",b:-500,rough:1,who:{mid:.50,net:.30,corp:.20},heat:1,src:"Arithmetic"},
+{id:"sci",c:"new",side:"spend",k:"other",t:"Boost NIH and Science Funding 25%",d:"",b:-250,rough:1,who:{net:.70,corp:.30},heat:1,src:"Arithmetic on current budgets"},
+{id:"aca",c:"new",side:"spend",k:"medicaid",t:"Restore the Enhanced ACA Premium Subsidies",d:"They lapsed at the end of 2025, raising premiums for millions.",b:-350,rough:1,who:{mid:.50,net:.50},heat:2,src:"CBO estimate"},
+{id:"dvh",c:"new",side:"spend",k:"medicare",t:"Add Dental, Vision and Hearing to Medicare",d:"",b:-360,rough:1,who:{sen:1},heat:1,src:"CBO score of 2021 proposal"},
+{id:"ss5",c:"new",side:"spend",k:"ss",t:"Raise Social Security Benefits 5% Across the Board",d:"",b:-1100,rough:1,who:{sen:.90,net:.10},heat:1,src:"Arithmetic on CBO baseline"},
+{id:"loans",c:"new",side:"spend",k:"other",t:"Cancel $10,000 of Student Debt per Borrower",d:"One-time cost.",b:-400,rough:1,who:{mid:.65,net:.35},heat:3,src:"CBO estimate of 2022 plan"},
 // Wealth tax (custom panel)
-{id:"wt",c:"wealth",side:"rev",k:"indiv",type:"wealth",t:"National wealth tax",d:"A yearly tax on net worth (stocks, businesses, real estate, everything, minus debts) above a threshold. Set the line, the rate, an extra rate on billionaires, and how much wealth you think slips away through avoidance and evasion.",who:{hi:1},heat:4,src:"Model: Forbes billionaire data and Saez-Zucman tax bases, checked against Tax Foundation and AEI estimates"},
+{id:"wt",c:"wealth",side:"rev",k:"indiv",type:"wealth",t:"National Wealth Tax",d:"A yearly tax on net worth (stocks, businesses, real estate, everything, minus debts) above a threshold. Set the line, the rate, an extra rate on billionaires, and how much wealth you think slips away through avoidance and evasion.",who:{hi:1},heat:4,src:"Model: Forbes billionaire data and Saez-Zucman tax bases, checked against Tax Foundation and AEI estimates"},
 // 2025 tax law (One Big Beautiful Bill Act)
-{id:"l_rates",c:"law25",side:"rev",k:"indiv",t:"Let the 2017 income tax rate cuts expire after all",d:"The 2025 law made them permanent. Undoing it puts the top rate back at 39.6% and raises most brackets a few points.",b:2193,who:{hi:.55,mid:.45},heat:5,midTax:1,src:SRC_LAW},
-{id:"l_std",c:"law25",side:"rev",k:"indiv",t:"Undo the bigger standard deduction",d:"It roughly doubled in 2018 and the 2025 law kept it and raised it.",b:1425,who:{mid:.75,hi:.15,net:.10},heat:5,midTax:1,src:SRC_LAW},
-{id:"l_ctc",c:"law25",side:"rev",k:"indiv",t:"Shrink the child tax credit back to $1,000",d:"The 2025 law set it at $2,200 per child.",b:817,who:{mid:.60,net:.40},heat:5,midTax:1,src:SRC_LAW},
-{id:"l_199a",c:"law25",side:"rev",k:"indiv",t:"Repeal the 20% pass-through business deduction",d:"Helps owners of partnerships, S corporations and sole proprietorships, mostly higher earners.",b:737,who:{hi:.75,corp:.25},heat:3,src:SRC_LAW},
-{id:"l_estate",c:"law25",side:"rev",k:"indiv",t:"Undo the estate tax cut",d:"The law set the exemption at $15M per person.",b:212,who:{hi:1},heat:2,src:SRC_LAW},
-{id:"l_amt",c:"law25",side:"rev",k:"indiv",t:"Undo the AMT and itemized deduction changes",d:"",b:289,who:{hi:.80,mid:.20},heat:3,src:SRC_LAW},
-{id:"l_salt",c:"law25",g:"salt",side:"rev",k:"indiv",t:"Repeal the SALT cap increase",d:"The cap on deducting state and local taxes drops from $40,000 back to $10,000.",b:145,who:{hi:.80,mid:.20},heat:3,src:SRC_LAW},
-{id:"l_saltp",c:"law25",g:"salt",side:"rev",k:"indiv",t:"Make the $40,000 SALT cap permanent",d:"It's set to fall back to $10,000 after 2029. A big deal in California and New York.",b:-165,who:{hi:.80,mid:.20},heat:2,src:SRC_LAW},
-{id:"l_brk",c:"law25",g:"breaks",side:"rev",k:"indiv",t:"Repeal the tips, overtime, senior and car-loan tax breaks",d:"All four run from 2025 through 2028.",b:246,who:{mid:.65,sen:.35},heat:4,midTax:1,src:SRC_LAW},
-{id:"l_brkp",c:"law25",g:"breaks",side:"rev",k:"indiv",t:"Make the tips, overtime, senior and car-loan breaks permanent",d:"Extra cost: overtime $137B, seniors $129B, car loans $66B, tips $52B.",b:-384,who:{mid:.65,sen:.35},heat:1,src:SRC_LAW},
-{id:"l_bonus",c:"law25",side:"rev",k:"corp",t:"Repeal permanent 100% bonus depreciation",d:"Businesses would go back to writing off equipment over several years.",b:363,who:{corp:.85,hi:.15},heat:3,src:SRC_LAW},
-{id:"l_rd",c:"law25",side:"rev",k:"corp",t:"Repeal immediate write-off of US research costs",d:"",b:141,who:{corp:.90,hi:.10},heat:3,src:SRC_LAW},
-{id:"l_fac",c:"law25",g:"fac",side:"rev",k:"corp",t:"Repeal the factory-building write-off",d:"",b:141,who:{corp:.90,hi:.10},heat:2,src:SRC_LAW},
-{id:"l_facp",c:"law25",g:"fac",side:"rev",k:"corp",t:"Make the factory-building write-off permanent",d:"It's set to end after 2028.",b:-163,who:{corp:.90,hi:.10},heat:1,src:SRC_LAW},
-{id:"l_clean",c:"law25",side:"rev",k:"corp",t:"Restore the clean energy tax credits",d:"Brings back the EV, solar, wind and battery credits the law repealed or phased out.",b:-540,who:{corp:.55,mid:.35,net:.10},heat:2,src:SRC_LAW},
-{id:"l_mcd",c:"law25",side:"spend",k:"medicaid",t:"Reverse the law's Medicaid and ACA cuts",d:"Undoes work requirements, limits on state provider taxes and marketplace changes. CBO expected the cuts to leave about 10 million more people uninsured.",b:-1102,who:{net:.90,corp:.10},heat:2,src:SRC_LAW},
-{id:"l_snap",c:"law25",side:"spend",k:"other",t:"Reverse the law's SNAP and farm program cuts",d:"",b:-206,who:{net:.90,mid:.10},heat:2,src:SRC_LAW},
-{id:"l_loans",c:"law25",side:"spend",k:"other",t:"Reverse the law's student loan changes",d:"Brings back income-driven plans like SAVE and the older borrowing limits.",b:-295,who:{mid:.55,net:.45},heat:2,src:SRC_LAW},
-{id:"l_def",c:"law25",side:"spend",k:"defense",t:"Cancel the law's extra defense money",d:"Shipbuilding, missile defense and munitions.",b:173,who:{corp:.60,net:.40},heat:3,src:SRC_LAW},
-{id:"l_bord",c:"law25",side:"spend",k:"other",t:"Cancel the law's extra border and immigration enforcement money",d:"Border wall, detention and more agents.",b:176,who:{net:1},heat:3,src:SRC_LAW},
+{id:"l_rates",c:"law25",side:"rev",k:"indiv",t:"Let the 2017 Income Tax Rate Cuts Expire After All",d:"The 2025 law made them permanent. Undoing it puts the top rate back at 39.6% and raises most brackets a few points.",b:2193,who:{hi:.55,mid:.45},heat:5,midTax:1,src:SRC_LAW},
+{id:"l_std",c:"law25",side:"rev",k:"indiv",t:"Undo the Bigger Standard Deduction",d:"It roughly doubled in 2018 and the 2025 law kept it and raised it.",b:1425,who:{mid:.75,hi:.15,net:.10},heat:5,midTax:1,src:SRC_LAW},
+{id:"l_ctc",c:"law25",side:"rev",k:"indiv",t:"Shrink the Child Tax Credit Back to $1,000",d:"The 2025 law set it at $2,200 per child.",b:817,who:{mid:.60,net:.40},heat:5,midTax:1,src:SRC_LAW},
+{id:"l_199a",c:"law25",side:"rev",k:"indiv",t:"Repeal the 20% Pass-Through Business Deduction",d:"Helps owners of partnerships, S corporations and sole proprietorships, mostly higher earners.",b:737,who:{hi:.75,corp:.25},heat:3,src:SRC_LAW},
+{id:"l_estate",c:"law25",side:"rev",k:"indiv",t:"Undo the Estate Tax Cut",d:"The law set the exemption at $15M per person.",b:212,who:{hi:1},heat:2,src:SRC_LAW},
+{id:"l_amt",c:"law25",side:"rev",k:"indiv",t:"Undo the AMT and Itemized Deduction Changes",d:"",b:289,who:{hi:.80,mid:.20},heat:3,src:SRC_LAW},
+{id:"l_salt",c:"law25",g:"salt",side:"rev",k:"indiv",t:"Repeal the SALT Cap Increase",d:"The cap on deducting state and local taxes drops from $40,000 back to $10,000.",b:145,who:{hi:.80,mid:.20},heat:3,src:SRC_LAW},
+{id:"l_saltp",c:"law25",g:"salt",side:"rev",k:"indiv",t:"Make the $40,000 SALT Cap Permanent",d:"It's set to fall back to $10,000 after 2029. A big deal in California and New York.",b:-165,who:{hi:.80,mid:.20},heat:2,src:SRC_LAW},
+{id:"l_brk",c:"law25",g:"breaks",side:"rev",k:"indiv",t:"Repeal Tips, Overtime, Senior and Car-Loan Tax Breaks",d:"All four run from 2025 through 2028.",b:246,who:{mid:.65,sen:.35},heat:4,midTax:1,src:SRC_LAW},
+{id:"l_brkp",c:"law25",g:"breaks",side:"rev",k:"indiv",t:"Make Tips, Overtime, Senior and Car-Loan Breaks Permanent",d:"Extra cost: overtime $137B, seniors $129B, car loans $66B, tips $52B.",b:-384,who:{mid:.65,sen:.35},heat:1,src:SRC_LAW},
+{id:"l_bonus",c:"law25",side:"rev",k:"corp",t:"Repeal Permanent 100% Bonus Depreciation",d:"Businesses would go back to writing off equipment over several years.",b:363,who:{corp:.85,hi:.15},heat:3,src:SRC_LAW},
+{id:"l_rd",c:"law25",side:"rev",k:"corp",t:"Repeal Immediate Write-Off of US Research Costs",d:"",b:141,who:{corp:.90,hi:.10},heat:3,src:SRC_LAW},
+{id:"l_fac",c:"law25",g:"fac",side:"rev",k:"corp",t:"Repeal the Factory-Building Write-Off",d:"",b:141,who:{corp:.90,hi:.10},heat:2,src:SRC_LAW},
+{id:"l_facp",c:"law25",g:"fac",side:"rev",k:"corp",t:"Make the Factory-Building Write-Off Permanent",d:"It's set to end after 2028.",b:-163,who:{corp:.90,hi:.10},heat:1,src:SRC_LAW},
+{id:"l_clean",c:"law25",side:"rev",k:"corp",t:"Restore the Clean Energy Tax Credits",d:"Brings back the EV, solar, wind and battery credits the law repealed or phased out.",b:-540,who:{corp:.55,mid:.35,net:.10},heat:2,src:SRC_LAW},
+{id:"l_mcd",c:"law25",side:"spend",k:"medicaid",t:"Reverse the Law's Medicaid and ACA Cuts",d:"Undoes work requirements, limits on state provider taxes and marketplace changes. CBO expected the cuts to leave about 10 million more people uninsured.",b:-1102,who:{net:.90,corp:.10},heat:2,src:SRC_LAW},
+{id:"l_snap",c:"law25",side:"spend",k:"other",t:"Reverse the Law's SNAP and Farm Program Cuts",d:"",b:-206,who:{net:.90,mid:.10},heat:2,src:SRC_LAW},
+{id:"l_loans",c:"law25",side:"spend",k:"other",t:"Reverse the Law's Student Loan Changes",d:"Brings back income-driven plans like SAVE and the older borrowing limits.",b:-295,who:{mid:.55,net:.45},heat:2,src:SRC_LAW},
+{id:"l_def",c:"law25",side:"spend",k:"defense",t:"Cancel the Law's Extra Defense Money",d:"Shipbuilding, missile defense and munitions.",b:173,who:{corp:.60,net:.40},heat:3,src:SRC_LAW},
+{id:"l_bord",c:"law25",side:"spend",k:"other",t:"Cancel the Law's Extra Border and Immigration Enforcement Money",d:"Border wall, detention and more agents.",b:176,who:{net:1},heat:3,src:SRC_LAW},
 // Big ideas
-{id:"ubi",c:"big",side:"spend",k:"other",t:"Universal basic income for every adult",d:"A monthly check to all ~265 million adults, raised with inflation. Every $100 a month costs about $3.6T over 10 years.",type:"slider",per:36.3,min:0,max:1500,step:100,def:0,neg:1,lab:v=>"$"+v.toLocaleString("en-US")+"/mo",rough:1,who:{mid:.45,net:.40,sen:.15},heat:4,src:"Arithmetic: Census adult population × payment"},
-{id:"ubiph",offset:"ubi",c:"big",side:"spend",k:"other",t:"Phase the UBI out above $75K single / $150K married",d:"Higher earners pay it back through their taxes, which cuts the cost by roughly 30%. Does nothing unless the UBI slider is above $0.",fn:()=>Math.round(0.30*36.3*(S.ubi||0)),rough:1,who:{hi:.80,mid:.20},heat:2,src:"Rough share of adults above those incomes"},
-{id:"pubopt",c:"big",side:"spend",k:"medicaid",t:"Add a government-run public option to the ACA marketplaces",d:"Pays providers near Medicare rates, so premiums run 7–8% below private plans. That lowers federal premium subsidies, so it actually saves money.",b:400,rough:1,who:{corp:.75,mid:-.25},heat:3,src:"Scaled from CBO's 2013 budget option ($158B over 2014–23)"},
-{id:"cfa",c:"big",g:"college",side:"spend",k:"other",t:"Tuition-free public college (College for All Act)",d:"Free tuition at public colleges for families under $300K and free community college for everyone. Washington pays at least 80%, states the rest.",b:-800,rough:1,who:{mid:.55,net:.45},heat:3,src:"Arithmetic: ~10M full-time public students × average tuition; the bill has no official score"},
-{id:"cc",c:"big",g:"college",side:"spend",k:"other",t:"Free community college only",d:"The 2021 American Families Plan version.",b:-150,rough:1,who:{net:.60,mid:.40},heat:2,src:"White House 2021 estimate (~$109B), grown to today"},
-{id:"pell2",c:"big",side:"spend",k:"other",t:"Double the maximum Pell Grant",d:"From $7,395 to about $14,800 a year, so lower-income students can cover living costs too. Part of College for All.",b:-350,rough:1,who:{net:.80,mid:.20},heat:2,src:"Arithmetic on current Pell spending (~$30B a year)"}
+{id:"ubi",c:"big",side:"spend",k:"other",t:"Universal Basic Income for Every Adult",d:"A monthly check to all ~265 million adults, raised with inflation. Every $100 a month costs about $3.6T over 10 years.",type:"slider",per:36.3,min:0,max:1500,step:100,def:0,neg:1,lab:v=>"$"+v.toLocaleString("en-US")+"/mo",rough:1,who:{mid:.45,net:.40,sen:.15},heat:4,src:"Arithmetic: Census adult population × payment"},
+{id:"ubiph",offset:"ubi",c:"big",side:"spend",k:"other",t:"Phase the UBI Out Above $75K Single / $150K Married",d:"Higher earners pay it back through their taxes, which cuts the cost by roughly 30%. Does nothing unless the UBI slider is above $0.",fn:()=>Math.round(0.30*36.3*(S.ubi||0)),rough:1,who:{hi:.80,mid:.20},heat:2,src:"Rough share of adults above those incomes"},
+{id:"pubopt",c:"big",side:"spend",k:"medicaid",t:"Add a Government-Run Public Option to the ACA Marketplaces",d:"Pays providers near Medicare rates, so premiums run 7–8% below private plans. That lowers federal premium subsidies, so it actually saves money.",b:400,rough:1,who:{corp:.75,mid:-.25},heat:3,src:"Scaled from CBO's 2013 budget option ($158B over 2014–23)"},
+{id:"cfa",c:"big",g:"college",side:"spend",k:"other",t:"Tuition-Free Public College (College for All Act)",d:"Free tuition at public colleges for families under $300K and free community college for everyone. Washington pays at least 80%, states the rest.",b:-800,rough:1,who:{mid:.55,net:.45},heat:3,src:"Arithmetic: ~10M full-time public students × average tuition; the bill has no official score"},
+{id:"cc",c:"big",g:"college",side:"spend",k:"other",t:"Free Community College Only",d:"The 2021 American Families Plan version.",b:-150,rough:1,who:{net:.60,mid:.40},heat:2,src:"White House 2021 estimate (~$109B), grown to today"},
+{id:"pell2",c:"big",side:"spend",k:"other",t:"Double the Maximum Pell Grant",d:"From $7,395 to about $14,800 a year, so lower-income students can cover living costs too. Part of College for All.",b:-350,rough:1,who:{net:.80,mid:.20},heat:2,src:"Arithmetic on current Pell spending (~$30B a year)"}
 ];
 const BY={};O.forEach(o=>BY[o.id]=o);
 
@@ -522,9 +551,34 @@ function enforceChallenge(){const ch=activeCh();if(!ch){chClearedMsg="";return;}
 const S={};
 function netImpacts(){const n={};O.forEach(o=>{const x=impact(o);if(!x)return;const k=o.offset||o.id;n[k]=(n[k]||0)+x;});return n;}
 function potential(o){return o.fn?o.fn():o.b;}
+const SS_CUTS=["cpi","fra70","pi50","pi30","flat"];
+function conflictInfo(o){
+ const id=o.id;
+ // Hard cross-tab contradictions (disabled with gold warning)
+ if(id==="ctc"&&S.l_ctc)return {block:true,msg:"Disabled while \"Shrink the Child Tax Credit Back to $1,000\" is selected."};
+ if(id==="l_ctc"&&S.ctc)return {block:true,msg:"Disabled while \"Bring Back the 2021 Expanded Child Tax Credit\" is selected."};
+ if(id==="ss5"&&SS_CUTS.some(k=>S[k]))return {block:true,msg:"Disabled while a Social Security benefit reduction is selected."};
+ if(SS_CUTS.includes(id)&&S.ss5)return {block:true,msg:"Disabled while \"Raise Social Security Benefits 5% Across the Board\" is selected."};
+ if(id==="l_mcd"&&(S.mcap||S.fmap))return {block:true,msg:"Disabled while new federal Medicaid cuts are selected."};
+ if((id==="mcap"||id==="fmap")&&S.l_mcd)return {block:true,msg:"Disabled while \"Reverse the Law's Medicaid and ACA Cuts\" is selected."};
+ // Duplicated / subsumed options (not double-counted)
+ if(id==="bmt"&&wealthOn())return {block:false,msg:"Not counted while a wealth tax is set, since both hit the same people."};
+ if(id==="pell2"&&S.cfa)return {block:true,msg:"Already included in \"Tuition-Free Public College (College for All Act),\" so disabled to avoid double-counting."};
+ // Non-blocking overlap / baseline-interaction warnings
+ if(id==="l_rates"&&(S.brk||0)<0)return {block:false,msg:"Contradiction note: Letting the 2017 cuts expire raises brackets while your Income Tax Bracket slider lowers them."};
+ if(id==="l_rates"&&((S.brk||0)>0||(S.top4||0)>0))return {block:false,msg:"Overlap note: Stacking with bracket sliders may double-count top-rate changes."};
+ if((id==="brk"||id==="top4")&&S.l_rates&&isOptionActive(o))return {block:false,msg:(id==="brk"&&(S.brk||0)<0)?"Contradiction note: Conflicts with letting the 2017 income tax rate cuts expire.":"Overlap note: Stacking with letting the 2017 rate cuts expire may double-count top-rate changes."};
+ if((id==="item0"||id==="item15")&&S.l_std)return {block:false,msg:"Baseline note: Undoing the bigger standard deduction increases itemizing, so actual savings would be larger than shown."};
+ if(id==="l_std"&&(S.item0||S.item15))return {block:false,msg:"Baseline note: Interacts with your itemized deduction changes, which were scored assuming the bigger standard deduction stays."};
+ if(id==="l_amt"&&S.item0)return {block:false,msg:"Overlap note: Eliminating itemized deductions overlaps with undoing the 2025 itemized deduction changes."};
+ if(id==="item0"&&S.l_amt)return {block:false,msg:"Overlap note: Overlaps with \"Undo the AMT and Itemized Deduction Changes.\""};
+ return null;
+}
 function impact(o){
   if(o.type==="wealth")return wealthOn()?Math.round(wealthCalc().tot):0;
   if(o.id==="bmt"&&S.bmt&&wealthOn())return 0;
+  if(o.id==="pell2"&&S.pell2&&S.cfa)return 0;
+  if(o.id==="l_ctc"&&S.l_ctc&&S.ctc)return 0;
   if(o.fn)return S[o.id]?o.fn():0;
   if(o.type==="slider"){const v=S[o.id]!==undefined?S[o.id]:o.def;let x=(v-o.def)*o.per; if(o.neg)x=-x; return x;}
   return S[o.id]?o.b:0;
@@ -561,11 +615,11 @@ function compute(){
 
 // ---------- Who Feels It & Political Feasibility ----------
 const WHO_GROUPS=[
- {k:"hi",n:"High earners"},
- {k:"mid",n:"Middle class"},
+ {k:"hi",n:"High Earners"},
+ {k:"mid",n:"Middle Class"},
  {k:"sen",n:"Seniors"},
  {k:"corp",n:"Corporations"},
- {k:"net",n:"Safety net"}
+ {k:"net",n:"Safety Net"}
 ];
 function computeTradeoffs(r){
  const scores={hi:0,mid:0,sen:0,corp:0,net:0};
@@ -614,32 +668,56 @@ function renderTradeoffs(r){
   const left=v>=0?50:(50-wPct);
   const bg=v>0?(frac>.65?"var(--red)":"var(--gold)"):"var(--green)";
   let lbl="Neutral", lcol="var(--muted)";
-  if(v>=1500){lbl="Heavy hit";lcol="var(--red)";}
-  else if(v>=450){lbl="Moderate hit";lcol="var(--gold)";}
-  else if(v>=80){lbl="Light hit";lcol="var(--muted)";}
-  else if(v<=-1500){lbl="Big relief";lcol="var(--green)";}
-  else if(v<=-450){lbl="Net relief";lcol="var(--green)";}
-  else if(v<=-80){lbl="Slight relief";lcol="var(--green)";}
+  if(v>=1500){lbl="Heavy Hit";lcol="var(--red)";}
+  else if(v>=450){lbl="Moderate Hit";lcol="var(--gold)";}
+  else if(v>=80){lbl="Light Hit";lcol="var(--muted)";}
+  else if(v<=-1500){lbl="Big Relief";lcol="var(--green)";}
+  else if(v<=-450){lbl="Net Relief";lcol="var(--green)";}
+  else if(v<=-80){lbl="Slight Relief";lcol="var(--green)";}
   const row=document.createElement("div"); row.className="who-row";
   row.innerHTML='<div class="who-name">'+g.n+'</div><div class="who-bar" title="'+g.n+': '+(v>=0?"+":"")+fmtB(v)+'"><div class="who-mid"></div><div class="who-fill" style="left:'+left+'%;width:'+wPct+'%;background:'+bg+'"></div></div><div class="who-lbl" style="color:'+lcol+'">'+lbl+'</div>';
   list.appendChild(row);
  });
- $("polBox").innerHTML='<div class="pol-top"><span class="pol-title">Congressional passage odds</span><span class="pol-badge" style="color:'+tr.color+';border-color:'+tr.color+'">'+tr.tier+'</span></div><div class="pol-meter"><div class="pol-meter-fill" style="width:'+tr.pct+'%;background:'+tr.color+'"></div></div><div class="pol-why">'+tr.why+'</div>';
+ $("polBox").innerHTML='<div class="pol-top"><span class="pol-title">Congressional Passage Odds</span><span class="pol-badge" style="color:'+tr.color+';border-color:'+tr.color+'">'+tr.tier+'</span></div><div class="pol-meter"><div class="pol-meter-fill" style="width:'+tr.pct+'%;background:'+tr.color+'"></div></div><div class="pol-why">'+tr.why+'</div>';
  return tr;
 }
 
 // ---------- Presets & Challenges UI ----------
+function matchesPreset(p){
+ const keys=Object.keys(p.set);
+ for(const k of keys){
+  if(k.startsWith("wt_")){if(S[k]!==p.set[k])return false;}
+  else if(S[k]!==p.set[k])return false;
+ }
+ for(const k in S){
+  if(!S[k]&&!k.startsWith("wt_"))continue;
+  if(BY[k]&&BY[k].type==="slider"&&S[k]===BY[k].def)continue;
+  if(k.startsWith("wt_")&&!wealthOn())continue;
+  if(!(k in p.set)||S[k]!==p.set[k])return false;
+ }
+ return true;
+}
 function renderPresets(){
  const box=$("presets"); box.innerHTML="";
  PRESETS.forEach(p=>{
+  const isActive=(curPreset===p.id)||matchesPreset(p);
   const b=document.createElement("button"); b.type="button"; b.className="pill"; b.title=p.d;
-  b.setAttribute("aria-pressed",String(curPreset===p.id));
+  b.setAttribute("aria-pressed",String(isActive));
   b.textContent=p.n;
   b.onclick=()=>{
-   for(const k in S)delete S[k];
-   curCh=null; chClearedMsg=""; curPreset=p.id;
-   for(const k in p.set)S[k]=p.set[k];
-   curCat="selected"; query=""; $("q").value="";
+   const wasActive=(curPreset===p.id)||matchesPreset(p);
+   if(wasActive){
+    for(const k in p.set)delete S[k];
+    if(p.set.wt_rate||p.set.wt_sur){delete S.wt_thr;delete S.wt_rate;delete S.wt_sur;delete S.wt_av;}
+    curPreset=null;
+    curCh=null; chClearedMsg="";
+   } else {
+    for(const k in S)delete S[k];
+    curCh=null; chClearedMsg="";
+    curPreset=p.id;
+    for(const k in p.set)S[k]=p.set[k];
+    curCat="selected"; query=""; $("q").value="";
+   }
    renderPresets(); renderChallenges(); renderTabs(); renderOpts(); update();
   };
   box.appendChild(b);
@@ -685,26 +763,29 @@ function renderOpts(){const box=$("opts");box.innerHTML="";
  } else {list=O.filter(o=>o.c===curCat);}
  if(!list.length){box.innerHTML='<div class="noscript">No options match that search.</div>';return;}
  list.forEach(o=>{if(o.type==="wealth"){box.appendChild(wealthPanel(o));return;}
-  const locked=isLocked(o);
+  const chLocked=isLocked(o);
+  const cf=conflictInfo(o);
+  const cfBlocked=!!(cf&&cf.block&&!S[o.id]);
+  const locked=chLocked||cfBlocked;
   const x=impact(o);
   const div=document.createElement("div");
   div.className="opt"+(isOptionActive(o)?" on":"")+(locked?" locked":"");
   div.id="o_"+o.id;
-  const rough=o.rough?'<span class="tag">rough</span>':"";
-  const grp=o.g?'<span class="tag">pick one</span>':"";
-  const lockTag=locked?'<span class="tag lock">Locked by challenge</span>':"";
+  const rough=o.rough?'<span class="tag">Rough</span>':"";
+  const grp=o.g?'<span class="tag">Pick One</span>':"";
+  const lockTag=chLocked?'<span class="tag lock">Locked by Challenge</span>':(cf&&cf.block?'<span class="tag conflict">Conflict</span>':"");
   const capMax=effSliderMax(o);
-  const capTag=(!locked&&o.type==="slider"&&capMax<o.max)?'<span class="tag lock">Capped at '+sliderLabel(o,capMax)+'</span>':"";
+  const capTag=(!chLocked&&o.type==="slider"&&capMax<o.max)?'<span class="tag lock">Capped at '+sliderLabel(o,capMax)+'</span>':"";
   let html='<div class="opt-top">';
   if(o.type!=="slider")html+='<label class="sw"><input type="checkbox" '+(S[o.id]?"checked":"")+(locked?" disabled":"")+' aria-label="'+o.t.replace(/"/g,"")+'"><span></span></label>';
   html+='<div class="opt-title">'+o.t+rough+grp+lockTag+capTag+'</div>'+amtHTML(o.type==="slider"?x:potential(o))+'</div>';
   if(o.d)html+='<div class="opt-desc">'+o.d+'</div>';
-  if(o.id==="bmt"&&wealthOn())html+='<div class="opt-desc" style="color:var(--gold)">Not counted while a wealth tax is set, since both hit the same people.</div>';
-  if(o.type==="slider"){const v=S[o.id]!==undefined?S[o.id]:o.def;html+='<div class="sl"><input type="range" min="'+o.min+'" max="'+capMax+'" step="'+o.step+'" value="'+Math.min(v,capMax)+'"'+(locked?" disabled":"")+' aria-label="'+o.t.replace(/"/g,"")+'"><span class="val">'+sliderLabel(o,Math.min(v,capMax))+'</span></div>';}
+  if(cf)html+='<div class="opt-desc" style="color:var(--gold);font-weight:550">'+cf.msg+'</div>';
+  if(o.type==="slider"){const v=S[o.id]!==undefined?S[o.id]:o.def;html+='<div class="sl"><input type="range" min="'+o.min+'" max="'+capMax+'" step="'+o.step+'" value="'+Math.min(v,capMax)+'"'+(chLocked?" disabled":"")+' aria-label="'+o.t.replace(/"/g,"")+'"><span class="val">'+sliderLabel(o,Math.min(v,capMax))+'</span></div>';}
   html+='<div class="opt-src">'+o.src+'</div>';
   div.innerHTML=html;
   if(!locked){
-   if(o.type==="slider"){const r=div.querySelector("input[type=range]");r.oninput=()=>{curPreset=null;renderPresets();S[o.id]=parseFloat(r.value);div.querySelector(".val").textContent=sliderLabel(o,S[o.id]);const nx=impact(o);div.querySelector(".opt-amt").outerHTML=amtHTML(nx);div.classList.toggle("on",nx!==0);O.filter(p=>p.fn).forEach(p=>{const e=document.querySelector("#o_"+p.id+" .opt-amt");if(e)e.outerHTML=amtHTML(potential(p));});update();renderTabs();};}
+   if(o.type==="slider"){const r=div.querySelector("input[type=range]");r.oninput=()=>{curPreset=null;renderPresets();S[o.id]=parseFloat(r.value);div.querySelector(".val").textContent=sliderLabel(o,S[o.id]);const nx=impact(o);div.querySelector(".opt-amt").outerHTML=amtHTML(nx);div.classList.toggle("on",nx!==0);O.filter(p=>p.fn).forEach(p=>{const e=document.querySelector("#o_"+p.id+" .opt-amt");if(e)e.outerHTML=amtHTML(potential(p));});update();renderTabs();};r.onchange=()=>{if(curCat==="selected"&&!isOptionActive(o))renderOpts();};}
    else{const c=div.querySelector("input");c.onchange=()=>{curPreset=null;renderPresets();if(c.checked&&o.g){O.forEach(p=>{if(p.g===o.g&&p.id!==o.id)S[p.id]=false;});}S[o.id]=c.checked;renderOpts();update();renderTabs();};}
   }
   box.appendChild(div);});}
@@ -713,18 +794,18 @@ function renderOpts(){const box=$("opts");box.innerHTML="";
 const WT_PRESETS=[
  {n:"Sanders 2026",d:"5% on billionaires' whole fortunes",thr:4,rate:5,sur:0,av:10},
  {n:"Warren 2021",d:"2% above $50M, 3% above $1B",thr:1,rate:2,sur:1,av:15},
- {n:"Light touch",d:"1% above $100M",thr:2,rate:1,sur:0,av:25}];
+ {n:"Light Touch",d:"1% above $100M",thr:2,rate:1,sur:0,av:25}];
 function wealthPanel(o){const div=document.createElement("div");div.id="o_wt";
  function draw(){const locked=isLocked(o),c=wealthCalc(),w=c.w,on=wealthOn();div.className="opt wt"+(on?" on":"")+(locked?" locked":"");
-  let h='<div class="opt-top"><div class="opt-title">'+o.t+'<span class="tag">model</span>'+(locked?'<span class="tag lock">Locked by challenge</span>':'')+'</div>'+amtHTML(on?Math.round(c.tot):0)+'</div>';
+  let h='<div class="opt-top"><div class="opt-title">'+o.t+'<span class="tag">Model</span>'+(locked?'<span class="tag lock">Locked by Challenge</span>':'')+'</div>'+amtHTML(on?Math.round(c.tot):0)+'</div>';
   h+='<div class="opt-desc">'+o.d+'</div>';
-  h+='<div class="wt-lbl">Applies to net worth above</div><div class="seg-btns">'+WT_THR.map((T,i)=>'<button type="button" data-thr="'+i+'" aria-pressed="'+(i===w.thr)+'"'+(locked?" disabled":"")+'>'+T.l+'</button>').join("")+'</div>';
+  h+='<div class="wt-lbl">Applies to Net Worth Above</div><div class="seg-btns">'+WT_THR.map((T,i)=>'<button type="button" data-thr="'+i+'" aria-pressed="'+(i===w.thr)+'"'+(locked?" disabled":"")+'>'+T.l+'</button>').join("")+'</div>';
   const row=(key,label,min,max,step,val,fmt)=>'<div class="wt-row"><label>'+label+'</label><input type="range" data-k="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"'+(locked?" disabled":"")+' aria-label="'+label+'"><span class="val">'+fmt(val)+'</span></div>';
-  h+=row("wt_rate","Yearly rate",0,8,0.5,w.rate,v=>v+"%");
-  h+=row("wt_sur","Extra on wealth above $1B",0,5,0.5,w.sur,v=>"+"+v+"%");
-  h+=row("wt_av","Share lost to avoidance",10,40,5,w.av,v=>v+"%");
+  h+=row("wt_rate","Yearly Rate",0,8,0.5,w.rate,v=>v+"%");
+  h+=row("wt_sur","Extra on Wealth Above $1B",0,5,0.5,w.sur,v=>"+"+v+"%");
+  h+=row("wt_av","Share Lost to Avoidance",10,40,5,w.av,v=>v+"%");
   h+='<div class="wt-info">Hits <b>'+c.T.n+'</b> households. '+(on?'First year: <b>'+fmtB(c.first)+'</b>. Ten years: <b>'+fmtB(c.tot)+'</b>, after avoidance and the tax slowly shrinking the fortunes it taxes.':'Move the rate slider to switch it on.')+'</div>';
-  h+='<div class="wt-lbl">Try a real proposal</div><div class="seg-btns">'+WT_PRESETS.map((p,i)=>'<button type="button" data-pre="'+i+'" title="'+p.d+'"'+(locked?" disabled":"")+'>'+p.n+'</button>').join("")+(on?'<button type="button" data-off="1"'+(locked?" disabled":"")+'>Turn off</button>':'')+'</div>';
+  h+='<div class="wt-lbl">Try a Real Proposal</div><div class="seg-btns">'+WT_PRESETS.map((p,i)=>'<button type="button" data-pre="'+i+'" title="'+p.d+'"'+(locked?" disabled":"")+'>'+p.n+'</button>').join("")+(on?'<button type="button" data-off="1"'+(locked?" disabled":"")+'>Turn Off</button>':'')+'</div>';
   h+='<div class="wt-cmp"><b>What the experts say about Sanders\' 5% billionaire tax (10 years):</b> $4.4T from Saez and Zucman, who wrote it for him (10% avoidance) · $3.3T from Tax Foundation (about a third escapes) · $2.3T from AEI\'s Kyle Pomerleau. For Warren\'s 2021 plan, Saez and Zucman estimated $3.0T over 2023–32, before billionaire wealth roughly doubled.</div>';
   h+='<div class="wt-cmp">Two cautions: a federal wealth tax has never been tested in court and could clash with the Constitution\'s rule on "direct taxes," and most European countries that tried one have since dropped it.</div>';
   h+='<div class="opt-src">'+o.src+'</div>';
@@ -736,9 +817,9 @@ function wealthPanel(o){const div=document.createElement("div");div.id="o_wt";
    div.querySelectorAll("input[type=range]").forEach(r=>{r.oninput=()=>{curPreset=null;renderPresets();S[r.dataset.k]=parseFloat(r.value);const c2=wealthCalc();r.nextElementSibling.textContent=r.dataset.k==="wt_sur"?"+"+r.value+"%":r.value+"%";
      div.querySelector(".opt-amt").outerHTML=amtHTML(wealthOn()?Math.round(c2.tot):0);div.classList.toggle("on",wealthOn());
      div.querySelector(".wt-info").innerHTML='Hits <b>'+c2.T.n+'</b> households. '+(wealthOn()?'First year: <b>'+fmtB(c2.first)+'</b>. Ten years: <b>'+fmtB(c2.tot)+'</b>, after avoidance and the tax slowly shrinking the fortunes it taxes.':'Move the rate slider to switch it on.');
-     update();renderTabs();};r.onchange=()=>{draw();};});
+     update();renderTabs();};r.onchange=()=>{if(curCat==="selected"&&!wealthOn())renderOpts();else draw();};});
   }}
- function changed(){draw();update();renderTabs();}
+ function changed(){if(curCat==="selected"&&!wealthOn())renderOpts();else draw();update();renderTabs();}
  draw();return div;}
 
 // ---------- Charts ----------
@@ -801,7 +882,7 @@ function update(){const r=compute();const t=stacks(r);
   $("mixTxt").innerHTML='<b style="color:var(--blue)">'+Math.round(a)+'% new revenue</b> ('+fmtB(r.rev10)+') · <b style="color:var(--gold)">'+Math.round(100-a)+'% spending cuts</b> ('+fmtB(r.spe10)+')'+(cost?'<br>Minus '+fmtB(cost)+' for the tax cuts and new spending you added.':"");}
  else $("mixTxt").textContent=cost?"So far you've only added costs: "+fmtB(cost)+" over 10 years.":"Pick some options to see the split between new revenue and spending cuts.";
  // badges
- const B=[["Balanced by 2036",d36<=0],["Deficit under 3% of GDP",d36/g36<=0.03],["Debt stops growing vs. GDP",debtPct<=101],["Bent the curve: debt below 110%",debtPct<110],["Interest bill under $1.5T",r.spe36.interest<1500],["Bipartisan-ish: at least 30% from each side",tot>0&&r.rev10/tot>=.3&&r.spe10/tot>=.3],["Big spender: added $2T+ in costs",cost>=2000]];
+ const B=[["Balanced by 2036",d36<=0],["Deficit Under 3% of GDP",d36/g36<=0.03],["Debt Stops Growing vs. GDP",debtPct<=101],["Bent the Curve: Debt Below 110%",debtPct<110],["Interest Bill Under $1.5T",r.spe36.interest<1500],["Bipartisan-ish: At Least 30% From Each Side",tot>0&&r.rev10/tot>=.3&&r.spe10/tot>=.3],["Big Spender: Added $2T+ in Costs",cost>=2000]];
  $("badges").innerHTML=B.map(b=>'<span class="badge'+(b[1]?" got":"")+'">'+(b[1]?"★ ":"☆ ")+b[0]+'</span>').join("");
  lastRun={r,d36,debtPct,closed,tr,B,tot,cost};
  saveHash();}
@@ -933,10 +1014,8 @@ $("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();re
 $("reset").onclick=doReset;
 $("sharedReset").onclick=doReset;
 $("sharedClose").onclick=()=>$("sharedBar").classList.remove("show");
-$("share").onclick=()=>{const u=location.href;const done=()=>{$("share").textContent="Link copied";setTimeout(()=>$("share").textContent="Copy link",1600);};
- if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>prompt("Copy this link:",u));else prompt("Copy this link:",u);};
-$("copySum").onclick=()=>{const txt=buildSummaryText();const done=()=>{$("copySum").textContent="Summary copied";setTimeout(()=>$("copySum").textContent="Copy summary",1600);};
- if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>prompt("Copy summary:",txt));else prompt("Copy summary:",txt);};
+$("share").onclick=()=>{const txt=buildSummaryText();const done=()=>{$("share").textContent="Copied!";setTimeout(()=>$("share").textContent="Share Plan",1600);};
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>prompt("Copy your plan summary:",txt));else prompt("Copy your plan summary:",txt);};
 $("dlCard").onclick=downloadPlanCard;
 
 const wasShared=loadHash();

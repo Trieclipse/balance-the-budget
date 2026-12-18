@@ -221,6 +221,7 @@ svg text{font-family:inherit}
  .tab{font-size:12px;padding:5px 10px}
  .pill{font-size:11.5px;padding:4px 9px}
  .btn{font-size:12px;padding:6px 10px}
+ #dlCard{display:none}
  .search{font-size:16px}
  .ctr{padding:7px 10px}
  .ctr .k{font-size:10px}
@@ -280,7 +281,7 @@ svg text{font-family:inherit}
 <h2 class="serif">Your Policy Menu</h2>
 <p class="sub">Each figure is the 10-year effect on the deficit. Green lowers it, red raises it. Interest savings are added on top automatically.</p>
 <div class="tools">
-<input class="search" id="q" type="search" placeholder="Search options (e.g. carbon, Medicare)">
+<input class="search" id="q" type="search" placeholder="Search Options">
 <button class="btn" id="reset" type="button">Reset</button>
 <button class="btn" id="share" type="button">Share Plan</button>
 <button class="btn pri" id="dlCard" type="button">Download Card</button>
@@ -564,6 +565,7 @@ function conflictInfo(o){
  // Duplicated / subsumed options (not double-counted)
  if(id==="bmt"&&wealthOn())return {block:false,msg:"Not counted while a wealth tax is set, since both hit the same people."};
  if(id==="pell2"&&S.cfa)return {block:true,msg:"Already included in \"Tuition-Free Public College (College for All Act),\" so disabled to avoid double-counting."};
+ if(id==="cfa"&&S.pell2)return {block:true,msg:"Disabled while \"Double the Maximum Pell Grant\" is selected (College for All already includes doubling Pell)."};
  // Non-blocking overlap / baseline-interaction warnings
  if(id==="l_rates"&&(S.brk||0)<0)return {block:false,msg:"Contradiction note: Letting the 2017 cuts expire raises brackets while your Income Tax Bracket slider lowers them."};
  if(id==="l_rates"&&((S.brk||0)>0||(S.top4||0)>0))return {block:false,msg:"Overlap note: Stacking with bracket sliders may double-count top-rate changes."};
@@ -579,6 +581,8 @@ function impact(o){
   if(o.id==="bmt"&&S.bmt&&wealthOn())return 0;
   if(o.id==="pell2"&&S.pell2&&S.cfa)return 0;
   if(o.id==="l_ctc"&&S.l_ctc&&S.ctc)return 0;
+  if(o.id==="ss5"&&S.ss5&&SS_CUTS.some(k=>S[k]))return 0;
+  if(o.id==="l_mcd"&&S.l_mcd&&(S.mcap||S.fmap))return 0;
   if(o.fn)return S[o.id]?o.fn():0;
   if(o.type==="slider"){const v=S[o.id]!==undefined?S[o.id]:o.def;let x=(v-o.def)*o.per; if(o.neg)x=-x; return x;}
   return S[o.id]?o.b:0;
@@ -754,6 +758,13 @@ function renderTabs(){const t=$("tabs");t.innerHTML="";
   const n=catCount(c.k);b.innerHTML=c.n+(n?'<span class="cnt">'+n+'</span>':"");b.onclick=()=>{curCat=c.k;query="";$("q").value="";renderTabs();renderOpts();};t.appendChild(b);});}
 function amtHTML(x){const cls=x>0?"pos":(x<0?"neg":"zero");return '<span class="opt-amt '+cls+'">'+(x===0?"$0":fmtB(x,true))+'</span>';}
 function sliderLabel(o,v){if(o.lab)return o.lab(v);if(o.abs)return v+o.unit;const s=v>0?"+":"";return s+(Math.round(v*10)/10)+" "+o.unit;}
+function syncConflicts(){
+ document.querySelectorAll("#opts .opt").forEach(div=>{
+  const id=div.id.slice(2);const o=BY[id];if(!o||o.type==="wealth")return;
+  const cf=conflictInfo(o);const el=div.querySelector(".opt-cf");
+  if(el){if(cf){el.textContent=cf.msg;el.style.display="";}else{el.textContent="";el.style.display="none";}}
+ });
+}
 function renderOpts(){const box=$("opts");box.innerHTML="";
  let list;
  if(query){list=O.filter(o=>(o.t+" "+o.d).toLowerCase().includes(query));}
@@ -780,12 +791,12 @@ function renderOpts(){const box=$("opts");box.innerHTML="";
   if(o.type!=="slider")html+='<label class="sw"><input type="checkbox" '+(S[o.id]?"checked":"")+(locked?" disabled":"")+' aria-label="'+o.t.replace(/"/g,"")+'"><span></span></label>';
   html+='<div class="opt-title">'+o.t+rough+grp+lockTag+capTag+'</div>'+amtHTML(o.type==="slider"?x:potential(o))+'</div>';
   if(o.d)html+='<div class="opt-desc">'+o.d+'</div>';
-  if(cf)html+='<div class="opt-desc" style="color:var(--gold);font-weight:550">'+cf.msg+'</div>';
+  html+='<div class="opt-desc opt-cf" style="color:var(--gold);font-weight:550;'+(cf?"":"display:none")+'">'+(cf?cf.msg:"")+'</div>';
   if(o.type==="slider"){const v=S[o.id]!==undefined?S[o.id]:o.def;html+='<div class="sl"><input type="range" min="'+o.min+'" max="'+capMax+'" step="'+o.step+'" value="'+Math.min(v,capMax)+'"'+(chLocked?" disabled":"")+' aria-label="'+o.t.replace(/"/g,"")+'"><span class="val">'+sliderLabel(o,Math.min(v,capMax))+'</span></div>';}
   html+='<div class="opt-src">'+o.src+'</div>';
   div.innerHTML=html;
   if(!locked){
-   if(o.type==="slider"){const r=div.querySelector("input[type=range]");r.oninput=()=>{curPreset=null;renderPresets();S[o.id]=parseFloat(r.value);div.querySelector(".val").textContent=sliderLabel(o,S[o.id]);const nx=impact(o);div.querySelector(".opt-amt").outerHTML=amtHTML(nx);div.classList.toggle("on",nx!==0);O.filter(p=>p.fn).forEach(p=>{const e=document.querySelector("#o_"+p.id+" .opt-amt");if(e)e.outerHTML=amtHTML(potential(p));});update();renderTabs();};r.onchange=()=>{if(curCat==="selected"&&!isOptionActive(o))renderOpts();};}
+   if(o.type==="slider"){const r=div.querySelector("input[type=range]");r.oninput=()=>{curPreset=null;renderPresets();S[o.id]=parseFloat(r.value);div.querySelector(".val").textContent=sliderLabel(o,S[o.id]);const nx=impact(o);div.querySelector(".opt-amt").outerHTML=amtHTML(nx);div.classList.toggle("on",nx!==0);O.filter(p=>p.fn).forEach(p=>{const e=document.querySelector("#o_"+p.id+" .opt-amt");if(e)e.outerHTML=amtHTML(potential(p));});syncConflicts();update();renderTabs();};r.onchange=()=>{if(curCat==="selected"&&!isOptionActive(o))renderOpts();};}
    else{const c=div.querySelector("input");c.onchange=()=>{curPreset=null;renderPresets();if(c.checked&&o.g){O.forEach(p=>{if(p.g===o.g&&p.id!==o.id)S[p.id]=false;});}S[o.id]=c.checked;renderOpts();update();renderTabs();};}
   }
   box.appendChild(div);});}
@@ -796,9 +807,11 @@ const WT_PRESETS=[
  {n:"Warren 2021",d:"2% above $50M, 3% above $1B",thr:1,rate:2,sur:1,av:15},
  {n:"Light Touch",d:"1% above $100M",thr:2,rate:1,sur:0,av:25}];
 function wealthPanel(o){const div=document.createElement("div");div.id="o_wt";
- function draw(){const locked=isLocked(o),c=wealthCalc(),w=c.w,on=wealthOn();div.className="opt wt"+(on?" on":"")+(locked?" locked":"");
+ function bmtMsg(){return (S.bmt&&wealthOn())?'Note: "Billionaire Minimum Income Tax" is selected and will not be counted while a wealth tax is active, since both hit the same people.':"";}
+ function draw(){const locked=isLocked(o),c=wealthCalc(),w=c.w,on=wealthOn(),bm=bmtMsg();div.className="opt wt"+(on?" on":"")+(locked?" locked":"");
   let h='<div class="opt-top"><div class="opt-title">'+o.t+'<span class="tag">Model</span>'+(locked?'<span class="tag lock">Locked by Challenge</span>':'')+'</div>'+amtHTML(on?Math.round(c.tot):0)+'</div>';
   h+='<div class="opt-desc">'+o.d+'</div>';
+  h+='<div class="opt-desc wt-bmt" style="color:var(--gold);font-weight:550;'+(bm?"":"display:none")+'">'+bm+'</div>';
   h+='<div class="wt-lbl">Applies to Net Worth Above</div><div class="seg-btns">'+WT_THR.map((T,i)=>'<button type="button" data-thr="'+i+'" aria-pressed="'+(i===w.thr)+'"'+(locked?" disabled":"")+'>'+T.l+'</button>').join("")+'</div>';
   const row=(key,label,min,max,step,val,fmt)=>'<div class="wt-row"><label>'+label+'</label><input type="range" data-k="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"'+(locked?" disabled":"")+' aria-label="'+label+'"><span class="val">'+fmt(val)+'</span></div>';
   h+=row("wt_rate","Yearly Rate",0,8,0.5,w.rate,v=>v+"%");
@@ -816,6 +829,7 @@ function wealthPanel(o){const div=document.createElement("div");div.id="o_wt";
    div.querySelectorAll("[data-off]").forEach(b=>b.onclick=()=>{curPreset=null;renderPresets();S.wt_rate=0;S.wt_sur=0;changed();});
    div.querySelectorAll("input[type=range]").forEach(r=>{r.oninput=()=>{curPreset=null;renderPresets();S[r.dataset.k]=parseFloat(r.value);const c2=wealthCalc();r.nextElementSibling.textContent=r.dataset.k==="wt_sur"?"+"+r.value+"%":r.value+"%";
      div.querySelector(".opt-amt").outerHTML=amtHTML(wealthOn()?Math.round(c2.tot):0);div.classList.toggle("on",wealthOn());
+     const bm2=bmtMsg(),be=div.querySelector(".wt-bmt");if(be){if(bm2){be.textContent=bm2;be.style.display="";}else{be.textContent="";be.style.display="none";}}
      div.querySelector(".wt-info").innerHTML='Hits <b>'+c2.T.n+'</b> households. '+(wealthOn()?'First year: <b>'+fmtB(c2.first)+'</b>. Ten years: <b>'+fmtB(c2.tot)+'</b>, after avoidance and the tax slowly shrinking the fortunes it taxes.':'Move the rate slider to switch it on.');
      update();renderTabs();};r.onchange=()=>{if(curCat==="selected"&&!wealthOn())renderOpts();else draw();};});
   }}

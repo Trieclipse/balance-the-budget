@@ -31,76 +31,74 @@
 
 <!-- Tab icon -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4a'/%3E%3Crect x='12' y='34' width='9' height='18' rx='2' fill='%23b8861f'/%3E%3Crect x='27.5' y='24' width='9' height='28' rx='2' fill='%23b8861f'/%3E%3Crect x='43' y='14' width='9' height='38' rx='2' fill='%23c2413a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
 :root{--bg:#f5f3ee;--ink:#1b1f27;--muted:#5f6775;--card:#ffffff;--card2:#faf8f4;--line:#e2ddd2;--red:#c2413a;--green:#2b8a57;--blue:#2c5fa8;--gold:#b8861f;--navy:#1d2b4a;
---c1:#2c5fa8;--c2:#4f86c6;--c3:#7aa7d9;--c4:#a9c6e8;--c5:#cfdff2;--s1:#b8861f;--s2:#d2a24a;--s3:#c2413a;--s4:#8e5aa8;--s5:#5f6775;--s6:#2b8a57}
+--font-body:"Saira",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-head:"Ubuntu",system-ui,-apple-system,"Segoe UI",sans-serif;
+--c1:#2455a4;--c2:#0f8b8d;--c3:#d9822b;--c4:#3ba3d0;--c5:#6b9e3e;--s1:#b8861f;--s2:#d2a24a;--s3:#c2413a;--s4:#8e5aa8;--s5:#5f6775;--s6:#2b8a57}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1218;--ink:#eceff4;--muted:#99a2b2;--card:#181c25;--card2:#1e2330;--line:#2a3140;--red:#ef6b63;--green:#4cc082;--blue:#79a6f2;--gold:#e3b04f;--navy:#c9d6f2;
---c1:#79a6f2;--c2:#5b8ad6;--c3:#4670b4;--c4:#355a93;--c5:#2a4673;--s1:#e3b04f;--s2:#c99436;--s3:#ef6b63;--s4:#b689d0;--s5:#8d96a6;--s6:#4cc082}}
+--c1:#5a92ec;--c2:#2ec4b6;--c3:#eba04d;--c4:#6bc4eb;--c5:#8ec25f;--s1:#e3b04f;--s2:#c99436;--s3:#ef6b63;--s4:#b689d0;--s5:#8d96a6;--s6:#4cc082}}
 :root[data-theme="dark"]{--bg:#0f1218;--ink:#eceff4;--muted:#99a2b2;--card:#181c25;--card2:#1e2330;--line:#2a3140;--red:#ef6b63;--green:#4cc082;--blue:#79a6f2;--gold:#e3b04f;--navy:#c9d6f2;
---c1:#79a6f2;--c2:#5b8ad6;--c3:#4670b4;--c4:#355a93;--c5:#2a4673;--s1:#e3b04f;--s2:#c99436;--s3:#ef6b63;--s4:#b689d0;--s5:#8d96a6;--s6:#4cc082}
+--c1:#5a92ec;--c2:#2ec4b6;--c3:#eba04d;--c4:#6bc4eb;--c5:#8ec25f;--s1:#e3b04f;--s2:#c99436;--s3:#ef6b63;--s4:#b689d0;--s5:#8d96a6;--s6:#4cc082}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
-.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.48;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3,.heading{font-family:var(--font-head);letter-spacing:-0.015em}
 .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow{margin:0;font-family:var(--font-head);color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:700;line-height:1.3}
 .theme-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none}
 .theme-btn:hover{border-color:var(--gold);color:var(--ink)}
-.hdr-in{max-width:1180px;margin:0 auto;padding:32px 16px 18px}
+.hdr-in{max-width:1180px;margin:0 auto;padding:28px 16px 16px}
 .hdr-lead{margin:0;max-width:760px;color:var(--muted);font-size:17px}
+.bench{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:14px;padding:7px 13px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bench-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.bench-lbl{font-family:var(--font-head);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);white-space:nowrap}
+.bench-txt b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.bench-sep{opacity:.5;margin:0 2px}
 </style>
 </head>
 <body>
 <header>
 <div class="hdr-in">
 <div class="hdr-top">
-<p style="margin:0;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:11.5px;font-weight:700">An interactive budget game · data through FY2026</p>
+<p class="eyebrow">An interactive budget game · data through FY2026</p>
 <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
 </div>
-<h1 class="serif" style="margin:10px 0 8px;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:700">Balance the Budget</h1>
-<p class="hdr-lead">Washington spent <b style="color:var(--ink)">$7.40 trillion</b> in fiscal 2026 and collected <b style="color:var(--ink)">$5.40 trillion</b>, leaving a <b style="color:var(--red)">$1.99 trillion deficit</b>. On current law, CBO sees the yearly gap reaching about <b style="color:var(--ink)">$3.1 trillion by 2036</b>, with debt at 120% of the economy. Pick taxes and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $20 trillion of 10-year savings.</p>
+<h1 style="margin:10px 0 8px;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:700">Balance the Budget</h1>
+<p class="hdr-lead">Washington spent <b style="color:var(--ink)">$7.40 trillion</b> in fiscal 2026 — including <b style="color:var(--ink)">$1.05 trillion in net interest</b>, more than the $965 billion defense budget — and collected <b style="color:var(--ink)">$5.40 trillion</b>, leaving a <b style="color:var(--red)">$1.99 trillion deficit</b>. On current law, CBO sees the yearly gap reaching <b style="color:var(--ink)">$3.1 trillion by 2036</b>, with debt climbing to 120% of the economy. Pick tax and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $20 trillion in 10-year savings.</p>
+<div class="bench" aria-label="FY2026 debt benchmark">
+<span class="bench-dot" aria-hidden="true"></span>
+<span class="bench-lbl">FY2026 Benchmark</span>
+<span class="bench-txt">Debt held by the public: <b>~$32T</b> <span class="bench-sep">·</span> <b>100% of GDP</b></span>
+</div>
 </div>
 </header>
 
 <style>
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 22px}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.fact .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.fact .v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-.fact .n{font-size:12px;color:var(--muted)}
-</style>
-<section class="wrap" aria-label="Fiscal 2026 at a glance">
-<div class="facts">
-<div class="fact"><div class="k">FY2026 revenue</div><div class="v">$5.40T</div><div class="n">+3% from FY2025</div></div>
-<div class="fact"><div class="k">FY2026 spending</div><div class="v">$7.40T</div><div class="n">+6% from FY2025</div></div>
-<div class="fact"><div class="k">FY2026 deficit</div><div class="v" style="color:var(--red)">$1.99T</div><div class="n">3rd largest on record</div></div>
-<div class="fact"><div class="k">Net interest</div><div class="v">$1.05T</div><div class="n">more than defense ($965B)</div></div>
-<div class="fact"><div class="k">Debt held by public</div><div class="v">~$32T</div><div class="n">100% of GDP</div></div>
-</div>
-</section>
-
-<style>
 .board{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .board-in{max-width:1180px;margin:0 auto;padding:10px 16px}
-.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ctr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
 .ctr .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctr .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;transition:color .3s}
 .ctr .d{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.show-xs{display:none}
 .meter{margin-top:8px;display:flex;align-items:center;gap:10px}
 .meter-bar{flex:1;height:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;position:relative}
 .meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:999px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .meter-lbl{font-size:13px;font-weight:700;min-width:150px;text-align:right;font-variant-numeric:tabular-nums}
-@media (max-width:760px){.counters{grid-template-columns:repeat(2,1fr)}.ctr.hide-m{display:none}.ctr .v{font-size:18px}.meter-lbl{min-width:0;font-size:12px}}
+@media (max-width:760px){.counters{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ctr .v{font-size:18px}.meter-lbl{min-width:0;font-size:12px}}
 </style>
 <div class="board" id="board">
 <div class="board-in">
 <div class="counters">
-<div class="ctr"><div class="k">2036 deficit</div><div class="v" id="cDef" style="color:var(--red)">$3.10T</div><div class="d" id="cDefD">baseline $3.10T</div></div>
-<div class="ctr"><div class="k">2036 debt / GDP</div><div class="v" id="cDebt">121%</div><div class="d" id="cDebtD">baseline 121%</div></div>
-<div class="ctr"><div class="k">10-yr savings</div><div class="v" id="cSav">$0</div><div class="d" id="cSavD">incl. interest</div></div>
-<div class="ctr hide-m"><div class="k">2036 revenue</div><div class="v" id="cRev">$8.30T</div><div class="d" id="cRevD">18% of GDP</div></div>
-<div class="ctr hide-m"><div class="k">2036 spending</div><div class="v" id="cSpe">$11.40T</div><div class="d" id="cSpeD">24% of GDP</div></div>
+<div class="ctr"><div class="k">2036 deficit</div><div class="v" id="cDef" style="color:var(--red)">$3.10T</div><div class="d" id="cDefD"><span class="hide-xs">baseline $3.10T</span><span class="show-xs">base $3.10T</span></div></div>
+<div class="ctr"><div class="k">2036 debt / GDP</div><div class="v" id="cDebt">121%</div><div class="d" id="cDebtD"><span class="hide-xs">baseline 121% · today ~100%</span><span class="show-xs">base 121%</span></div></div>
+<div class="ctr"><div class="k">10-yr savings</div><div class="v" id="cSav">$0</div><div class="d" id="cSavD"><span class="hide-xs">incl. interest</span><span class="show-xs">incl. $0 int.</span></div></div>
 </div>
 <div class="meter"><div class="meter-bar"><div class="meter-fill" id="meter"></div></div><div class="meter-lbl" id="meterLbl">0% of the 2036 gap closed</div></div>
 </div>
@@ -117,7 +115,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .panel h2{margin:0 0 4px;font-size:20px}
 .panel .sub{margin:0 0 12px;color:var(--muted);font-size:13.5px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs-wrap{margin-bottom:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0}
 .tab{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:600}
 .tab.sel-tab{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
 .tab[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
@@ -128,14 +127,40 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 .btn.pri{background:var(--navy);color:var(--bg);border-color:var(--navy)}
 .btn.pri:hover{opacity:.9}
 .search{flex:1;min-width:140px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:14px}
-.strip{margin-bottom:12px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
-.strip-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.drawer{margin-bottom:10px;border-radius:12px;border:1px solid var(--line);overflow:hidden;transition:border-color .2s,background .2s}
+.drawer-preset{background:color-mix(in srgb,var(--gold) 9%,var(--card));border-color:color-mix(in srgb,var(--gold) 28%,var(--line))}
+.drawer-challenge{background:color-mix(in srgb,var(--blue) 9%,var(--card));border-color:color-mix(in srgb,var(--blue) 28%,var(--line))}
+.drawer-hd{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:0;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.drawer-hd:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.drawer-hd:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:11px}
+.drawer-hd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.drawer-badge{font-family:var(--font-head);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:2px 7px;border-radius:999px;flex:none}
+.drawer-preset .drawer-badge{color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+.drawer-challenge .drawer-badge{color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,var(--card))}
+.drawer-title{font-family:var(--font-head);font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer-hd-r{display:flex;align-items:center;gap:7px;flex:none;min-width:0}
+.drawer-meta{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:155px}
+.drawer-preset .drawer-meta.active{background:var(--gold);color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.drawer-challenge .drawer-meta.active{background:var(--navy);color:var(--bg);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.drawer-chev{font-size:12px;color:var(--muted);transition:transform .2s ease;display:inline-block;line-height:1}
+.drawer.collapsed .drawer-chev{transform:rotate(-90deg)}
+.drawer-body{padding:0 12px 11px}
+.drawer.collapsed .drawer-body{display:none}
+.drawer-hint{font-size:12px;color:var(--muted);margin:0 0 8px}
+.ch-status-wrap{padding:0 12px 11px}
+.ch-status-wrap:empty{display:none}
+.drawer-challenge.collapsed .ch-status-wrap{padding-top:2px}
+.opts-section{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.opts-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.opts-hd-lbl{font-family:var(--font-head);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.opts-hd-cnt{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .strip-btns{display:flex;flex-wrap:wrap;gap:6px}
 .pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:650;cursor:pointer;transition:border-color .15s,background .15s}
 .pill:hover{border-color:var(--gold)}
 .pill[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.pill.ch-pill:hover{border-color:var(--blue)}
 .pill.ch-pill[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
-.ch-status{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:12.5px;border:1px solid var(--line);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ch-status{margin-top:0;padding:8px 10px;border-radius:10px;font-size:12.5px;border:1px solid var(--line);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .ch-status.pass{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--card));color:var(--green);font-weight:650}
 .ch-note{font-size:11.5px;color:var(--muted);margin-top:4px}
 .opts{display:flex;flex-direction:column;gap:8px;max-height:none}
@@ -174,15 +199,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 @media (max-width:520px){.wt-row{grid-template-columns:1fr 56px}.wt-row input{grid-column:1/3;grid-row:2}}
 .wt-info{margin-top:12px;font-size:13.5px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
 .wt-cmp{margin-top:10px;font-size:12.5px;color:var(--muted)}
-.charts{grid-area:charts;display:flex;flex-direction:column;gap:16px;position:sticky;top:120px}
+.charts{grid-area:charts;display:flex;flex-direction:column;gap:16px;position:sticky;top:110px}
 @media (max-width:900px){.charts{position:static}}
 .stack{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--card2);border:1px solid var(--line)}
-.seg{height:100%;transition:width .5s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden}
-.stk-row{display:grid;grid-template-columns:78px 1fr 64px;gap:8px;align-items:center;margin:8px 0}
+.seg{height:100%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.seg+.seg{box-shadow:inset 1px 0 0 rgba(255,255,255,.22)}
+.stk-row{display:grid;grid-template-columns:78px 1fr 64px;gap:8px;align-items:center;margin:6px 0}
 .stk-row .lbl{font-size:12.5px;font-weight:700}
 .stk-row .tot{font-size:12.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted);margin-top:6px}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 11px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.legend-rev{margin:2px 0 7px}
+.legend-spe{margin:7px 0 10px}
 .gap{font-size:13px;margin-top:4px}
 .mix{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--card2);border:1px solid var(--line);margin:6px 0}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
@@ -208,32 +236,47 @@ svg text{font-family:inherit}
 .noscript{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px}
 .tag.conflict{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
 @media (max-width:600px){
- .hdr-in{padding:20px 14px 14px}
+ .hide-xs{display:none}
+ .show-xs{display:inline}
+ .hdr-in{padding:16px 14px 12px}
+ .eyebrow{font-size:10.5px;letter-spacing:.06em}
  .hdr-lead{font-size:15px;line-height:1.45}
  header h1{font-size:clamp(26px,7vw,48px)!important}
- .facts{gap:8px;margin:4px 0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
- .fact{padding:10px 12px}
- .fact .k{font-size:10.5px}
- .fact .v{font-size:18px}
- .fact .n{font-size:11px}
+ .bench{display:flex;margin-top:10px;padding:7px 11px;font-size:12.5px}
+ .board-in{padding:8px 10px}
+ .counters{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .ctr{padding:6px 8px;border-radius:10px}
+ .ctr .k{font-size:9.5px;letter-spacing:.04em}
+ .ctr .v{font-size:clamp(14.5px,4.2vw,18px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ctr .d{font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .meter{margin-top:6px;gap:8px}
+ .meter-lbl{font-size:11.5px}
  .panel{padding:13px}
  .panel h2{font-size:17.5px}
  .panel .sub{font-size:12.5px}
+ .stk-row{grid-template-columns:62px 1fr 52px;gap:6px}
+ .stk-row .lbl,.stk-row .tot{font-size:12px}
+ .drawer-hd{padding:9px 11px}
+ .drawer-meta{max-width:130px;font-size:11px}
+ .drawer-body{padding:0 11px 10px}
+ .ch-status-wrap{padding:0 11px 10px}
+ .tabs-wrap{position:relative;margin:0 -13px 10px;padding:0 13px}
+ .tabs-wrap::after{content:"";position:absolute;right:0;top:0;bottom:4px;width:28px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--card))}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 20px 4px 0;margin-bottom:0}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{flex:none;white-space:nowrap;font-size:12px;padding:5px 10px}
  .opt{padding:9px 10px}
  .opt-title{font-size:13.5px}
  .opt-amt{font-size:12.5px}
  .opt-desc{font-size:12px}
  .opt-src{font-size:10.5px}
- .tab{font-size:12px;padding:5px 10px}
  .pill{font-size:11.5px;padding:4px 9px}
  .btn{font-size:12px;padding:6px 10px}
  #dlCard{display:none}
  .search{font-size:16px}
- .ctr{padding:7px 10px}
- .ctr .k{font-size:10px}
- .ctr .v{font-size:16.5px}
- .ctr .d{font-size:10.5px}
- .meter-lbl{font-size:11.5px}
+}
+@media (max-width:420px){
+ .drawer-badge{display:none}
 }
 </style>
 
@@ -251,31 +294,32 @@ svg text{font-family:inherit}
 
 <div class="charts">
 <div class="panel">
-<h2 class="serif">The 2036 Budget, Your Way</h2>
+<h2>The 2036 Budget, Your Way</h2>
 <p class="sub">Revenue vs. spending in 2036. The red sliver is the gap you still need to close.</p>
+<div class="legend legend-rev" id="legendRev" aria-label="Revenue categories"></div>
 <div class="stk-row"><div class="lbl">Revenue</div><div class="stack" id="stRev"></div><div class="tot" id="stRevT">$8.30T</div></div>
 <div class="stk-row"><div class="lbl">Spending</div><div class="stack" id="stSpe"></div><div class="tot" id="stSpeT">$11.40T</div></div>
-<div class="legend" id="legend"></div>
+<div class="legend legend-spe" id="legendSpe" aria-label="Spending categories"></div>
 <div class="gap" id="gapTxt"></div>
 </div>
 <div class="panel">
-<h2 class="serif">Debt Held by the Public (% of GDP)</h2>
+<h2>Debt Held by the Public (% of GDP)</h2>
 <p class="sub">Dashed line is CBO's current-law path. Solid is yours.</p>
 <svg id="debtChart" viewBox="0 0 600 250" width="100%" role="img" aria-label="Debt to GDP chart"></svg>
 </div>
 <div class="panel">
-<h2 class="serif">Yearly Deficit ($ Trillions)</h2>
+<h2>Yearly Deficit ($ Trillions)</h2>
 <p class="sub">Faded bars are the baseline. Bars below the line are surpluses.</p>
 <svg id="defChart" viewBox="0 0 600 220" width="100%" role="img" aria-label="Yearly deficit chart"></svg>
 </div>
 <div class="panel">
-<h2 class="serif">Who Feels It? &amp; Political Odds</h2>
+<h2>Who Feels It? &amp; Political Odds</h2>
 <p class="sub">Rough distributional burden (right, red) vs. net relief (left, green), plus congressional feasibility.</p>
 <div class="who-list" id="whoList"></div>
 <div class="pol-box" id="polBox"></div>
 </div>
 <div class="panel">
-<h2 class="serif">Your Plan's Mix</h2>
+<h2>Your Plan's Mix</h2>
 <div class="mix" id="mix"></div>
 <div class="gap" id="mixTxt">Pick some options to see the split between new revenue and spending cuts.</div>
 <div style="height:10px"></div>
@@ -284,7 +328,7 @@ svg text{font-family:inherit}
 </div>
 
 <div class="panel policy">
-<h2 class="serif">Your Policy Menu</h2>
+<h2>Your Policy Menu</h2>
 <p class="sub">Each figure is the 10-year effect on the deficit. Green lowers it, red raises it. Interest savings are added on top automatically.</p>
 <div class="tools">
 <input class="search" id="q" type="search" placeholder="Search Options">
@@ -292,17 +336,35 @@ svg text{font-family:inherit}
 <button class="btn" id="share" type="button">Share Plan</button>
 <button class="btn pri" id="dlCard" type="button">Download Card</button>
 </div>
-<div class="strip">
-<div class="strip-lbl"><span>Load a Preset Plan</span><span style="font-weight:500;text-transform:none;letter-spacing:0">Starting points you can remix</span></div>
+<div class="drawer drawer-preset" id="presetDrawer">
+<button class="drawer-hd" id="presetToggle" type="button" aria-expanded="true" aria-controls="presetBody">
+<span class="drawer-hd-l"><span class="drawer-badge">Presets</span><span class="drawer-title">Load a Preset Plan</span></span>
+<span class="drawer-hd-r"><span class="drawer-meta" id="presetMeta">5 starting points</span><span class="drawer-chev" aria-hidden="true">▾</span></span>
+</button>
+<div class="drawer-body" id="presetBody">
+<p class="drawer-hint">Starting points you can remix — click again to clear.</p>
 <div class="strip-btns" id="presets"></div>
 </div>
-<div class="strip">
-<div class="strip-lbl"><span>Challenge Mode</span><span style="font-weight:500;text-transform:none;letter-spacing:0">Locks disallowed options</span></div>
-<div class="strip-btns" id="challenges"></div>
-<div id="chStatus"></div>
 </div>
-<div class="tabs" id="tabs"></div>
+<div class="drawer drawer-challenge" id="chDrawer">
+<button class="drawer-hd" id="chToggle" type="button" aria-expanded="true" aria-controls="chBody">
+<span class="drawer-hd-l"><span class="drawer-badge">Challenge</span><span class="drawer-title">Challenge Mode</span></span>
+<span class="drawer-hd-r"><span class="drawer-meta" id="chMeta">Optional rules</span><span class="drawer-chev" aria-hidden="true">▾</span></span>
+</button>
+<div class="drawer-body" id="chBody">
+<p class="drawer-hint">Locks disallowed options to test specific constraints.</p>
+<div class="strip-btns" id="challenges"></div>
+</div>
+<div class="ch-status-wrap" id="chStatus"></div>
+</div>
+<div class="opts-section">
+<div class="opts-hd">
+<span class="opts-hd-lbl">Browse &amp; Toggle Policies</span>
+<span class="opts-hd-cnt" id="optsCount">0 selected</span>
+</div>
+<div class="tabs-wrap"><div class="tabs" id="tabs"></div></div>
 <div class="opts" id="opts"><div class="noscript">The policy menu needs JavaScript. Open this page in a browser to play: about 100 tax and spending options across income taxes, payroll taxes, business taxes, a build-your-own wealth tax, new taxes and tariffs, the 2025 tax law, Social Security, Medicare and Medicaid, defense, other programs, big ideas like a universal basic income and free college, and new spending or tax cuts.</div></div>
+</div>
 </div>
 </section>
 
@@ -313,7 +375,7 @@ svg text{font-family:inherit}
 </style>
 <section class="wrap" aria-label="How this works and sources">
 <div class="panel" style="margin-bottom:16px">
-<h2 class="serif" style="margin-bottom:10px">How the Math Works</h2>
+<h2 style="margin-bottom:10px">How the Math Works</h2>
 <div class="notes">
 <div><h3>The Baseline</h3><p>FY2026 actuals come from Treasury's final Monthly Treasury Statement (Sept. 2026) and CBO's Nov. 2026 Monthly Budget Review ($5.40T revenue, $7.40T outlays, $1.99T deficit, debt at 100% of GDP). The 10-year path follows CBO's February 2026 outlook: about $24.4 trillion in deficits over 2027–2036, a $3.1 trillion deficit in 2036, and debt near 120% of GDP. The 2036 revenue and spending splits shown here are rounded approximations of that baseline.</p></div>
 <div><h3>The Options</h3><p>Most estimates come directly from CBO's <i>Options for Reducing the Deficit: 2027 to 2036</i> (Dec. 2026), scored on the post-2025-law baseline, supplemented by CBO's Dec. 2024 compendium (via CRFB) for options not rescored in 2026. Options marked <span class="tag">Rough</span> use Treasury, CBO cost estimates for past bills, or simple arithmetic on the baseline. Treat every number as a well-sourced ballpark, not an official legislative score.</p></div>
@@ -702,6 +764,11 @@ function renderTradeoffs(r){
 }
 
 // ---------- Presets & Challenges UI ----------
+function setDrawer(drawerId,toggleId,open){
+ const d=$(drawerId),t=$(toggleId);if(!d||!t)return;
+ d.classList.toggle("collapsed",!open);
+ t.setAttribute("aria-expanded",String(open));
+}
 function matchesPreset(p){
  const keys=Object.keys(p.set);
  for(const k of keys){
@@ -718,8 +785,10 @@ function matchesPreset(p){
 }
 function renderPresets(){
  const box=$("presets"); box.innerHTML="";
+ let activeName="";
  PRESETS.forEach(p=>{
   const isActive=(curPreset===p.id)||matchesPreset(p);
+  if(isActive)activeName=p.n;
   const b=document.createElement("button"); b.type="button"; b.className="pill"; b.title=p.d;
   b.setAttribute("aria-pressed",String(isActive));
   b.textContent=p.n;
@@ -741,9 +810,12 @@ function renderPresets(){
   };
   box.appendChild(b);
  });
+ const meta=$("presetMeta");
+ if(meta){meta.textContent=activeName||"5 starting points";meta.classList.toggle("active",!!activeName);}
 }
 function renderChallenges(){
  const box=$("challenges"); box.innerHTML="";
+ const ch=activeCh();
  CHALLENGES.forEach(c=>{
   const b=document.createElement("button"); b.type="button"; b.className="pill ch-pill"; b.title=c.desc;
   b.setAttribute("aria-pressed",String(curCh===c.id));
@@ -756,6 +828,8 @@ function renderChallenges(){
   };
   box.appendChild(b);
  });
+ const meta=$("chMeta");
+ if(meta){meta.textContent=ch?ch.n:"Optional rules";meta.classList.toggle("active",!!ch);}
 }
 function updateChallengeStatus(r,d36,debtPct){
  const box=$("chStatus"); const ch=activeCh();
@@ -769,8 +843,9 @@ let curCat="indiv",query="";
 function totalActiveCount(){return O.filter(isOptionActive).length;}
 function catCount(k){if(k==="selected")return totalActiveCount();return O.filter(o=>o.c===k&&isOptionActive(o)).length;}
 function renderTabs(){const t=$("tabs");t.innerHTML="";
+ const oc=$("optsCount");if(oc)oc.textContent=totalActiveCount()+" selected";
  CATS.forEach(c=>{const b=document.createElement("button");b.className="tab"+(c.k==="selected"?" sel-tab":"");b.type="button";b.setAttribute("aria-pressed",String(c.k===curCat&&!query));
-  const n=catCount(c.k);b.innerHTML=c.n+(n?'<span class="cnt">'+n+'</span>':"");b.onclick=()=>{curCat=c.k;query="";$("q").value="";renderTabs();renderOpts();};t.appendChild(b);});}
+  const n=catCount(c.k);b.innerHTML=c.n+(n?'<span class="cnt">'+n+'</span>':"");b.onclick=()=>{curCat=c.k;query="";$("q").value="";renderTabs();renderOpts();const active=$("tabs").querySelector('[aria-pressed="true"]');if(active&&active.scrollIntoView)active.scrollIntoView({behavior:"smooth",inline:"nearest",block:"nearest"});};t.appendChild(b);});}
 function amtHTML(x){const cls=x>0?"pos":(x<0?"neg":"zero");return '<span class="opt-amt '+cls+'">'+(x===0?"$0":fmtB(x,true))+'</span>';}
 function sliderLabel(o,v){if(o.lab)return o.lab(v);if(o.abs)return v+o.unit;const s=v>0?"+":"";return s+(Math.round(v*10)/10)+" "+o.unit;}
 function syncConflicts(){
@@ -861,15 +936,34 @@ function debtChart(r){const svg=$("debtChart");svg.innerHTML="";const W0=600,H=2
  const x=i=>L+i*(W0-L-R)/10,y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
  for(let v=lo;v<=hi;v+=10){svg.appendChild(el("line",{x1:L,x2:W0-R,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":1}));svg.appendChild(el("text",{x:L-6,y:y(v)+4,"text-anchor":"end","font-size":11,fill:"var(--muted)"},v+"%"));}
  yrs.forEach((yr,i)=>{if(i%2===0)svg.appendChild(el("text",{x:x(i),y:H-8,"text-anchor":"middle","font-size":11,fill:"var(--muted)"},yr));});
- if(lo<=100&&hi>=100){svg.appendChild(el("line",{x1:L,x2:W0-R,y1:y(100),y2:y(100),stroke:"var(--muted)","stroke-width":1,"stroke-dasharray":"2 3",opacity:.6}));}
+ if(lo<=100&&hi>=100){
+  svg.appendChild(el("line",{x1:L,x2:W0-R,y1:y(100),y2:y(100),stroke:"var(--muted)","stroke-width":1.2,"stroke-dasharray":"3 3",opacity:.7}));
+  svg.appendChild(el("text",{x:L+6,y:y(100)+13,"text-anchor":"start","font-size":10.5,"font-weight":600,fill:"var(--muted)"},"Today: 100% (~$32T)"));
+ }
  const path=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ");
  const area=path(mine)+" L"+x(10)+" "+y(lo)+" L"+x(0)+" "+y(lo)+" Z";
  svg.appendChild(el("path",{d:area,fill:"var(--blue)",opacity:.10}));
  svg.appendChild(el("path",{d:path(base),fill:"none",stroke:"var(--red)","stroke-width":2,"stroke-dasharray":"6 5"}));
  svg.appendChild(el("path",{d:path(mine),fill:"none",stroke:"var(--blue)","stroke-width":3,"stroke-linejoin":"round"}));
  svg.appendChild(el("circle",{cx:x(10),cy:y(mine[10]),r:5,fill:"var(--blue)"}));
- svg.appendChild(el("text",{x:x(10)-8,y:y(mine[10])-10,"text-anchor":"end","font-size":13,"font-weight":800,fill:"var(--blue)"},"You: "+Math.round(mine[10])+"%"));
- svg.appendChild(el("text",{x:x(10)-8,y:y(base[10])+(base[10]>=mine[10]?-10:18),"text-anchor":"end","font-size":12,fill:"var(--red)"},"Baseline: "+Math.round(base[10])+"%"));}
+ const yM=y(mine[10]),yB=y(base[10]);
+ const yMin=T+10,yMax=H-B-6,minGap=16;
+ let lm=yM-10;
+ let lb=yB+(base[10]>=mine[10]?-10:18);
+ if(Math.abs(lm-lb)<minGap){
+  const topY=Math.min(yM,yB);
+  if(topY-26>=yMin){
+   if(base[10]>=mine[10]){lb=topY-26;lm=topY-10;}
+   else{lm=topY-26;lb=topY-10;}
+  }else{
+   if(base[10]>=mine[10]){lb=yMin;lm=Math.min(yMax,Math.max(yM+20,lb+minGap));}
+   else{lm=yMin;lb=Math.min(yMax,Math.max(yB+20,lm+minGap));}
+  }
+ }
+ lm=Math.max(yMin,Math.min(yMax,lm));
+ lb=Math.max(yMin,Math.min(yMax,lb));
+ svg.appendChild(el("text",{x:x(10)-8,y:lm,"text-anchor":"end","font-size":13,"font-weight":800,fill:"var(--blue)"},"You: "+Math.round(mine[10])+"%"));
+ svg.appendChild(el("text",{x:x(10)-8,y:lb,"text-anchor":"end","font-size":12,fill:"var(--red)"},"Baseline: "+Math.round(base[10])+"%"));}
 function defChart(r){const svg=$("defChart");svg.innerHTML="";const W0=600,H=220,L=40,R=10,T=12,B=26;
  const all=r.def.concat(BASE_DEF);let hi=Math.max(0,...all)/1000,lo=Math.min(0,...all)/1000;hi=Math.ceil(hi*2)/2;lo=Math.floor(lo*2)/2;if(hi===lo)hi=lo+1;
  const y=v=>T+(hi-v)*(H-T-B)/(hi-lo);const bw=(W0-L-R)/10;
@@ -879,26 +973,28 @@ function defChart(r){const svg=$("defChart");svg.innerHTML="";const W0=600,H=220
   svg.appendChild(el("rect",{x:x0+bw*.26,y:Math.min(y(m),y(0)),width:bw*.48,height:Math.max(1,Math.abs(y(m)-y(0))),fill:m>0?"var(--red)":"var(--green)",rx:3}));
   if(i%2===1||i===0)svg.appendChild(el("text",{x:x0+bw/2,y:H-8,"text-anchor":"middle","font-size":11,fill:"var(--muted)"},yr));});}
 function stacks(r){const rt=Object.values(r.rev36).reduce((a,b)=>a+b,0),st=Object.values(r.spe36).reduce((a,b)=>a+b,0);const mx=Math.max(rt,st);
- function fill(id,obj,meta){const box=$(id);box.innerHTML="";Object.keys(obj).forEach(k=>{const v=Math.max(0,obj[k]);const s=document.createElement("div");s.className="seg";s.style.width=(v/mx*100)+"%";s.style.background=meta[k][1];s.title=meta[k][0]+": "+fmtB(v);if(v/mx>0.09)s.textContent=meta[k][0].split(" ")[0];box.appendChild(s);});
+ function fill(id,obj,meta){const box=$(id);box.innerHTML="";Object.keys(obj).forEach(k=>{const v=Math.max(0,obj[k]);if(!v)return;const s=document.createElement("div");s.className="seg";s.style.width=(v/mx*100)+"%";s.style.background=meta[k][1];s.title=meta[k][0]+": "+fmtB(v);box.appendChild(s);});
   if(id==="stRev"&&st>rt){const g=document.createElement("div");g.className="seg";g.style.width=((st-rt)/mx*100)+"%";g.style.background="repeating-linear-gradient(45deg,var(--red),var(--red) 4px,transparent 4px,transparent 8px)";g.style.opacity=".55";g.title="Gap: "+fmtB(st-rt);box.appendChild(g);}}
  fill("stRev",r.rev36,REV_META);fill("stSpe",r.spe36,SPE_META);
  $("stRevT").textContent=fmtB(rt);$("stSpeT").textContent=fmtB(st);
  const g=st-rt;$("gapTxt").innerHTML=g>0?'Gap in 2036: <b style="color:var(--red)">'+fmtB(g)+'</b>':'Surplus in 2036: <b style="color:var(--green)">'+fmtB(-g)+'</b>';
  return {rt,st};}
-function legend(){const L=$("legend");let h="";for(const k in REV_META)h+='<span><i style="background:'+REV_META[k][1]+'"></i>'+REV_META[k][0]+'</span>';for(const k in SPE_META)h+='<span><i style="background:'+SPE_META[k][1]+'"></i>'+SPE_META[k][0]+'</span>';L.innerHTML=h;}
+function legend(){
+ const mk=meta=>Object.values(meta).map(m=>'<span><i style="background:'+m[1]+'"></i>'+m[0]+'</span>').join("");
+ $("legendRev").innerHTML=mk(REV_META);
+ $("legendSpe").innerHTML=mk(SPE_META);
+}
 
 // ---------- Update ----------
 let lastRun=null;
-function update(){const r=compute();const t=stacks(r);
+function update(){const r=compute();stacks(r);
  const d36=r.def[9],g36=GDP[9];const debtPct=r.debt[9]/g36*100,basePct=r.base[9]/g36*100;
- tween($("cDef"),d36,v=>v<0?"+"+fmtB(-v)+" surplus":fmtB(v));$("cDef").style.color=d36<=0?"var(--green)":"var(--red)";
- $("cDefD").textContent=(d36/g36*100).toFixed(1)+"% of GDP · baseline $3.10T";
+ tween($("cDef"),d36,v=>v<0?"+"+fmtB(-v):fmtB(v));$("cDef").style.color=d36<=0?"var(--green)":"var(--red)";
+ $("cDefD").innerHTML=d36<=0?'<span class="hide-xs">surplus · baseline $3.10T</span><span class="show-xs">surplus</span>':'<span class="hide-xs">'+(d36/g36*100).toFixed(1)+'% of GDP · baseline $3.10T</span><span class="show-xs">base $3.10T</span>';
  tween($("cDebt"),debtPct,v=>Math.round(v)+"%");$("cDebt").style.color=debtPct<=101?"var(--green)":(debtPct<basePct-0.5?"var(--gold)":"var(--ink)");
- $("cDebtD").textContent="baseline "+Math.round(basePct)+"% · today ~100%";
+ $("cDebtD").innerHTML='<span class="hide-xs">baseline '+Math.round(basePct)+'% · today ~100%</span><span class="show-xs">base '+Math.round(basePct)+'%</span>';
  tween($("cSav"),r.tot+r.totInt,v=>fmtB(v));$("cSav").style.color=r.tot>0?"var(--green)":(r.tot<0?"var(--red)":"var(--ink)");
- $("cSavD").textContent="incl. "+fmtB(r.totInt)+" less interest";
- tween($("cRev"),t.rt,v=>fmtB(v));$("cRevD").textContent=(t.rt/g36*100).toFixed(1)+"% of GDP";
- tween($("cSpe"),t.st,v=>fmtB(v));$("cSpeD").textContent=(t.st/g36*100).toFixed(1)+"% of GDP";
+ $("cSavD").innerHTML='<span class="hide-xs">incl. '+fmtB(r.totInt)+' less interest</span><span class="show-xs">incl. '+fmtB(r.totInt)+' int.</span>';
  const closed=Math.max(0,(3100-d36)/3100*100);$("meter").style.width=Math.min(100,closed)+"%";
  $("meterLbl").textContent=d36<=0?"Balanced! Surplus in 2036":Math.round(closed)+"% of the 2036 gap closed";
  debtChart(r);defChart(r);
@@ -957,14 +1053,14 @@ function downloadPlanCard(){
  // Helper for rounded rect
  function rrect(x,y,w,h,rad){ctx.beginPath();ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();}
  // Eyebrow
- ctx.fillStyle="#b8861f"; ctx.font="700 17px system-ui,-apple-system,sans-serif";
+ ctx.fillStyle="#b8861f"; ctx.font="700 16px Ubuntu,system-ui,-apple-system,sans-serif";
  const ch=activeCh();
  ctx.fillText(("BALANCE THE BUDGET · MY 2036 PLAN"+(ch?" · "+ch.n.toUpperCase():"")),64,68);
  // Title
- ctx.fillStyle="#1b1f27"; ctx.font="700 54px Georgia,serif";
+ ctx.fillStyle="#1b1f27"; ctx.font="700 54px Ubuntu,system-ui,-apple-system,sans-serif";
  ctx.fillText(d36<=0?"I Balanced the Budget":Math.round(closed)+"% of the 2036 Gap Closed",64,132);
  // Subtitle
- ctx.fillStyle="#5f6775"; ctx.font="400 22px system-ui,-apple-system,sans-serif";
+ ctx.fillStyle="#5f6775"; ctx.font="400 22px Saira,system-ui,-apple-system,sans-serif";
  const mixStr=tot>0?(Math.round(r.rev10/tot*100)+"% new revenue · "+Math.round(r.spe10/tot*100)+"% spending cuts"):"No net deficit reduction";
  ctx.fillText(mixStr+" · Congressional odds: "+tr.tier,64,168);
 
@@ -982,7 +1078,7 @@ function downloadPlanCard(){
   if(m>=0){rrect(bx+3,zeroY-mH,bw-14,Math.max(2,mH),3);ctx.fill();}
   else{rrect(bx+3,zeroY,bw-14,Math.min(18,Math.max(3,mH)),3);ctx.fill();}
  });
- ctx.fillStyle="#5f6775"; ctx.font="700 12px system-ui,sans-serif"; ctx.textAlign="right";
+ ctx.fillStyle="#5f6775"; ctx.font="700 12px Saira,system-ui,-apple-system,sans-serif"; ctx.textAlign="right";
  ctx.fillText("YEARLY DEFICIT, 2027–2036",cx+cw,cy+chH+12); ctx.textAlign="left";
 
  // 3 Stat Cards
@@ -995,35 +1091,35 @@ function downloadPlanCard(){
   const x=64+i*364,y=206,w=344,h=126;
   ctx.fillStyle="#ffffff"; rrect(x,y,w,h,16); ctx.fill();
   ctx.strokeStyle="#e2ddd2"; ctx.lineWidth=1.5; rrect(x,y,w,h,16); ctx.stroke();
-  ctx.fillStyle="#5f6775"; ctx.font="700 14px system-ui,sans-serif"; ctx.fillText(cd.k,x+22,y+34);
-  ctx.fillStyle=cd.col; ctx.font="800 40px system-ui,sans-serif"; ctx.fillText(cd.v,x+22,y+82);
-  ctx.fillStyle="#5f6775"; ctx.font="500 14px system-ui,sans-serif"; ctx.fillText(cd.n,x+22,y+108);
+  ctx.fillStyle="#5f6775"; ctx.font="700 14px Saira,system-ui,-apple-system,sans-serif"; ctx.fillText(cd.k,x+22,y+34);
+  ctx.fillStyle=cd.col; ctx.font="800 40px Saira,system-ui,-apple-system,sans-serif"; ctx.fillText(cd.v,x+22,y+82);
+  ctx.fillStyle="#5f6775"; ctx.font="500 14px Saira,system-ui,-apple-system,sans-serif"; ctx.fillText(cd.n,x+22,y+108);
  });
 
  // Top Policy Picks panel
  const py=356,pw=1072,ph=222;
  ctx.fillStyle="#ffffff"; rrect(64,py,pw,ph,16); ctx.fill();
  ctx.strokeStyle="#e2ddd2"; ctx.lineWidth=1.5; rrect(64,py,pw,ph,16); ctx.stroke();
- ctx.fillStyle="#b8861f"; ctx.font="700 13px system-ui,sans-serif";
+ ctx.fillStyle="#b8861f"; ctx.font="700 13px Saira,system-ui,-apple-system,sans-serif";
  ctx.fillText("TOP POLICY PICKS (10-YEAR IMPACT)",88,py+32);
 
  const topPicks=O.filter(isOptionActive).map(o=>({t:o.t,x:impact(o)})).filter(p=>p.x!==0).sort((a,b)=>Math.abs(b.x)-Math.abs(a.x)).slice(0,5);
  if(!topPicks.length){
-  ctx.fillStyle="#5f6775"; ctx.font="400 18px system-ui,sans-serif";
+  ctx.fillStyle="#5f6775"; ctx.font="400 18px Saira,system-ui,-apple-system,sans-serif";
   ctx.fillText("No policy changes selected (CBO current-law baseline).",88,py+82);
  } else {
   topPicks.forEach((p,i)=>{
    const ry=py+66+i*30;
-   ctx.fillStyle="#1b1f27"; ctx.font="600 17px system-ui,sans-serif";
+   ctx.fillStyle="#1b1f27"; ctx.font="600 17px Saira,system-ui,-apple-system,sans-serif";
    let title=p.t; if(title.length>68)title=title.slice(0,65)+"…";
    ctx.fillText((i+1)+". "+title,88,ry);
-   ctx.fillStyle=p.x>0?"#2b8a57":"#c2413a"; ctx.font="800 17px system-ui,sans-serif"; ctx.textAlign="right";
+   ctx.fillStyle=p.x>0?"#2b8a57":"#c2413a"; ctx.font="800 17px Saira,system-ui,-apple-system,sans-serif"; ctx.textAlign="right";
    ctx.fillText(fmtB(p.x,true),64+pw-24,ry); ctx.textAlign="left";
   });
  }
 
  // Footer
- ctx.fillStyle="#5f6775"; ctx.font="500 14px system-ui,sans-serif";
+ ctx.fillStyle="#5f6775"; ctx.font="500 14px Saira,system-ui,-apple-system,sans-serif";
  ctx.fillText("balance-the-budget.netlify.app · Data: CBO (Feb. & Dec. 2026), U.S. Treasury FY2026",64,606);
 
  const a=document.createElement("a");
@@ -1046,6 +1142,12 @@ $("sharedClose").onclick=()=>$("sharedBar").classList.remove("show");
 $("share").onclick=()=>{const txt=buildSummaryText();const done=()=>{$("share").textContent="Copied!";setTimeout(()=>$("share").textContent="Share Plan",1600);};
  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>prompt("Copy your plan summary:",txt));else prompt("Copy your plan summary:",txt);};
 $("dlCard").onclick=downloadPlanCard;
+$("presetToggle").onclick=()=>{const d=$("presetDrawer");setDrawer("presetDrawer","presetToggle",d.classList.contains("collapsed"));};
+$("chToggle").onclick=()=>{const d=$("chDrawer");setDrawer("chDrawer","chToggle",d.classList.contains("collapsed"));};
+if(window.matchMedia&&window.matchMedia("(max-width: 760px)").matches){
+ setDrawer("presetDrawer","presetToggle",false);
+ setDrawer("chDrawer","chToggle",false);
+}
 
 const wasShared=loadHash();
 if(wasShared){$("sharedBar").classList.add("show");curCat="selected";}

@@ -1,4 +1,4 @@
-import { scorePlan, fmtB } from "./lib/budget-math.js";
+import { scorePlan, fmtB, savingsLabel } from "../../js/budget-model.js";
 
 function esc(str) {
   return String(str)
@@ -9,7 +9,8 @@ function esc(str) {
 }
 
 function replaceMeta(html, attr, key, value) {
-  const re = new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")([^"]*)(")`, "i");
+  const safeKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(<meta\\s+${attr}="${safeKey}"\\s+content=")([^"]*)(")`, "i");
   return html.replace(re, (_, pre, _old, post) => pre + esc(value) + post);
 }
 
@@ -37,10 +38,12 @@ export default async (request, context) => {
     ? ` · ${plan.revPct}% revenue / ${plan.spePct}% cuts`
     : "";
 
-  const desc = `2036: ${defText} (baseline $3.10T) · Debt/GDP: ${Math.round(plan.debtPct)}% (baseline 121%)${mixText}. Click to inspect or remix this plan.`;
+  const basePct = Math.round(plan.basePct || 121);
+  const totNet = plan.tot + plan.totInt;
+  const desc = `2036: ${defText} (baseline $3.10T) · Debt/GDP: ${Math.round(plan.debtPct)}% (baseline ${basePct}%)${mixText}. Click to inspect or remix this plan.`;
   const imgUrl = `${url.origin}/og-image?p=${encodeURIComponent(p)}`;
   const pageUrl = `${url.origin}/?p=${encodeURIComponent(p)}`;
-  const imgAlt = `Balance the Budget plan: 2036 ${defText}, Debt/GDP ${Math.round(plan.debtPct)}%, 10-year savings ${fmtB(plan.tot + plan.totInt)}`;
+  const imgAlt = `Balance the Budget plan: 2036 ${defText}, Debt/GDP ${Math.round(plan.debtPct)}%, ${savingsLabel(totNet).toLowerCase()} ${fmtB(Math.abs(totNet))}`;
 
   let html = await response.text();
   html = html.replace(/<title>[^<]*<\/title>/i, () => `<title>${esc(title)}</title>`);
@@ -60,6 +63,6 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: "/",
+  path: ["/", "/index.html"],
   onError: "bypass"
 };

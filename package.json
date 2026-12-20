@@ -1,0 +1,17 @@
+{
+  "name": "balance-the-budget",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "satori": "^0.67.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

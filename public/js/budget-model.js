@@ -95,9 +95,9 @@ export const WT_PRESETS = [
 // heat: 1-5 political difficulty score (higher = harder to pass Congress)
 export const O = [
   // Income taxes
-  { id: "brk", c: "indiv", side: "rev", k: "indiv", t: "Change Every Income Tax Bracket", d: "Moves all seven rates (10% to 37%) up or down together. Each point is roughly $1.2T over 10 years.", type: "slider", per: 1200, min: -3, max: 5, step: 1, def: 0, unit: "pts", who: { hi: 0.45, mid: 0.50, sen: 0.05 }, heat: 5, midTax: 1, src: SRC_CBO },
-  { id: "top4", c: "indiv", side: "rev", k: "indiv", t: "Raise Rates on the Top Four Brackets (24% and Up)", d: "Hits roughly the top quarter of earners. About $300B per point.", type: "slider", per: 300, min: 0, max: 8, step: 1, def: 0, unit: "pts", who: { hi: 0.80, mid: 0.20 }, heat: 3, src: SRC_CBO },
-  { id: "sur", c: "indiv", side: "rev", k: "indiv", t: "Surtax on Income Above $100K Single / $200K Married", d: "A new flat add-on rate on high incomes. About $560B per point.", type: "slider", per: 560, min: 0, max: 5, step: 1, def: 0, unit: "pts", who: { hi: 0.75, mid: 0.25 }, heat: 3, src: SRC_CBO },
+  { id: "brk", c: "indiv", side: "rev", k: "indiv", t: "Change Every Income Tax Bracket", d: "Moves all seven rates (10% to 37%) up or down together. Each point is roughly $120B a year.", type: "slider", per: 1200, min: -3, max: 5, step: 1, def: 0, unit: "pts", who: { hi: 0.45, mid: 0.50, sen: 0.05 }, heat: 5, midTax: 1, src: SRC_CBO },
+  { id: "top4", c: "indiv", side: "rev", k: "indiv", t: "Raise Rates on the Top Four Brackets (24% and Up)", d: "Hits roughly the top quarter of earners. About $30B a year per point.", type: "slider", per: 300, min: 0, max: 8, step: 1, def: 0, unit: "pts", who: { hi: 0.80, mid: 0.20 }, heat: 3, src: SRC_CBO },
+  { id: "sur", c: "indiv", side: "rev", k: "indiv", t: "Surtax on Income Above $100K Single / $200K Married", d: "A new flat add-on rate on high incomes. About $56B a year per point.", type: "slider", per: 560, min: 0, max: 5, step: 1, def: 0, unit: "pts", who: { hi: 0.75, mid: 0.25 }, heat: 3, src: SRC_CBO },
   { id: "cgd", c: "indiv", g: "basis", side: "rev", k: "indiv", t: "Tax Capital Gains at Death", d: "Ends the 'step-up in basis' that lets unrealized gains escape income tax forever.", b: 758, who: { hi: 0.85, sen: 0.15 }, heat: 4, src: SRC_CBO },
   { id: "carry", c: "indiv", g: "basis", side: "rev", k: "indiv", t: "Carryover Basis for Inherited Assets", d: "Heirs keep the original cost basis and pay tax when they sell. Milder than taxing at death.", b: 280, who: { hi: 0.85, sen: 0.15 }, heat: 3, src: SRC_CBO },
   { id: "cg2", c: "indiv", side: "rev", k: "indiv", t: "Raise Capital Gains and Dividend Rates 2 Points", d: "Top rate goes from 20% to 22%.", b: 129, who: { hi: 0.90, corp: 0.10 }, heat: 2, src: SRC_CBO },
@@ -114,16 +114,16 @@ export const O = [
   // Payroll
   { id: "ss250", c: "payroll", g: "cap", side: "rev", k: "payroll", t: "Apply Social Security Tax to All Wages Above the Cap", d: "Taxes earnings above today's ~$192K cap with no extra benefits earned. Also delays Social Security's 2032 insolvency cliff by ~6 years.", b: 1893, who: { hi: 0.90, corp: 0.10 }, heat: 3, src: SRC_CBO },
   { id: "ss90", c: "payroll", g: "cap", side: "rev", k: "payroll", t: "Raise the Taxable Cap to Cover 90% of Wages", d: "Lifts the cap to roughly $330K, with higher benefits for those who pay.", b: 800, who: { hi: 0.85, corp: 0.15 }, heat: 2, src: SRC_CBO24 },
-  { id: "hi", c: "payroll", side: "rev", k: "payroll", t: "Raise the Medicare Payroll Tax", d: "Today 2.9%, split between worker and employer. About $135B per 0.1 point.", type: "slider", per: 1350, min: 0, max: 1, step: 0.1, def: 0, unit: "pts", who: { mid: 0.55, hi: 0.25, corp: 0.20 }, heat: 4, midTax: 1, src: SRC_CBO24 },
-  { id: "pnew", c: "payroll", side: "rev", k: "payroll", t: "New Payroll Tax on All Wages, No Cap", d: "About $1.3T per point.", type: "slider", per: 1300, min: 0, max: 3, step: 0.5, def: 0, unit: "pts", who: { mid: 0.55, hi: 0.25, corp: 0.20 }, heat: 5, midTax: 1, src: SRC_CBO },
+  { id: "hi", c: "payroll", side: "rev", k: "payroll", t: "Raise the Medicare Payroll Tax", d: "Today 2.9%, split between worker and employer. About $13.5B a year per 0.1 point.", type: "slider", per: 1350, min: 0, max: 1, step: 0.1, def: 0, unit: "pts", who: { mid: 0.55, hi: 0.25, corp: 0.20 }, heat: 4, midTax: 1, src: SRC_CBO24 },
+  { id: "pnew", c: "payroll", side: "rev", k: "payroll", t: "New Payroll Tax on All Wages, No Cap", d: "About $130B a year per point.", type: "slider", per: 1300, min: 0, max: 3, step: 0.5, def: 0, unit: "pts", who: { mid: 0.55, hi: 0.25, corp: 0.20 }, heat: 5, midTax: 1, src: SRC_CBO },
   // Business
-  { id: "corp", c: "corp", side: "rev", k: "corp", t: "Set the Corporate Tax Rate", d: "Currently 21% (it was 35% before 2018). About $140B per point.", type: "slider", per: 140, min: 15, max: 28, step: 1, def: 21, unit: "%", abs: 1, who: { corp: 0.75, hi: 0.20, mid: 0.05 }, heat: 3, src: SRC_CBO },
+  { id: "corp", c: "corp", side: "rev", k: "corp", t: "Set the Corporate Tax Rate", d: "Currently 21% (it was 35% before 2018). About $14B a year per point.", type: "slider", per: 140, min: 15, max: 28, step: 1, def: 21, unit: "%", abs: 1, who: { corp: 0.75, hi: 0.20, mid: 0.05 }, heat: 3, src: SRC_CBO },
   { id: "glob", c: "corp", side: "rev", k: "corp", t: "Tax Foreign Profits More Uniformly", d: "Raises the tax rate on foreign income of U.S. multinationals.", b: 468, who: { corp: 0.85, hi: 0.15 }, heat: 2, src: SRC_CBO },
   { id: "lifo", c: "corp", side: "rev", k: "corp", t: "Repeal LIFO Inventory Accounting", d: "A favorite of oil companies and retailers.", b: 95, who: { corp: 0.90, mid: 0.10 }, heat: 2, src: SRC_CBO },
   { id: "adv", c: "corp", side: "rev", k: "corp", t: "Spread Half of Ad Costs Over 10 Years", d: "Companies deduct advertising more slowly.", b: 180, who: { corp: 1 }, heat: 2, src: SRC_CBO24 },
   { id: "lihtc", c: "corp", side: "rev", k: "corp", t: "Repeal the Low-Income Housing Tax Credit", d: "The main federal subsidy for building affordable rentals.", b: 95, who: { net: 0.60, corp: 0.40 }, heat: 4, src: SRC_CBO },
   // New taxes & tariffs
-  { id: "vat", c: "newtax", side: "rev", k: "otherrev", t: "Value-Added Tax (Broad Base)", d: "A national sales-style tax most rich countries use. About $700B per point.", type: "slider", per: 700, min: 0, max: 10, step: 1, def: 0, unit: "%", who: { mid: 0.60, net: 0.25, hi: 0.15 }, heat: 5, midTax: 1, src: SRC_CBO },
+  { id: "vat", c: "newtax", side: "rev", k: "otherrev", t: "Value-Added Tax (Broad Base)", d: "A national sales-style tax most rich countries use. About $70B a year per point.", type: "slider", per: 700, min: 0, max: 10, step: 1, def: 0, unit: "%", who: { mid: 0.60, net: 0.25, hi: 0.15 }, heat: 5, midTax: 1, src: SRC_CBO },
   { id: "carb", c: "newtax", g: "carbon", side: "rev", k: "otherrev", t: "Carbon Tax: $25/Ton, Rising 5% a Year", d: "Prices greenhouse gas emissions. Raises energy costs.", b: 981, who: { mid: 0.50, corp: 0.30, net: 0.20 }, heat: 4, midTax: 1, src: SRC_CBO },
   { id: "carbg", c: "newtax", g: "carbon", side: "rev", k: "otherrev", t: "Carbon Tax: $25/Ton, Rising 5%, Gasoline Exempt", d: "Spares drivers at the pump.", b: 689, who: { corp: 0.45, mid: 0.40, net: 0.15 }, heat: 3, midTax: 1, src: SRC_CBO },
   { id: "ftt", c: "newtax", side: "rev", k: "otherrev", t: "0.01% Tax on Financial Transactions", d: "A penny per $100 of stock, bond and derivative trades.", b: 340, who: { hi: 0.60, corp: 0.35, mid: 0.05 }, heat: 3, src: SRC_CBO },
@@ -152,14 +152,14 @@ export const O = [
   { id: "mcap", c: "health", g: "mcd", side: "spend", k: "medicaid", t: "Per-Person Caps on Federal Medicaid Funding", d: "Comes on top of the roughly $1T in Medicaid cuts in the 2025 tax and spending law.", b: 500, who: { net: 0.85, corp: 0.15 }, heat: 5, src: SRC_CBO },
   { id: "fmap", c: "health", g: "mcd", side: "spend", k: "medicaid", t: "Lower the Medicaid Matching Floor From 50% to 40%", d: "Wealthier states get a smaller federal share.", b: 530, who: { net: 0.70, mid: 0.30 }, heat: 4, src: SRC_CBO },
   // Defense
-  { id: "defx", c: "defense", side: "spend", k: "defense", t: "Change the Defense Budget Across the Board", d: "Defense will cost about $11.5T over the decade. Each 1% is about $115B.", type: "slider", per: 115, min: -20, max: 20, step: 1, def: 0, unit: "%", neg: 1, rough: 1, who: { corp: 0.45, net: 0.55 }, heat: 4, src: "Arithmetic on CBO baseline" },
+  { id: "defx", c: "defense", side: "spend", k: "defense", t: "Change the Defense Budget Across the Board", d: "Defense will cost about $1.15T a year over the decade. Each 1% is about $11.5B a year.", type: "slider", per: 115, min: -20, max: 20, step: 1, def: 0, unit: "%", neg: 1, rough: 1, who: { corp: 0.45, net: 0.55 }, heat: 4, src: "Arithmetic on CBO baseline" },
   { id: "mil17", c: "defense", side: "spend", k: "defense", t: "Shrink Active-Duty Forces 17% by 2034", d: "Or find equal savings elsewhere in the Pentagon. Overlaps with the slider above.", b: 1145, who: { net: 0.60, corp: 0.40 }, heat: 5, src: SRC_CBO24 },
   { id: "f22", c: "defense", side: "spend", k: "defense", t: "Retire the F-22 Fleet", d: "", b: 44, who: { corp: 0.70, net: 0.30 }, heat: 2, src: SRC_CBO },
   { id: "ford", c: "defense", side: "spend", k: "defense", t: "Stop Building Ford-Class Carriers After 2030", d: "", b: 24, who: { corp: 0.75, net: 0.25 }, heat: 3, src: SRC_CBO },
   { id: "lrso", c: "defense", side: "spend", k: "defense", t: "Cancel the Nuclear Long-Range Standoff Weapon", d: "", b: 15, who: { corp: 0.80, net: 0.20 }, heat: 2, src: SRC_CBO },
   { id: "tricare", c: "defense", side: "spend", k: "defense", t: "Add TRICARE for Life Enrollment Fees", d: "Military retirees pay modest yearly enrollment fees.", b: 15, who: { sen: 0.80, net: 0.20 }, heat: 4, src: SRC_CBO },
   // Other programs
-  { id: "ndd", c: "other", side: "spend", k: "other", t: "Change Non-Defense Discretionary Spending", d: "Everything Congress funds yearly outside defense: NIH, parks, FBI, air traffic control, education grants. About $110B per 1%.", type: "slider", per: 110, min: -20, max: 20, step: 1, def: 0, unit: "%", neg: 1, rough: 1, who: { net: 0.60, mid: 0.40 }, heat: 4, src: "Arithmetic on CBO baseline" },
+  { id: "ndd", c: "other", side: "spend", k: "other", t: "Change Non-Defense Discretionary Spending", d: "Everything Congress funds yearly outside defense: NIH, parks, FBI, air traffic control, education grants. About $11B a year per 1%.", type: "slider", per: 110, min: -20, max: 20, step: 1, def: 0, unit: "%", neg: 1, rough: 1, who: { net: 0.60, mid: 0.40 }, heat: 4, src: "Arithmetic on CBO baseline" },
   { id: "aid", c: "other", side: "spend", k: "other", t: "Cut International Affairs Spending 25%", d: "Foreign aid is under 1% of the budget, and even smaller after 2025 cuts.", b: 106, who: { net: 1 }, heat: 2, src: SRC_CBO },
   { id: "grant", c: "other", side: "spend", k: "other", t: "Cut Transportation and Education Grants to States by One Third", d: "", b: 353, who: { net: 0.55, mid: 0.45 }, heat: 4, src: SRC_CBO },
   { id: "vamt", c: "other", side: "spend", k: "other", t: "Means-Test VA Disability Pay", d: "Benefits shrink for veterans with high incomes.", b: 511, who: { hi: 0.45, mid: 0.35, net: 0.20 }, heat: 5, src: SRC_CBO },
@@ -194,7 +194,7 @@ export const O = [
   { id: "l_salt", c: "law25", g: "salt", side: "rev", k: "indiv", t: "Repeal the SALT Cap Increase", d: "The cap on deducting state and local taxes drops from $40,000 back to $10,000.", b: 145, who: { hi: 0.80, mid: 0.20 }, heat: 3, src: SRC_LAW },
   { id: "l_saltp", c: "law25", g: "salt", side: "rev", k: "indiv", t: "Make the $40,000 SALT Cap Permanent", d: "It's set to fall back to $10,000 after 2029. A big deal in California and New York.", b: -165, who: { hi: 0.80, mid: 0.20 }, heat: 2, src: SRC_LAW },
   { id: "l_brk", c: "law25", g: "breaks", side: "rev", k: "indiv", t: "Repeal Tips, Overtime, Senior and Car-Loan Tax Breaks", d: "All four run from 2025 through 2028.", b: 246, who: { mid: 0.65, sen: 0.35 }, heat: 4, midTax: 1, src: SRC_LAW },
-  { id: "l_brkp", c: "law25", g: "breaks", side: "rev", k: "indiv", t: "Make Tips, Overtime, Senior and Car-Loan Breaks Permanent", d: "Extra cost: overtime $137B, seniors $129B, car loans $66B, tips $52B.", b: -384, who: { mid: 0.65, sen: 0.35 }, heat: 1, src: SRC_LAW },
+  { id: "l_brkp", c: "law25", g: "breaks", side: "rev", k: "indiv", t: "Make Tips, Overtime, Senior and Car-Loan Breaks Permanent", d: "Extra cost per year: overtime $13.7B, seniors $12.9B, car loans $6.6B, tips $5.2B.", b: -384, who: { mid: 0.65, sen: 0.35 }, heat: 1, src: SRC_LAW },
   { id: "l_bonus", c: "law25", side: "rev", k: "corp", t: "Repeal Permanent 100% Bonus Depreciation", d: "Businesses would go back to writing off equipment over several years.", b: 363, who: { corp: 0.85, hi: 0.15 }, heat: 3, src: SRC_LAW },
   { id: "l_rd", c: "law25", side: "rev", k: "corp", t: "Repeal Immediate Write-Off of US Research Costs", d: "", b: 141, who: { corp: 0.90, hi: 0.10 }, heat: 3, src: SRC_LAW },
   { id: "l_fac", c: "law25", g: "fac", side: "rev", k: "corp", t: "Repeal the Factory-Building Write-Off", d: "", b: 141, who: { corp: 0.90, hi: 0.10 }, heat: 2, src: SRC_LAW },
@@ -206,7 +206,7 @@ export const O = [
   { id: "l_def", c: "law25", side: "spend", k: "defense", t: "Cancel the Law's Extra Defense Money", d: "Shipbuilding, missile defense and munitions.", b: 173, who: { corp: 0.60, net: 0.40 }, heat: 3, src: SRC_LAW },
   { id: "l_bord", c: "law25", side: "spend", k: "other", t: "Cancel the Law's Extra Border and Immigration Enforcement Money", d: "Border wall, detention and more agents.", b: 176, who: { net: 1 }, heat: 3, src: SRC_LAW },
   // Big ideas
-  { id: "ubi", c: "big", side: "spend", k: "other", t: "Universal Basic Income for Every Adult", d: "A monthly check to all ~265 million adults, raised with inflation. Every $100 a month costs about $3.6T over 10 years.", type: "slider", per: 36.3, min: 0, max: 1500, step: 100, def: 0, neg: 1, lab: v => "$" + v.toLocaleString("en-US") + "/mo", rough: 1, who: { mid: 0.45, net: 0.40, sen: 0.15 }, heat: 4, src: "Arithmetic: Census adult population × payment" },
+  { id: "ubi", c: "big", side: "spend", k: "other", t: "Universal Basic Income for Every Adult", d: "A monthly check to all ~265 million adults, raised with inflation. Every $100 a month costs about $360B a year.", type: "slider", per: 36.3, min: 0, max: 1500, step: 100, def: 0, neg: 1, lab: v => "$" + v.toLocaleString("en-US") + "/mo", rough: 1, who: { mid: 0.45, net: 0.40, sen: 0.15 }, heat: 4, src: "Arithmetic: Census adult population × payment" },
   { id: "ubiph", offset: "ubi", c: "big", side: "spend", k: "other", t: "Phase the UBI Out Above $75K Single / $150K Married", d: "Higher earners pay it back through their taxes, which cuts the cost by roughly 30%. Does nothing unless the UBI slider is above $0.", fn: (S = {}) => Math.round(0.30 * 36.3 * (S.ubi || 0)), rough: 1, who: { hi: 0.80, mid: 0.20 }, heat: 2, src: "Rough share of adults above those incomes" },
   { id: "pubopt", c: "big", side: "spend", k: "medicaid", t: "Add a Government-Run Public Option to the ACA Marketplaces", d: "Pays providers near Medicare rates, so premiums run 7–8% below private plans. That lowers federal premium subsidies, so it actually saves money.", b: 400, rough: 1, who: { corp: 0.75, mid: -0.25 }, heat: 3, src: "Scaled from CBO's 2013 budget option ($158B over 2014–23)" },
   { id: "cfa", c: "big", g: "college", side: "spend", k: "other", t: "Tuition-Free Public College (College for All Act)", d: "Free tuition at public colleges for families under $300K and free community college for everyone. Washington pays at least 80%, states the rest.", b: -800, rough: 1, who: { mid: 0.55, net: 0.45 }, heat: 3, src: "Arithmetic: ~10M full-time public students × average tuition; the bill has no official score" },
@@ -261,6 +261,23 @@ export function fmtB(b, sign = false) {
   const t = a >= 1000
     ? "$" + (a / 1000).toFixed(a >= 10000 ? 1 : 2) + "T"
     : "$" + Math.round(a) + "B";
+  return s + t;
+}
+
+// Policy-menu figures are shown as the 10-year effect annualized (10-yr total / 10).
+export function annualize(b10) {
+  return b10 / YEARS.length;
+}
+
+export function fmtAnnual(b10, sign = false) {
+  const b = annualize(b10);
+  const a = Math.abs(b);
+  if (a < 0.05) return "$0B";
+  const s = sign && b > 0 ? "+" : (b < 0 ? "−" : "");
+  let t;
+  if (a >= 999.5) t = "$" + (a / 1000).toFixed(2) + "T";
+  else if (a < 9.95) t = "$" + a.toFixed(1).replace(/\.0$/, "") + "B";
+  else t = "$" + Math.round(a) + "B";
   return s + t;
 }
 
@@ -401,8 +418,11 @@ export function topLeverPotential(o, S = {}) {
   return Math.max(0, o.b || 0);
 }
 
+// Top Levers: deficit reduction above $100B a year (annualized 10-year potential).
+export const TOP_LEVER_ANNUAL = 100;
+
 export function isTopLever(o, S = {}) {
-  return topLeverPotential(o, S) > 1000;
+  return annualize(topLeverPotential(o, S)) > TOP_LEVER_ANNUAL;
 }
 
 export function magScale(mag, maxMag = MAG_MAX) {

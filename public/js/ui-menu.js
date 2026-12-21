@@ -761,7 +761,7 @@ export function renderOpts() {
     if (!list.length) {
       box.innerHTML =
         '<div class="empty-sel">' +
-          '<p><b>Your budget plan starts at CBO baseline.</b> Explore the biggest $100B+ levers, pick any category above, or open <b>Load a Preset Plan</b> to remix a starting point.</p>' +
+          '<p><b>Your budget plan starts at CBO baseline.</b> Explore the most impactful levers, pick any category above, or open <b>Load a Preset Plan</b> to remix a starting point.</p>' +
           '<button type="button" class="btn pri" id="emptyTopLevers">Browse Top Levers →</button>' +
         '</div>';
       const emptyBtn = $("emptyTopLevers");

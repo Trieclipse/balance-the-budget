@@ -425,11 +425,12 @@ export function topLeverPotential(o, S = {}) {
   return Math.max(0, o.b || 0);
 }
 
-// Top Levers: cuts the 2036 deficit by more than $100B (the figure shown on the card).
-export const TOP_LEVER_2036 = 100;
+// Top Levers: more than $1T over 10 years, i.e. ~$157B off the 2036 deficit as shown on the card.
+export const TOP_LEVER_10YR = 1000;
+export const TOP_LEVER_2036 = Math.round(effect2036(TOP_LEVER_10YR));
 
 export function isTopLever(o, S = {}) {
-  return effect2036(topLeverPotential(o, S)) > TOP_LEVER_2036;
+  return topLeverPotential(o, S) > TOP_LEVER_10YR;
 }
 
 export function magScale(mag, maxMag = MAG_MAX) {

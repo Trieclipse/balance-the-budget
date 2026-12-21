@@ -1,10 +1,10 @@
 // Policy menu UI: tabs, drawers, presets, challenges, in-place DOM patching, and Wealth Tax panel.
 import {
   O, BY, CATS, CAT_MAP, PRESETS, CHALLENGES, WT_THR, WT_PRESETS,
-  fmtB, fmtAnnual, wealthCalc, wealthOn, activeCh, isLocked, effSliderMax, enforceChallenge,
+  fmtB, fmt2036, wealthCalc, wealthOn, activeCh, isLocked, effSliderMax, enforceChallenge,
   potential, impact, optionMagnitude, isOptionActive, isOptionSuppressed,
   getSuppressionReason, magScale, conflictInfo, isTopLever, topLeverPotential,
-  TOP_LEVER_ANNUAL
+  TOP_LEVER_2036
 } from "./budget-model.js";
 import {
   app, $, isMobileNarrow, totalActiveCount, matchesPreset,
@@ -253,7 +253,7 @@ export function renderTabs(opts = {}) {
       b.dataset.cat = c.k;
       b.className = "tab" + (c.k === "selected" ? " sel-tab" : "");
       if (c.k === "top") {
-        b.title = "Deficit-reducing policies worth over $" + TOP_LEVER_ANNUAL + "B a year (annualized 10-year potential)";
+        b.title = "Policies that can cut the 2036 deficit by over $" + TOP_LEVER_2036 + "B, including interest";
       }
       b.innerHTML = '<span class="tab-lbl">' + escHtml(c.n) + '</span><span class="cnt" hidden></span>';
       b.addEventListener("click", () => {
@@ -302,23 +302,23 @@ function patchAmtEl(amtEl, o) {
     const on = wealthOn(app.S);
     const val = on ? Math.round(wealthCalc(app.S).tot) : 0;
     amtEl.className = "opt-amt " + (val > 0 ? "pos" : val < 0 ? "neg" : "zero");
-    amtEl.textContent = val === 0 ? "$0" : fmtAnnual(val, true);
+    amtEl.textContent = val === 0 ? "$0" : fmt2036(val, true);
     return;
   }
   if (o.type === "slider") {
     const x = impact(o, app.S);
     amtEl.className = "opt-amt " + (x > 0 ? "pos" : x < 0 ? "neg" : "zero");
-    amtEl.textContent = x === 0 ? "$0" : fmtAnnual(x, true);
+    amtEl.textContent = x === 0 ? "$0" : fmt2036(x, true);
     return;
   }
   const pot = potential(o, app.S);
   if (isOptionSuppressed(o, app.S) && pot !== 0) {
     amtEl.className = "opt-amt zero";
-    amtEl.innerHTML = "<s>" + escHtml(fmtAnnual(pot, true)) + "</s>$0";
+    amtEl.innerHTML = "<s>" + escHtml(fmt2036(pot, true)) + "</s>$0";
     return;
   }
   amtEl.className = "opt-amt " + (pot > 0 ? "pos" : pot < 0 ? "neg" : "zero");
-  amtEl.textContent = pot === 0 ? "$0" : fmtAnnual(pot, true);
+  amtEl.textContent = pot === 0 ? "$0" : fmt2036(pot, true);
 }
 
 function patchMagEl(fillEl, o) {
@@ -620,7 +620,7 @@ function patchWealth(div, o) {
   if (infoEl) {
     infoEl.innerHTML = 'Hits <b>' + escHtml(c.T.n) + '</b> households. ' +
       (on
-        ? 'First year: <b>' + escHtml(fmtB(c.first)) + '</b>. Average: <b>' + escHtml(fmtAnnual(c.tot)) + '</b> a year (<b>' + escHtml(fmtB(c.tot)) + '</b> over ten years), after avoidance and the tax slowly shrinking the fortunes it taxes.'
+        ? 'First year: <b>' + escHtml(fmtB(c.first)) + '</b>. Ten years: <b>' + escHtml(fmtB(c.tot)) + '</b>, after avoidance and the tax slowly shrinking the fortunes it taxes.'
         : 'Move the rate slider to switch it on.');
   }
 }
@@ -761,7 +761,7 @@ export function renderOpts() {
     if (!list.length) {
       box.innerHTML =
         '<div class="empty-sel">' +
-          '<p><b>Your budget plan starts at CBO baseline.</b> Explore the biggest $100B-a-year levers, pick any category above, or open <b>Load a Preset Plan</b> to remix a starting point.</p>' +
+          '<p><b>Your budget plan starts at CBO baseline.</b> Explore the most impactful levers, pick any category above, or open <b>Load a Preset Plan</b> to remix a starting point.</p>' +
           '<button type="button" class="btn pri" id="emptyTopLevers">Browse Top Levers →</button>' +
         '</div>';
       const emptyBtn = $("emptyTopLevers");

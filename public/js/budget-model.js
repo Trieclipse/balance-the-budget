@@ -1,7 +1,9 @@
 // Single-source-of-truth 2027–2036 federal budget model (DOM-free ES module)
-// Shared by the browser app (index.html) and Netlify Edge Functions (og-image, og-meta).
+// Shared by the browser app (public/js/*) and Cloudflare Worker (worker/og-image.js, worker/og-meta.js).
 
 // ---------- Baseline (CBO Feb. 2026, $ billions) ----------
+export const BASE_YEAR = 2026;
+export const TARGET_YEAR = 2036;
 export const YEARS = [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036];
 export const BASE_DEF = [1890, 2010, 2130, 2240, 2360, 2480, 2620, 2790, 2950, 3100];
 export const DEBT0 = 31900;
@@ -9,6 +11,20 @@ export const GDP0 = 31600;
 export const GDP_G = 0.04;
 export const RATE = 0.036;
 export const GDP = YEARS.map((_, i) => GDP0 * Math.pow(1 + GDP_G, i + 1));
+export const BASE_DEF_36 = BASE_DEF[BASE_DEF.length - 1];
+export const BASE_TEN_YR_DEF = BASE_DEF.reduce((a, b) => a + b, 0);
+export const BASE_DEBT_36 = DEBT0 + BASE_TEN_YR_DEF;
+export const BASE_DEBT_PCT = Math.round((BASE_DEBT_36 / GDP[GDP.length - 1]) * 100);
+export const FY26_ACTUALS = {
+  rev: 5400,
+  spend: 7400,
+  deficit: 2000,
+  netInterest: 1050,
+  defense: 965,
+  debt: 32000,
+  debtPct: 100
+};
+export const MAG_MAX = 4500;
 export const W = (() => {
   const a = YEARS.map((_, i) => Math.pow(1.045, i));
   const s = a.reduce((x, y) => x + y, 0);
@@ -37,6 +53,7 @@ export const SPE_META = {
 // ---------- Categories & Sources ----------
 export const CATS = [
   { k: "selected", n: "Selected" },
+  { k: "top", n: "Top Levers" },
   { k: "indiv", n: "Income Taxes" },
   { k: "payroll", n: "Payroll Taxes" },
   { k: "corp", n: "Business Taxes" },
@@ -50,6 +67,7 @@ export const CATS = [
   { k: "big", n: "Big Ideas" },
   { k: "new", n: "Spend More / Cut Taxes" }
 ];
+export const CAT_MAP = Object.fromEntries(CATS.map(c => [c.k, c.n]));
 
 export const SRC_CBO = "CBO, Options for Reducing the Deficit: 2027–2036 (Dec. 2026)";
 export const SRC_CBO24 = "CBO, Options for Reducing the Deficit (2024, via CRFB)";
@@ -332,6 +350,31 @@ export function isOptionActive(o, S = {}) {
   return !!S[o.id];
 }
 
+export function totalActive(S = {}) {
+  let n = 0;
+  for (let i = 0; i < O.length; i++) {
+    if (isOptionActive(O[i], S)) n++;
+  }
+  return n;
+}
+
+export function isOptionSuppressed(o, S = {}) {
+  if (!o || o.type === "wealth" || o.type === "slider") return false;
+  if (o.id === "bmt" && wealthOn(S)) return true;
+  if (!S[o.id]) return false;
+  return impact(o, S) === 0 && potential(o, S) !== 0;
+}
+
+export function getSuppressionReason(o, S = {}) {
+  if (!isOptionSuppressed(o, S)) return "";
+  if (o.id === "bmt" && wealthOn(S)) {
+    return "Not counted while a wealth tax is active, since both hit the same households.";
+  }
+  const cf = conflictInfo(o, S);
+  if (cf && cf.msg) return cf.msg;
+  return "Not counted because another active option supersedes it.";
+}
+
 export function optionMagnitude(o, S = {}) {
   if (o.type === "wealth") {
     return wealthOn(S) ? Math.abs(Math.round(wealthCalc(S).tot)) : 3000;
@@ -342,6 +385,29 @@ export function optionMagnitude(o, S = {}) {
   }
   if (o.fn) return Math.abs(potential(o, S));
   return Math.abs(o.b || 0);
+}
+
+export function topLeverPotential(o, S = {}) {
+  if (!o) return 0;
+  if (o.type === "wealth") {
+    return wealthOn(S) ? Math.max(3000, Math.round(wealthCalc(S).tot)) : 3000;
+  }
+  if (o.type === "slider") {
+    return o.neg
+      ? Math.max(0, (o.def - o.min) * o.per)
+      : Math.max(0, (o.max - o.def) * o.per);
+  }
+  if (o.fn) return 0;
+  return Math.max(0, o.b || 0);
+}
+
+export function isTopLever(o, S = {}) {
+  return topLeverPotential(o, S) > 1000;
+}
+
+export function magScale(mag, maxMag = MAG_MAX) {
+  if (mag <= 0 || maxMag <= 0) return 0;
+  return Math.min(100, Math.max(4, Math.round(Math.sqrt(Math.min(mag, maxMag) / maxMag) * 100)));
 }
 
 export function netImpacts(S = {}) {
@@ -649,6 +715,99 @@ export function computeTradeoffs(S = {}, r = null) {
   return { scores, tier, color, pct, why, activeCount };
 }
 
+export function analystVerdict(S = {}, r = null, tr = null) {
+  const run = r || compute(S);
+  const trade = tr || computeTradeoffs(S, run);
+  if (trade.activeCount === 0) {
+    return "Social Security, Medicare, and interest make up over half of federal spending—closing ~" + fmtB(BASE_TEN_YR_DEF) + " over 10 years takes trillion-dollar levers.";
+  }
+
+  const d36 = run.def[9];
+  const debtPct = run.debtPct;
+  const debtRound = Math.round(debtPct);
+  const tot = run.rev10 + run.spe10;
+  const revShare = tot > 0 ? run.rev10 / tot : 0;
+  const revPct = Math.round(revShare * 100);
+  const cutPct = 100 - revPct;
+  const closed = Math.max(0, ((BASE_DEF_36 - d36) / BASE_DEF_36) * 100);
+  const closedPct = Math.round(closed);
+  const closedTxt = closed > 0 && closedPct === 0 ? "under 1%" : closedPct + "%";
+  const totNet = run.tot + run.totInt;
+
+  const hasEntCut = O.some(o => o.entCut && impact(o, S) > 0);
+  const hasMidTax = O.some(o => o.midTax && impact(o, S) > 0);
+  const tarImpact = BY.tar10 ? Math.max(0, impact(BY.tar10, S)) : 0;
+
+  if (d36 <= 0) {
+    if (revShare >= 0.7 && !hasMidTax) {
+      return "Balanced! Closing the " + TARGET_YEAR + " gap on high-earner and corporate taxes alone (" + revPct + "% revenue) cuts debt to " + debtRound + "% of GDP, though economists warn of steep base-erosion risk.";
+    }
+    if (revShare >= 0.7) {
+      return "Balanced! Your tax-led plan (" + revPct + "% revenue) relies on broad-based taxes to close the " + TARGET_YEAR + " gap, lowering debt to " + debtRound + "% of GDP and saving " + fmtB(run.totInt) + " in interest.";
+    }
+    if (revShare <= 0.3 && !hasEntCut) {
+      return "Balanced! Eliminating the " + TARGET_YEAR + " deficit via discretionary cuts alone (" + cutPct + "% cuts) pulls debt to " + debtRound + "% of GDP—a historically steep squeeze outside Social Security and Medicare.";
+    }
+    if (revShare <= 0.3) {
+      return "Balanced! Your spending-cut plan (" + cutPct + "% cuts, including entitlements) closes the " + TARGET_YEAR + " gap and lowers debt to " + debtRound + "% of GDP, saving " + fmtB(run.totInt) + " in interest.";
+    }
+    return "Balanced! Your bipartisan-style mix (" + revPct + "% revenue / " + cutPct + "% cuts) closes the " + TARGET_YEAR + " gap, brings debt to " + debtRound + "% of GDP, and saves " + fmtB(run.totInt) + " in interest.";
+  }
+
+  if (totNet < -100) {
+    const extraInt = fmtB(Math.abs(run.totInt));
+    if (tot >= 500) {
+      return "Your offsets (" + fmtB(tot) + ") only dent the new spending and tax breaks—net deficits widen by " + fmtB(-totNet) + " (incl. " + extraInt + " extra interest), pushing debt to " + debtRound + "% of GDP.";
+    }
+    return "Your picks add " + fmtB(-totNet) + " to 10-year deficits (incl. " + extraInt + " in extra interest), pushing " + TARGET_YEAR + " debt to " + debtRound + "% of GDP—major offsets are needed to bend the curve.";
+  }
+
+  if (closed <= 0) {
+    if (totNet < -0.5) {
+      return "Your picks add " + fmtB(-totNet) + " to 10-year deficits, keeping " + TARGET_YEAR + " debt near " + debtRound + "% of GDP—pair new priorities with larger offsets.";
+    }
+    return "Your picks roughly offset each other, leaving the " + TARGET_YEAR + " deficit at " + fmtB(d36) + " and debt at " + debtRound + "% of GDP.";
+  }
+
+  if (closed < 15 && tot < 1200) {
+    return "You've closed " + closedTxt + " of the gap—small targeted changes barely dent a $20T shortfall compared to major tax brackets, healthcare, or retirement levers.";
+  }
+
+  if (tarImpact > 0 && run.rev10 > 0 && tarImpact >= 0.4 * run.rev10 && closed < 80) {
+    return "You've closed " + closedTxt + " of the gap leaning heavily on tariffs—even a 10% universal tariff covers less than a tenth of the 10-year shortfall.";
+  }
+
+  if (revShare >= 0.65 && !hasEntCut && !hasMidTax) {
+    return "You've closed " + closedTxt + " of the gap mostly via high-earner taxes. Reaching 100% almost always requires touching Social Security, Medicare, or broad-based taxes.";
+  }
+
+  if (revShare <= 0.35 && !hasEntCut) {
+    return "You've closed " + closedTxt + " of the gap with discretionary cuts alone. Because Social Security, Medicare, and interest drive over half the budget, balancing without touching entitlements or taxes is nearly impossible.";
+  }
+
+  if (debtPct <= 101) {
+    return "You've stabilized " + TARGET_YEAR + " debt at " + debtRound + "% of GDP (" + closedTxt + " of the gap closed)—many economists treat stabilizing debt-to-GDP as a realistic milestone even without hitting $0.";
+  }
+
+  if (hasEntCut && !hasMidTax && revShare <= 0.45) {
+    return "You've closed " + closedTxt + " of the gap through spending and entitlement cuts without broad-based taxes—finishing the job usually requires pairing deeper cuts with new revenue.";
+  }
+
+  if (hasMidTax && !hasEntCut && revShare >= 0.55) {
+    return "You've closed " + closedTxt + " of the gap with broad-based taxes while shielding Social Security and Medicare—keeping entitlements off limits forces heavier tax lifts.";
+  }
+
+  if (closed < 15) {
+    return "You've closed " + closedTxt + " of the gap—small targeted changes barely dent a $20T shortfall compared to major tax brackets, healthcare, or retirement levers.";
+  }
+
+  if (closed >= 65) {
+    return "You're " + closedTxt + " of the way to balance (" + fmtB(d36) + " left), saving " + fmtB(run.totInt) + " in compound interest—Congressional outlook: " + trade.tier + ".";
+  }
+
+  return "You've closed " + closedTxt + " of the " + TARGET_YEAR + " gap with a " + revPct + "% revenue / " + cutPct + "% cuts mix—saving " + fmtB(run.totInt) + " in compound interest while leaving " + fmtB(d36) + " to go.";
+}
+
 // ---------- URL Plan Serialization & Scoring ----------
 export function parsePlanParam(raw) {
   const S = {};
@@ -725,6 +884,8 @@ export function scorePlan(raw) {
   const chId = chObj ? chObj.id : null;
 
   const r = compute(S);
+  const tr = computeTradeoffs(S, r);
+  const verdict = analystVerdict(S, r, tr);
   const nets = netImpacts(S);
 
   const picks = [];
@@ -748,7 +909,7 @@ export function scorePlan(raw) {
   const d36 = r.def[9];
   const debtPct = r.debtPct;
   const basePct = r.basePct;
-  const closed = Math.max(0, ((BASE_DEF[9] - d36) / BASE_DEF[9]) * 100);
+  const closed = Math.max(0, ((BASE_DEF_36 - d36) / BASE_DEF_36) * 100);
   const mixTot = r.rev10 + r.spe10;
   const revPct = mixTot > 0 ? Math.round((r.rev10 / mixTot) * 100) : 0;
   const spePct = mixTot > 0 ? 100 - revPct : 0;
@@ -772,6 +933,12 @@ export function scorePlan(raw) {
     pickCount: picks.length,
     topPicks: picks.slice(0, 4),
     savingsLbl: savingsLabel(totNet),
-    interestTxt: interestSublabel(totInt)
+    interestTxt: interestSublabel(totInt),
+    tradeoffs: tr,
+    verdict,
+    baseDef: BASE_DEF,
+    baseDef36: BASE_DEF_36,
+    years: YEARS,
+    targetYear: TARGET_YEAR
   };
 }

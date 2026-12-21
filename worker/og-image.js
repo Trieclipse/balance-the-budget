@@ -2,7 +2,17 @@ import satori, { init as initSatori } from "satori/standalone";
 import layoutWasm from "satori/layout.wasm";
 import { Resvg, initWasm as initResvg } from "@resvg/resvg-wasm";
 import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm";
-import { scorePlan, fmtB, savingsLabel, interestSublabel } from "../balance-the-budget/js/budget-model.js";
+import {
+  scorePlan,
+  fmtB,
+  savingsLabel,
+  interestSublabel,
+  BASE_DEF,
+  BASE_DEF_36,
+  BASE_DEBT_PCT,
+  YEARS,
+  TARGET_YEAR
+} from "../public/js/budget-model.js";
 
 import ubuntuBold from "./fonts/Ubuntu-Bold.ttf";
 import sairaRegular from "./fonts/Saira-Regular.ttf";
@@ -44,6 +54,188 @@ function h(type, style, ...children) {
   };
 }
 
+function resolveTierStyle(tr) {
+  const tier = (tr && tr.tier) || "Baseline";
+  const color = (tr && tr.color) || "";
+  if (color === "var(--green)" || tier === "Plausible") {
+    return {
+      tier,
+      fg: "#2b8a57",
+      dot: "#2b8a57",
+      bg: "rgba(43, 138, 87, 0.11)",
+      border: "rgba(43, 138, 87, 0.55)"
+    };
+  }
+  if (color === "var(--gold)" || tier === "Uphill Battle" || tier === "Heavy Lift") {
+    return {
+      tier,
+      fg: "#9a6c12",
+      dot: "#b8861f",
+      bg: "rgba(184, 134, 31, 0.12)",
+      border: "rgba(184, 134, 31, 0.58)"
+    };
+  }
+  if (color === "var(--red)" || tier === "DOA in Congress") {
+    return {
+      tier,
+      fg: "#c2413a",
+      dot: "#c2413a",
+      bg: "rgba(194, 65, 58, 0.10)",
+      border: "rgba(194, 65, 58, 0.55)"
+    };
+  }
+  return {
+    tier,
+    fg: "#5f6775",
+    dot: "#8b929e",
+    bg: "rgba(95, 103, 117, 0.08)",
+    border: "#cbc4b6"
+  };
+}
+
+function miniDeficitChart(userDef, baseDef, years) {
+  const count = Math.min(years.length, baseDef.length, userDef.length);
+  const colW = 30;
+  const chartW = count * colW;
+  const aboveH = 82;
+  const belowH = 20;
+
+  let maxDef = 0.1;
+  for (let i = 0; i < count; i++) {
+    const bVal = Math.abs(baseDef[i]) / 1000;
+    const uVal = Math.abs(userDef[i]) / 1000;
+    if (bVal * 1.03 > maxDef) maxDef = bVal * 1.03;
+    if (uVal > maxDef) maxDef = uVal;
+  }
+
+  const aboveCols = [];
+  const belowCols = [];
+
+  for (let i = 0; i < count; i++) {
+    const bT = Math.max(0, baseDef[i] / 1000);
+    const uT = userDef[i] / 1000;
+    const bH = Math.max(2, Math.round((bT / maxDef) * aboveH));
+    const uAboveH = uT > 0 ? Math.max(2, Math.min(aboveH, Math.round((uT / maxDef) * aboveH))) : 0;
+    const uBelowH = uT < 0
+      ? Math.min(belowH - 2, Math.max(4, Math.round((Math.abs(uT) / maxDef) * aboveH)))
+      : (uT === 0 ? 3 : 0);
+
+    aboveCols.push(
+      h(
+        "div",
+        {
+          position: "relative",
+          display: "flex",
+          width: `${colW}px`,
+          height: `${aboveH}px`
+        },
+        h("div", {
+          position: "absolute",
+          bottom: "0px",
+          left: "4px",
+          display: "flex",
+          width: "22px",
+          height: `${bH}px`,
+          backgroundColor: "rgba(194, 65, 58, 0.18)",
+          borderTopLeftRadius: "3px",
+          borderTopRightRadius: "3px"
+        }),
+        uAboveH > 0
+          ? h("div", {
+              position: "absolute",
+              bottom: "0px",
+              left: "8px",
+              display: "flex",
+              width: "14px",
+              height: `${uAboveH}px`,
+              backgroundColor: "#c2413a",
+              borderTopLeftRadius: "3px",
+              borderTopRightRadius: "3px"
+            })
+          : null
+      )
+    );
+
+    belowCols.push(
+      h(
+        "div",
+        {
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "flex-start",
+          width: `${colW}px`,
+          height: `${belowH}px`
+        },
+        uBelowH > 0
+          ? h("div", {
+              display: "flex",
+              width: "14px",
+              height: `${uBelowH}px`,
+              backgroundColor: "#2b8a57",
+              borderBottomLeftRadius: "3px",
+              borderBottomRightRadius: "3px"
+            })
+          : null
+      )
+    );
+  }
+
+  const firstYear = years[0];
+  const lastYear = years[count - 1];
+
+  return h(
+    "div",
+    {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "flex-end",
+      width: `${chartW}px`,
+      flexShrink: 0
+    },
+    h(
+      "div",
+      {
+        display: "flex",
+        flexDirection: "row",
+        width: `${chartW}px`,
+        height: `${aboveH}px`
+      },
+      ...aboveCols
+    ),
+    h("div", {
+      display: "flex",
+      width: `${chartW}px`,
+      height: "1.5px",
+      backgroundColor: "#cfc8ba"
+    }),
+    h(
+      "div",
+      {
+        display: "flex",
+        flexDirection: "row",
+        width: `${chartW}px`,
+        height: `${belowH}px`
+      },
+      ...belowCols
+    ),
+    h(
+      "div",
+      {
+        display: "flex",
+        justifyContent: "flex-end",
+        width: `${chartW}px`,
+        fontFamily: "Saira",
+        fontSize: "11px",
+        fontWeight: 700,
+        letterSpacing: "0.06em",
+        color: "#5f6775",
+        marginTop: "2px"
+      },
+      `YEARLY DEFICIT, ${firstYear}–${lastYear}`
+    )
+  );
+}
+
 function statCard(label, value, valueColor, sub) {
   return h(
     "div",
@@ -55,7 +247,7 @@ function statCard(label, value, valueColor, sub) {
       backgroundColor: "#ffffff",
       border: "1.5px solid #e2ddd2",
       borderRadius: "16px",
-      padding: "18px 22px"
+      padding: "16px 22px"
     },
     h(
       "div",
@@ -96,6 +288,8 @@ function statCard(label, value, valueColor, sub) {
   );
 }
 
+const OG_CACHE_VERSION = "v3";
+
 export async function renderOgImage(request, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method Not Allowed", {
@@ -106,7 +300,9 @@ export async function renderOgImage(request, ctx) {
 
   const url = new URL(request.url);
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const cacheKey = new Request(url.toString(), { method: "GET" });
+  const cacheUrl = new URL(url.toString());
+  cacheUrl.searchParams.set("__v", OG_CACHE_VERSION);
+  const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
 
   if (cache) {
     try {
@@ -124,25 +320,33 @@ export async function renderOgImage(request, ctx) {
   const p = (url.searchParams.get("p") || "").slice(0, 4096);
   const plan = scorePlan(p);
 
+  const targetYear = plan.targetYear ?? TARGET_YEAR;
+  const baseDef36 = plan.baseDef36 ?? BASE_DEF_36;
+  const basePct = Math.round(plan.basePct ?? BASE_DEBT_PCT);
+  const baseDef = Array.isArray(plan.baseDef) && plan.baseDef.length ? plan.baseDef : BASE_DEF;
+  const years = Array.isArray(plan.years) && plan.years.length ? plan.years : YEARS;
+  const baseDefStr = fmtB(baseDef36);
+  const tierStyle = resolveTierStyle(plan.tradeoffs);
+
   const headline = plan.d36 <= 0
     ? "I Balanced the Budget"
-    : `${Math.round(plan.closed)}% of the 2036 Gap Closed`;
+    : `${Math.round(plan.closed)}% of the ${targetYear} Gap Closed`;
 
   const eyebrow = plan.ch
     ? `BALANCE THE BUDGET · ${plan.ch.toUpperCase()}`
-    : "BALANCE THE BUDGET · SHARED 2036 PLAN";
+    : `BALANCE THE BUDGET · SHARED ${targetYear} PLAN`;
 
   const sub = plan.mixTot > 0
-    ? `${plan.revPct}% new revenue · ${plan.spePct}% spending cuts · ${plan.pickCount} policy ${plan.pickCount === 1 ? "pick" : "picks"}`
+    ? `${plan.revPct}% new revenue · ${plan.spePct}% spending cuts · ${plan.pickCount} ${plan.pickCount === 1 ? "pick" : "picks"}`
     : `${plan.pickCount} policy ${plan.pickCount === 1 ? "pick" : "picks"} selected`;
 
   const defVal = plan.d36 <= 0 ? `+${fmtB(-plan.d36)}` : fmtB(plan.d36);
-  const defSub = plan.d36 <= 0 ? "2036 surplus (baseline $3.10T)" : "baseline $3.10T";
+  const defSub = plan.d36 <= 0 ? `${targetYear} surplus (baseline ${baseDefStr})` : `baseline ${baseDefStr}`;
   const defCol = plan.d36 <= 0 ? "#2b8a57" : "#c2413a";
 
   const debtVal = `${Math.round(plan.debtPct)}%`;
-  const debtSub = `baseline ${Math.round(plan.basePct || 121)}% · today ~100%`;
-  const debtCol = plan.debtPct <= 101 ? "#2b8a57" : (plan.debtPct < 120 ? "#b8861f" : "#1b1f27");
+  const debtSub = `baseline ${basePct}% · today ~100%`;
+  const debtCol = plan.debtPct <= 101 ? "#2b8a57" : (plan.debtPct < basePct - 0.5 ? "#b8861f" : "#1b1f27");
 
   const totNet = plan.tot + plan.totInt;
   const savTitle = savingsLabel(totNet, true);
@@ -159,7 +363,8 @@ export async function renderOgImage(request, ctx) {
             fontFamily: "Saira",
             fontSize: "17px",
             fontWeight: 400,
-            color: "#5f6775"
+            color: "#5f6775",
+            marginTop: "6px"
           },
           "CBO current-law baseline (no policy changes selected)."
         )
@@ -174,8 +379,8 @@ export async function renderOgImage(request, ctx) {
             alignItems: "center",
             fontFamily: "Saira",
             fontSize: "17px",
-            paddingTop: "4px",
-            paddingBottom: "4px"
+            paddingTop: "5px",
+            paddingBottom: "5px"
           },
           h(
             "div",
@@ -208,54 +413,104 @@ export async function renderOgImage(request, ctx) {
       boxSizing: "border-box",
       display: "flex",
       flexDirection: "column",
-      justifyContent: "space-between",
       backgroundColor: "#f5f3ee",
-      padding: "46px 56px 38px 56px",
+      padding: "42px 56px 34px 56px",
       color: "#1b1f27",
       fontFamily: "Saira",
       fontWeight: 400
     },
     h(
       "div",
-      { display: "flex", flexDirection: "column" },
+      {
+        display: "flex",
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "flex-start",
+        gap: "24px"
+      },
       h(
         "div",
         {
           display: "flex",
-          fontFamily: "Ubuntu",
-          fontSize: "16px",
-          fontWeight: 700,
-          letterSpacing: "0.14em",
-          color: "#b8861f"
+          flexDirection: "column",
+          flex: 1,
+          minWidth: "0px"
         },
-        eyebrow
+        h(
+          "div",
+          {
+            display: "flex",
+            fontFamily: "Ubuntu",
+            fontSize: "15px",
+            fontWeight: 700,
+            letterSpacing: "0.13em",
+            color: "#b8861f"
+          },
+          eyebrow
+        ),
+        h(
+          "div",
+          {
+            display: "flex",
+            fontFamily: "Ubuntu",
+            fontSize: "48px",
+            fontWeight: 700,
+            letterSpacing: "-0.015em",
+            marginTop: "6px",
+            lineHeight: 1.08,
+            color: "#1b1f27"
+          },
+          headline
+        ),
+        h(
+          "div",
+          {
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "12px",
+            marginTop: "12px"
+          },
+          h(
+            "div",
+            {
+              display: "flex",
+              fontFamily: "Saira",
+              fontSize: "19px",
+              fontWeight: 400,
+              color: "#5f6775"
+            },
+            sub
+          ),
+          h(
+            "div",
+            {
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: "6px",
+              padding: "3px 12px",
+              borderRadius: "999px",
+              border: `1.5px solid ${tierStyle.border}`,
+              backgroundColor: tierStyle.bg,
+              fontFamily: "Saira",
+              fontSize: "14px",
+              fontWeight: 700,
+              color: tierStyle.fg
+            },
+            h("div", {
+              display: "flex",
+              width: "7px",
+              height: "7px",
+              borderRadius: "999px",
+              backgroundColor: tierStyle.dot
+            }),
+            tierStyle.tier
+          )
+        )
       ),
-      h(
-        "div",
-        {
-          display: "flex",
-          fontFamily: "Ubuntu",
-          fontSize: "52px",
-          fontWeight: 700,
-          letterSpacing: "-0.015em",
-          marginTop: "8px",
-          lineHeight: 1.08,
-          color: "#1b1f27"
-        },
-        headline
-      ),
-      h(
-        "div",
-        {
-          display: "flex",
-          fontFamily: "Saira",
-          fontSize: "21px",
-          fontWeight: 400,
-          color: "#5f6775",
-          marginTop: "8px"
-        },
-        sub
-      )
+      miniDeficitChart(plan.def, baseDef, years)
     ),
     h(
       "div",
@@ -263,10 +518,10 @@ export async function renderOgImage(request, ctx) {
         display: "flex",
         flexDirection: "row",
         gap: "18px",
-        marginTop: "18px"
+        marginTop: "16px"
       },
-      statCard("2036 DEFICIT", defVal, defCol, defSub),
-      statCard("2036 DEBT / GDP", debtVal, debtCol, debtSub),
+      statCard(`${targetYear} DEFICIT`, defVal, defCol, defSub),
+      statCard(`${targetYear} DEBT / GDP`, debtVal, debtCol, debtSub),
       statCard(savTitle, savVal, savCol, savSub)
     ),
     h(
@@ -274,6 +529,7 @@ export async function renderOgImage(request, ctx) {
       {
         display: "flex",
         flexDirection: "column",
+        flex: 1,
         boxSizing: "border-box",
         backgroundColor: "#ffffff",
         border: "1.5px solid #e2ddd2",
@@ -305,7 +561,7 @@ export async function renderOgImage(request, ctx) {
         fontSize: "14px",
         fontWeight: 400,
         color: "#5f6775",
-        marginTop: "10px"
+        marginTop: "12px"
       },
       h("div", { display: "flex" }, "balance2036.us"),
       h("div", { display: "flex" }, "Data: CBO (Feb. & Dec. 2026) · U.S. Treasury FY2026")
@@ -344,7 +600,8 @@ export async function renderOgImage(request, ctx) {
     status: 200,
     headers: {
       "Content-Type": "image/png",
-      "Cache-Control": "public, max-age=86400, s-maxage=86400"
+      "Cache-Control": "public, max-age=86400, s-maxage=86400",
+      "X-Robots-Tag": "noindex"
     }
   });
 

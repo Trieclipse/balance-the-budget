@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance the Budget (2026–2036) — Interactive U.S. Federal Deficit Simulator</title>
+<meta name="description" content="Interactive U.S. federal budget simulator grounded in CBO data. Pick real tax and spending policies to see if you can close the projected $3.1T 2036 deficit and bend the national debt curve.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1d2b4a">
+<link rel="canonical" href="https://balance2036.us/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Balance the Budget">
+<meta property="og:title" content="Balance the Budget (2026–2036)">
+<meta property="og:description" content="Interactive U.S. federal budget simulator grounded in CBO data. Pick real tax and spending policies to see if you can close the projected $3.1T 2036 deficit and bend the national debt curve.">
+<meta property="og:url" content="https://balance2036.us/">
+<meta property="og:image" content="https://balance2036.us/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Balance the Budget: FY2026 revenue $5.40T, spending $7.40T, deficit $2.00T, projected $3.1T deficit in 2036">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Balance the Budget (2026–2036)">
+<meta name="twitter:description" content="Federal deficits are projected to hit $3.1T a year by 2036. Pick real CBO-scored tax and spending levers to see if you can close the gap.">
+<meta name="twitter:image" content="https://balance2036.us/preview.png">
+<meta name="twitter:image:alt" content="Balance the Budget: FY2026 revenue $5.40T, spending $7.40T, deficit $2.00T, projected $3.1T deficit in 2036">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Balance the Budget",
+  "url": "https://balance2036.us/",
+  "image": "https://balance2036.us/preview.png",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Interactive U.S. federal budget simulator grounded in CBO data. Pick real tax and spending policies to see if you can close the projected $3.1T 2036 deficit and bend the national debt curve.",
+  "keywords": "federal budget simulator, U.S. national debt, CBO deficit projections, fiscal policy game, 2036 budget, tax and spending calculator"
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b4a'/%3E%3Crect x='12' y='34' width='9' height='18' rx='2' fill='%23b8861f'/%3E%3Crect x='27.5' y='24' width='9' height='28' rx='2' fill='%23b8861f'/%3E%3Crect x='43' y='14' width='9' height='38' rx='2' fill='%23c2413a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <div class="hdr-top">
+      <p class="eyebrow">An interactive budget game · data through FY2026</p>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+    <h1 class="hero-title">Balance the Budget</h1>
+    <p class="hdr-lead">Washington spent <b>$7.40 trillion</b> in fiscal 2026 — including <b>$1.05 trillion in net interest</b>, more than the $965 billion defense budget — and collected <b>$5.40 trillion</b>, leaving a <b class="lead-red">$2.00 trillion deficit</b>. On current law, CBO sees the yearly gap reaching <b>$3.1 trillion by 2036</b>, with debt climbing to 121% of the economy. Pick tax and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $20 trillion in 10-year savings.</p>
+  </div>
+</header>
+
+<div class="board" id="board">
+  <div class="board-in">
+    <div class="counters">
+      <div class="ctr"><div class="k">2036 deficit</div><div class="v" id="cDef">$3.10T</div><div class="d" id="cDefD"><span class="hide-xs">baseline $3.10T</span><span class="show-xs">base $3.10T</span></div></div>
+      <div class="ctr"><div class="k">2036 debt / GDP</div><div class="v" id="cDebt">121%</div><div class="d" id="cDebtD"><span class="hide-xs">baseline 121% · today ~100%</span><span class="show-xs">base 121%</span></div></div>
+      <div class="ctr"><div class="k" id="cSavLbl">10-yr savings</div><div class="v" id="cSav">$0B</div><div class="d" id="cSavD"><span class="hide-xs">incl. $0B interest</span><span class="show-xs">incl. $0B int.</span></div></div>
+    </div>
+    <div class="meter">
+      <div class="meter-bar"><div class="meter-fill" id="meter"></div></div>
+      <div class="meter-lbl" id="meterLbl">0% of the 2036 gap closed</div>
+      <button type="button" class="jump-btn" id="jumpSummary">Summary ↓</button>
+    </div>
+  </div>
+</div>
+
+<div class="shared-bar" id="sharedBar" role="status">
+  <div class="shared-in">
+    <div><b>Viewing a shared budget plan.</b> Explore the picks below, tweak any lever, or start from scratch.</div>
+    <div class="shared-acts">
+      <button class="btn" id="sharedReset" type="button">Reset to Baseline</button>
+      <button class="btn" id="sharedClose" type="button" aria-label="Dismiss banner">Dismiss</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap main">
+  <section class="panel policy" aria-label="Policy menu">
+    <h2>Your Policy Menu</h2>
+    <p class="sub">Each figure is the 10-year deficit effect. Green lowers it, red raises it. Interest savings are added automatically.</p>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Search Options" aria-label="Search policy options">
+      <button class="btn" id="reset" type="button">Reset</button>
+      <button class="btn" id="share" type="button">Share Plan</button>
+      <button class="btn pri" id="dlCard" type="button">Download Card</button>
+    </div>
+    <div class="drawer drawer-preset collapsed" id="presetDrawer">
+      <button class="drawer-hd" id="presetToggle" type="button" aria-expanded="false" aria-controls="presetBody">
+        <span class="drawer-hd-l"><span class="drawer-badge">Presets</span><span class="drawer-title">Load a Preset Plan</span></span>
+        <span class="drawer-hd-r"><span class="drawer-meta" id="presetMeta">5 starting points</span><span class="drawer-chev" aria-hidden="true">▾</span></span>
+      </button>
+      <div class="drawer-body" id="presetBody">
+        <p class="drawer-hint">Starting points you can remix — click again to clear.</p>
+        <div class="strip-btns" id="presets"></div>
+      </div>
+    </div>
+    <div class="drawer drawer-challenge collapsed" id="chDrawer">
+      <button class="drawer-hd" id="chToggle" type="button" aria-expanded="false" aria-controls="chBody">
+        <span class="drawer-hd-l"><span class="drawer-badge">Challenge</span><span class="drawer-title">Challenge Mode</span></span>
+        <span class="drawer-hd-r"><span class="drawer-meta" id="chMeta">Optional rules</span><span class="drawer-chev" aria-hidden="true">▾</span></span>
+      </button>
+      <div class="drawer-body" id="chBody">
+        <p class="drawer-hint">Locks disallowed options to test specific constraints.</p>
+        <div class="strip-btns" id="challenges"></div>
+      </div>
+      <div class="ch-status-wrap" id="chStatus"></div>
+    </div>
+    <div class="opts-section">
+      <div class="opts-hd">
+        <span class="opts-hd-lbl">Browse &amp; Toggle Policies</span>
+        <div class="opts-hd-r">
+          <button class="sort-btn" id="sortImpact" type="button" aria-pressed="false">Sort by Impact</button>
+          <span class="opts-hd-cnt" id="optsCount">0 selected</span>
+        </div>
+      </div>
+      <div class="tabs-wrap" id="tabsWrap">
+        <button class="tabs-cue tabs-prev" id="tabsPrev" type="button" aria-label="Scroll categories left"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M8.5 1.5L3 6l5.5 4.5z" fill="currentColor"/></svg></button>
+        <div class="tabs" id="tabs"></div>
+        <button class="tabs-cue tabs-next" id="tabsNext" type="button" aria-label="Scroll categories right"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3.5 1.5L9 6l-5.5 4.5z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="opts" id="opts"><noscript class="noscript">The policy menu needs JavaScript. Open this page in a browser to play: about 100 tax and spending options across income taxes, payroll taxes, business taxes, a build-your-own wealth tax, new taxes and tariffs, the 2025 tax law, Social Security, Medicare and Medicaid, defense, other programs, big ideas like a universal basic income and free college, and new spending or tax cuts.</noscript></div>
+    </div>
+  </section>
+
+  <aside class="charts" id="summarySection" aria-label="Budget summary and charts">
+    <div class="rail-tabs" id="railTabs" role="tablist" aria-label="Summary views">
+      <button type="button" class="rail-tab" role="tab" id="tabOverview" data-rail="overview" aria-selected="true" aria-controls="railOverview">Overview</button>
+      <button type="button" class="rail-tab" role="tab" id="tabCharts" data-rail="charts" aria-selected="false" aria-controls="railCharts">Charts</button>
+      <button type="button" class="rail-tab" role="tab" id="tabTradeoffs" data-rail="tradeoffs" aria-selected="false" aria-controls="railTradeoffs">Trade-Offs &amp; Mix</button>
+    </div>
+    <div class="rail-panel active" id="railOverview" role="tabpanel" aria-labelledby="tabOverview">
+      <div class="panel rail-card">
+        <h2>The 2036 Budget, Your Way</h2>
+        <p class="sub">Revenue vs. spending in 2036. The red sliver is the gap you still need to close.</p>
+        <div class="legend legend-rev" id="legendRev" aria-label="Revenue categories"></div>
+        <div class="stk-row"><div class="lbl">Revenue</div><div class="stack" id="stRev"></div><div class="tot" id="stRevT">$8.30T</div></div>
+        <div class="stk-row"><div class="lbl">Spending</div><div class="stack" id="stSpe"></div><div class="tot" id="stSpeT">$11.40T</div></div>
+        <div class="legend legend-spe" id="legendSpe" aria-label="Spending categories"></div>
+        <div class="gap" id="gapTxt"></div>
+      </div>
+      <div class="panel rail-card">
+        <h2>Debt Trajectory (% of GDP)</h2>
+        <p class="sub">Dashed red is CBO's current-law path. Solid blue is yours.</p>
+        <div class="chart-box"><svg id="debtChartOverview" viewBox="0 0 600 185" width="100%" role="img" aria-label="Debt to GDP trajectory chart"></svg><div class="chart-tip" id="tipDebtOverview" hidden></div></div>
+      </div>
+      <div class="panel rail-card ov-card">
+        <div class="ov-pol-hd"><h2>Political Odds &amp; Analyst Verdict</h2><span class="pol-badge" id="ovPolBadge">Baseline</span></div>
+        <div class="pol-meter"><div class="pol-meter-fill" id="ovPolBar"></div></div>
+        <p class="ov-verdict" id="ovVerdict">Baseline current law adds ~$24.6T in deficits over 10 years—pick trillion-dollar levers below to bend the debt curve.</p>
+      </div>
+    </div>
+    <div class="rail-panel" id="railCharts" role="tabpanel" aria-labelledby="tabCharts" hidden>
+      <div class="panel">
+        <h2>Debt Held by the Public (% of GDP)</h2>
+        <p class="sub">Dashed red is CBO's current-law path. Solid blue is yours.</p>
+        <div class="cmp-bar">
+          <label class="cmp-lbl" for="cmpSelect">Compare:</label>
+          <select id="cmpSelect" class="cmp-select"><option value="none">None</option></select>
+          <button type="button" class="btn btn-sm" id="pinSnapBtn">Pin Plan</button>
+        </div>
+        <div class="chart-box"><svg id="debtChart" viewBox="0 0 600 245" width="100%" role="img" aria-label="Debt to GDP comparison chart"></svg><div class="chart-tip" id="tipDebt" hidden></div></div>
+      </div>
+      <div class="panel">
+        <h2>Yearly Deficit ($ Trillions)</h2>
+        <p class="sub">Faded bars are the baseline. Bars below the line are surpluses.</p>
+        <div class="chart-box"><svg id="defChart" viewBox="0 0 600 220" width="100%" role="img" aria-label="Yearly deficit chart"></svg><div class="chart-tip" id="tipDef" hidden></div></div>
+      </div>
+    </div>
+    <div class="rail-panel" id="railTradeoffs" role="tabpanel" aria-labelledby="tabTradeoffs" hidden>
+      <div class="panel verdict-card">
+        <div class="verdict-k">Analyst Verdict</div>
+        <p class="verdict-txt" id="verdictText">Baseline current law adds ~$24.6T in deficits over 10 years—pick trillion-dollar levers below to bend the debt curve.</p>
+      </div>
+      <div class="panel">
+        <h2>Who Feels It? &amp; Political Odds</h2>
+        <p class="sub">Rough distributional burden (right, red) vs. net relief (left, green), plus congressional feasibility.</p>
+        <div class="who-list" id="whoList"></div>
+        <div class="pol-box" id="polBox"></div>
+      </div>
+      <div class="panel">
+        <h2>Your Plan's Mix &amp; Achievements</h2>
+        <div class="mix" id="mix"></div>
+        <div class="gap" id="mixTxt">Pick some options to see the split between new revenue and spending cuts.</div>
+        <div class="badges badges-spaced" id="badges"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section class="wrap" aria-label="How this works and sources">
+  <div class="panel math-wrap collapsed" id="mathWrap">
+    <button type="button" class="math-toggle" id="mathToggle" aria-expanded="false" aria-controls="mathBody">
+      <span class="math-toggle-l"><h2>How the Math Works</h2><span class="math-sub">Baseline, CBO sources &amp; modeling assumptions</span></span>
+      <span class="math-chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="math-body" id="mathBody">
+      <div class="notes">
+        <div><h3>The Baseline</h3><p>FY2026 actuals come from Treasury's final Monthly Treasury Statement (Sept. 2026) and CBO's Nov. 2026 Monthly Budget Review ($5.40T revenue, $7.40T outlays, $2.00T deficit, debt at 100% of GDP). The 10-year path follows CBO's February 2026 outlook: about $24.6 trillion in deficits over 2027–2036, a $3.1 trillion deficit in 2036, and debt reaching 121% of GDP. The 2036 revenue and spending splits shown here are rounded approximations of that baseline.</p></div>
+        <div><h3>The Options</h3><p>Most estimates come directly from CBO's <i>Options for Reducing the Deficit: 2027 to 2036</i> (Dec. 2026), scored on the post-2025-law baseline, supplemented by CBO's Dec. 2024 compendium (via CRFB) for options not rescored in 2026. Options marked <span class="tag">Rough</span> use Treasury, CBO cost estimates for past bills, or simple arithmetic on the baseline. Treat every number as a well-sourced ballpark, not an official legislative score.</p></div>
+        <div><h3>Simplifications</h3><p>Savings ramp up with the economy over 10 years. Each dollar of deficit reduction also cuts interest costs (about 3.6% a year on the lower debt). Options don't interact, so stacking overlapping ideas (say, two Medicare Advantage cuts) can double count, which is why some options are grouped so you can pick only one. Economic feedback is left out.</p></div>
+        <div><h3>Who Feels It &amp; Political Odds</h3><p>Distributional bars and passage odds are illustrative indicators, not CBO scores. Each option carries rough incidence weights across five groups (High earners, Middle class, Seniors, Corporations, Safety net &amp; public) and a political difficulty score (1–5), scaled by dollar size to highlight real-world trade-offs.</p></div>
+        <div><h3>The Wealth Tax Model</h3><p>Taxable wealth above each line comes from Forbes billionaire data ($8.2T across 938 households in Jan. 2026) and Saez and Zucman's tax bases, grown with Federal Reserve wealth data; the $10M and $100M lines are interpolated. Fortunes grow 4.5% a year before tax, and the tax itself slowly shrinks them. The avoidance slider is the big unknown, which is why expert estimates for the same plan differ by almost 2 to 1.</p></div>
+        <div><h3>The New Big Ideas</h3><p>The 2025 tax law options use CBO's scores of the enacted law as tallied by CRFB (2025–34). The public option is scaled up from CBO's 2013 estimate. UBI and free college have no official scores, so they're straight arithmetic: people covered × dollars per person, raised with inflation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p class="foot">Sources: U.S. Treasury Monthly Treasury Statement (FY2026); CBO, <i>The Budget and Economic Outlook: 2026 to 2036</i> (Feb. 2026) and <i>Monthly Budget Review: Summary for Fiscal Year 2026</i> (Nov. 2026); CBO, <i>Options for Reducing the Deficit: 2027 to 2036</i> (Dec. 2026) and 2024 compendium via CRFB; Treasury FY2025 Green Book; CBO cost estimates for past legislation. Tariff note: the Supreme Court ruled on Feb. 20, 2026 (<i>Learning Resources, Inc. v. Trump</i>) that IEEPA does not authorize tariffs; FY2026 customs receipts were about $173B after refunds.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="toast-msg" id="toastMsg"></span>
+  <button class="toast-undo" id="toastUndo" type="button">Undo</button>
+  <button class="toast-close" id="toastClose" type="button" aria-label="Dismiss notification">×</button>
+</div>
+
+<div class="modal-backdrop" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-hidden="true">
+  <div class="modal">
+    <button class="modal-close" id="winClose" type="button" aria-label="Close celebration dialog">×</button>
+    <div class="modal-eyebrow" id="winEyebrow">BUDGET BALANCED</div>
+    <h2 class="modal-title" id="winTitle">You Balanced the 2036 Budget!</h2>
+    <p class="modal-sub" id="winSub"></p>
+    <div class="modal-stats" id="winStats"></div>
+    <div class="modal-meta" id="winMix"></div>
+    <div class="modal-badges" id="winBadges"></div>
+    <div class="modal-actions">
+      <button class="btn" id="winShareBtn" type="button">Share Plan</button>
+      <button class="btn pri" id="winCardBtn" type="button">Download Card</button>
+      <button class="btn" id="winKeepBtn" type="button">Keep Tweaking</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle" aria-hidden="true">
+  <div class="modal card-modal">
+    <button class="modal-close" id="cardClose" type="button" aria-label="Close card preview">×</button>
+    <h2 class="card-modal-title" id="cardModalTitle">Your 2036 Budget Card</h2>
+    <div class="card-preview-wrap"><img id="cardPreviewImg" alt="Preview of your 2036 Budget Plan card"></div>
+    <p class="card-hint" id="cardHint"></p>
+    <div class="card-actions">
+      <button class="btn pri" id="cardShareBtn" type="button">Save to Photos / Share</button>
+      <a class="card-dl-link" id="cardDlFallback" download="my-budget-plan.png" href="#">Download file</a>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

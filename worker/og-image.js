@@ -67,10 +67,10 @@ function resolveTierStyle(tr) {
       border: "rgba(43, 138, 87, 0.55)"
     };
   }
-  if (color === "var(--gold)" || tier === "Uphill Battle" || tier === "Heavy Lift") {
+  if (color === "var(--gold-ink)" || tier === "Uphill Battle" || tier === "Heavy Lift") {
     return {
       tier,
-      fg: "#9a6c12",
+      fg: "#8a600f",
       dot: "#b8861f",
       bg: "rgba(184, 134, 31, 0.12)",
       border: "rgba(184, 134, 31, 0.58)"
@@ -347,7 +347,7 @@ export async function renderOgImage(request, ctx) {
 
   const debtVal = `${Math.round(plan.debtPct)}%`;
   const debtSub = `baseline ${basePct}% · today ~100%`;
-  const debtCol = isDebtStable(plan.debtPct) ? "#2b8a57" : (plan.debtPct < basePct - 0.5 ? "#b8861f" : "#1b1f27");
+  const debtCol = isDebtStable(plan.debtPct) ? "#2b8a57" : (plan.debtPct < basePct - 0.5 ? "#8a600f" : "#1b1f27");
 
   const totNet = plan.tot + plan.totInt;
   const savTitle = savingsLabel(totNet, true);
@@ -445,7 +445,7 @@ export async function renderOgImage(request, ctx) {
             fontSize: "15px",
             fontWeight: 700,
             letterSpacing: "0.13em",
-            color: "#b8861f"
+            color: "#8a600f"
           },
           eyebrow
         ),
@@ -545,7 +545,7 @@ export async function renderOgImage(request, ctx) {
           fontFamily: "Saira",
           fontSize: "13px",
           fontWeight: 700,
-          color: "#b8861f",
+          color: "#8a600f",
           letterSpacing: "0.06em",
           marginBottom: "8px"
         },

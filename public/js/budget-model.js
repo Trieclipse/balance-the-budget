@@ -97,16 +97,16 @@ export const WT_PRESETS = [
 // heat: 1-5 political difficulty score (higher = harder to pass Congress)
 export const O = [
   // Income taxes
-  { id: "brk", c: "indiv", side: "rev", k: "indiv", t: "Change Every Income Tax Bracket", d: "Moves all seven rates (10% to 37%) up or down together. Each point is roughly $189B in 2036.", type: "slider", per: 1200, min: -3, max: 5, step: 1, def: 0, unit: "pts", who: { hi: 0.45, mid: 0.50, sen: 0.05 }, heat: 5, midTax: 1, src: SRC_CBO },
-  { id: "top4", c: "indiv", side: "rev", k: "indiv", t: "Raise Rates on the Top Four Brackets (24% and Up)", d: "Hits roughly the top quarter of earners. About $47B per point in 2036.", type: "slider", per: 300, min: 0, max: 8, step: 1, def: 0, unit: "pts", who: { hi: 0.80, mid: 0.20 }, heat: 3, src: SRC_CBO },
-  { id: "sur", c: "indiv", side: "rev", k: "indiv", t: "Surtax on Income Above $100K Single / $200K Married", d: "A new flat add-on rate on high incomes. About $88B per point in 2036.", type: "slider", per: 560, min: 0, max: 5, step: 1, def: 0, unit: "pts", who: { hi: 0.75, mid: 0.25 }, heat: 3, src: SRC_CBO },
+  { id: "brk", c: "indiv", side: "rev", k: "indiv", t: "Change Every Income Tax Bracket", d: "Moves all seven rates (10% to 37%) up or down together. Each point is roughly $231B in 2036.", type: "slider", per: 1467, min: -3, max: 5, step: 1, def: 0, unit: "pts", who: { hi: 0.45, mid: 0.50, sen: 0.05 }, heat: 5, midTax: 1, src: SRC_CBO },
+  { id: "top4", c: "indiv", side: "rev", k: "indiv", t: "Raise Rates on the Top Four Brackets (24% and Up)", d: "Hits roughly the top quarter of earners. About $60B per point in 2036.", type: "slider", per: 382, min: 0, max: 8, step: 1, def: 0, unit: "pts", who: { hi: 0.80, mid: 0.20 }, heat: 3, src: SRC_CBO },
+  { id: "sur", c: "indiv", side: "rev", k: "indiv", t: "Surtax on Income Above $100K Single / $200K Married", d: "A new flat add-on rate on high incomes. About $94B per point in 2036.", type: "slider", per: 596, min: 0, max: 5, step: 1, def: 0, unit: "pts", who: { hi: 0.75, mid: 0.25 }, heat: 3, src: SRC_CBO },
   { id: "cgd", c: "indiv", g: "basis", side: "rev", k: "indiv", t: "Tax Capital Gains at Death", d: "Ends the 'step-up in basis' that lets unrealized gains escape income tax forever.", b: 758, who: { hi: 0.85, sen: 0.15 }, heat: 4, src: SRC_CBO },
   { id: "carry", c: "indiv", g: "basis", side: "rev", k: "indiv", t: "Carryover Basis for Inherited Assets", d: "Heirs keep the original cost basis and pay tax when they sell. Milder than taxing at death.", b: 280, who: { hi: 0.85, sen: 0.15 }, heat: 3, src: SRC_CBO },
   { id: "cg2", c: "indiv", side: "rev", k: "indiv", t: "Raise Capital Gains and Dividend Rates 2 Points", d: "Top rate goes from 20% to 22%.", b: 129, who: { hi: 0.90, corp: 0.10 }, heat: 2, src: SRC_CBO },
   { id: "cint", c: "indiv", side: "rev", k: "indiv", t: "Tax Carried Interest as Ordinary Income", d: "Taxes profit allocations like carried interest as ordinary compensation. CBO's Dec. 2026 score is much larger than older narrow estimates.", b: 197, who: { hi: 0.95, corp: 0.05 }, heat: 2, src: SRC_CBO },
   { id: "niit", c: "indiv", side: "rev", k: "indiv", t: "Apply the 3.8% Investment Tax to Pass-Through Business Income", d: "Closes a gap that lets active owners of S corporations and partnerships avoid both payroll and investment taxes.", b: 342, who: { hi: 0.80, corp: 0.20 }, heat: 3, src: SRC_CBO },
-  { id: "item0", c: "indiv", g: "item", side: "rev", k: "indiv", t: "Eliminate Itemized Deductions", d: "No more deductions for mortgage interest, state and local taxes, or charity. Smaller post-2025 since the bigger standard deduction is now permanent.", b: 1484, who: { hi: 0.65, mid: 0.35 }, heat: 5, midTax: 1, src: SRC_CBO },
-  { id: "item15", c: "indiv", g: "item", side: "rev", k: "indiv", t: "Cap the Value of Itemized Deductions at 15%", d: "High earners can still deduct, but each dollar saves at most 15 cents.", b: 711, who: { hi: 0.85, mid: 0.15 }, heat: 3, src: SRC_CBO },
+  { id: "item0", c: "indiv", g: "item", side: "rev", k: "indiv", t: "Eliminate Itemized Deductions", d: "No more deductions for mortgage interest, state and local taxes, or charity, and no more workaround that lets business owners skip the SALT cap. Smaller post-2025 since the bigger standard deduction is now permanent.", b: 1484, who: { hi: 0.65, mid: 0.35 }, heat: 5, midTax: 1, src: SRC_CBO },
+  { id: "item15", c: "indiv", g: "item", side: "rev", k: "indiv", t: "Cap the Value of Itemized Deductions at 22%", d: "High earners can still deduct, but each dollar saves at most 22 cents.", b: 711, who: { hi: 0.85, mid: 0.15 }, heat: 3, src: SRC_CBO },
   { id: "char2", c: "indiv", g: "item", side: "rev", k: "indiv", t: "Charitable Deduction Only Above 2% of Income", d: "Keeps the incentive for big gifts, trims small ones.", b: 350, who: { hi: 0.70, mid: 0.20, net: 0.10 }, heat: 2, src: SRC_CBO24 },
   { id: "ehi50", c: "indiv", g: "ehi", side: "rev", k: "indiv", t: "Cap Tax-Free Employer Health Insurance at Median Premium", d: "Premiums above the 50th percentile become taxable starting in 2028.", b: 1206, who: { mid: 0.70, hi: 0.20, corp: 0.10 }, heat: 5, midTax: 1, src: SRC_CBO },
   { id: "ehi75", c: "indiv", g: "ehi", side: "rev", k: "indiv", t: "Cap Tax-Free Employer Health Insurance at 75th Percentile", d: "Only the most generous employer plans are affected.", b: 677, who: { mid: 0.55, hi: 0.35, corp: 0.10 }, heat: 4, midTax: 1, src: SRC_CBO },
@@ -117,17 +117,17 @@ export const O = [
   { id: "ss250", c: "payroll", g: "cap", side: "rev", k: "payroll", t: "Apply Social Security Tax to All Wages Above the Cap", d: "Taxes earnings above today's ~$192K cap with no extra benefits earned. Also delays Social Security's 2032 insolvency cliff by ~6 years.", b: 1893, who: { hi: 0.90, corp: 0.10 }, heat: 3, src: SRC_CBO },
   { id: "ss90", c: "payroll", g: "cap", side: "rev", k: "payroll", t: "Raise the Taxable Cap to Cover 90% of Wages", d: "Lifts the cap to roughly $330K, with higher benefits for those who pay.", b: 800, who: { hi: 0.85, corp: 0.15 }, heat: 2, src: SRC_CBO24 },
   { id: "hi", c: "payroll", side: "rev", k: "payroll", t: "Raise the Medicare Payroll Tax", d: "Today 2.9%, split between worker and employer. About $21B per 0.1 point in 2036.", type: "slider", per: 1350, min: 0, max: 1, step: 0.1, def: 0, unit: "pts", who: { mid: 0.55, hi: 0.25, corp: 0.20 }, heat: 4, midTax: 1, src: SRC_CBO24 },
-  { id: "pnew", c: "payroll", side: "rev", k: "payroll", t: "New Payroll Tax on All Wages, No Cap", d: "About $204B per point in 2036.", type: "slider", per: 1300, min: 0, max: 3, step: 0.5, def: 0, unit: "pts", who: { mid: 0.55, hi: 0.25, corp: 0.20 }, heat: 5, midTax: 1, src: SRC_CBO },
+  { id: "pnew", c: "payroll", side: "rev", k: "payroll", t: "New Payroll Tax on All Wages, No Cap", d: "About $215B per point in 2036.", type: "slider", per: 1366, min: 0, max: 3, step: 0.5, def: 0, unit: "pts", who: { mid: 0.55, hi: 0.25, corp: 0.20 }, heat: 5, midTax: 1, src: SRC_CBO },
   // Business
-  { id: "corp", c: "corp", side: "rev", k: "corp", t: "Set the Corporate Tax Rate", d: "Currently 21% (it was 35% before 2018). About $22B per point in 2036.", type: "slider", per: 140, min: 15, max: 28, step: 1, def: 21, unit: "%", abs: 1, who: { corp: 0.75, hi: 0.20, mid: 0.05 }, heat: 3, src: SRC_CBO },
+  { id: "corp", c: "corp", side: "rev", k: "corp", t: "Set the Corporate Tax Rate", d: "Currently 21% (it was 35% before 2018). About $24B per point in 2036.", type: "slider", per: 155, min: 15, max: 28, step: 1, def: 21, unit: "%", abs: 1, who: { corp: 0.75, hi: 0.20, mid: 0.05 }, heat: 3, src: SRC_CBO },
   { id: "glob", c: "corp", side: "rev", k: "corp", t: "Tax Foreign Profits More Uniformly", d: "Raises the tax rate on foreign income of U.S. multinationals.", b: 468, who: { corp: 0.85, hi: 0.15 }, heat: 2, src: SRC_CBO },
   { id: "lifo", c: "corp", side: "rev", k: "corp", t: "Repeal LIFO Inventory Accounting", d: "A favorite of oil companies and retailers.", b: 95, who: { corp: 0.90, mid: 0.10 }, heat: 2, src: SRC_CBO },
   { id: "adv", c: "corp", side: "rev", k: "corp", t: "Spread Half of Ad Costs Over 10 Years", d: "Companies deduct advertising more slowly.", b: 180, who: { corp: 1 }, heat: 2, src: SRC_CBO24 },
   { id: "lihtc", c: "corp", side: "rev", k: "corp", t: "Repeal the Low-Income Housing Tax Credit", d: "The main federal subsidy for building affordable rentals.", b: 95, who: { net: 0.60, corp: 0.40 }, heat: 4, src: SRC_CBO },
   // New taxes & tariffs
-  { id: "vat", c: "newtax", side: "rev", k: "otherrev", t: "Value-Added Tax (Broad Base)", d: "A national sales-style tax most rich countries use. About $110B per point in 2036.", type: "slider", per: 700, min: 0, max: 10, step: 1, def: 0, unit: "%", who: { mid: 0.60, net: 0.25, hi: 0.15 }, heat: 5, midTax: 1, src: SRC_CBO },
+  { id: "vat", c: "newtax", side: "rev", k: "otherrev", t: "Value-Added Tax (Broad Base)", d: "A national sales-style tax most rich countries use. About $138B per point in 2036.", type: "slider", per: 880, min: 0, max: 10, step: 1, def: 0, unit: "%", who: { mid: 0.60, net: 0.25, hi: 0.15 }, heat: 5, midTax: 1, src: SRC_CBO },
   { id: "carb", c: "newtax", g: "carbon", side: "rev", k: "otherrev", t: "Carbon Tax: $25/Ton, Rising 5% a Year", d: "Prices greenhouse gas emissions. Raises energy costs.", b: 981, who: { mid: 0.50, corp: 0.30, net: 0.20 }, heat: 4, midTax: 1, src: SRC_CBO },
-  { id: "carbg", c: "newtax", g: "carbon", side: "rev", k: "otherrev", t: "Carbon Tax: $25/Ton, Rising 5%, Gasoline Exempt", d: "Spares drivers at the pump.", b: 689, who: { corp: 0.45, mid: 0.40, net: 0.15 }, heat: 3, midTax: 1, src: SRC_CBO },
+  { id: "carbg", c: "newtax", g: "carbon", side: "rev", k: "otherrev", t: "Carbon Tax: $25/Ton, Rising 5%, Gasoline Exempt", d: "Spares drivers at the pump.", b: 761, who: { corp: 0.45, mid: 0.40, net: 0.15 }, heat: 3, midTax: 1, src: SRC_CBO },
   { id: "ftt", c: "newtax", side: "rev", k: "otherrev", t: "0.01% Tax on Financial Transactions", d: "A penny per $100 of stock, bond and derivative trades.", b: 340, who: { hi: 0.60, corp: 0.35, mid: 0.05 }, heat: 3, src: SRC_CBO },
   { id: "gas", c: "newtax", side: "rev", k: "otherrev", t: "Raise the Gas Tax and Index It to Inflation", d: "The federal gas tax has been 18.4 cents since 1993.", b: 284, who: { mid: 0.70, net: 0.20, corp: 0.10 }, heat: 4, midTax: 1, src: SRC_CBO },
   { id: "alc", c: "newtax", side: "rev", k: "otherrev", t: "Raise and Standardize Alcohol Taxes", d: "Taxes beer, wine and spirits at the same rate per drink.", b: 95, who: { mid: 0.75, net: 0.25 }, heat: 3, midTax: 1, src: SRC_CBO },
@@ -137,8 +137,8 @@ export const O = [
   // Social Security
   { id: "cpi", c: "ss", side: "spend", k: "ss", t: "Use 'Chained CPI' for Social Security Raises", d: "A slightly slower inflation measure. Benefits grow a bit less each year.", b: 230, who: { sen: 0.90, net: 0.10 }, heat: 4, entCut: 1, src: SRC_CBO },
   { id: "fra70", c: "ss", side: "spend", k: "ss", t: "Raise the Full Retirement Age to 70", d: "Rises 2 months per year. Big long-run savings, small in the first decade.", b: 127, who: { mid: 0.70, sen: 0.30 }, heat: 5, entCut: 1, src: SRC_CBO },
-  { id: "pi50", c: "ss", g: "form", side: "spend", k: "ss", t: "Slow Benefit Growth for the Top Half of Earners", d: "Phased in by 2030. Closes a large share of Social Security's 75-year shortfall.", b: 212, who: { hi: 0.60, mid: 0.25, sen: 0.15 }, heat: 3, entCut: 1, src: SRC_CBO },
-  { id: "pi30", c: "ss", g: "form", side: "spend", k: "ss", t: "Slow Benefit Growth for the Top 30% of Earners", d: "Phased in by 2034.", b: 53, who: { hi: 0.80, sen: 0.20 }, heat: 2, entCut: 1, src: SRC_CBO },
+  { id: "pi50", c: "ss", g: "form", side: "spend", k: "ss", t: "Slow Benefit Growth for the Top Half of Earners", d: "Phased in over 5 years. Closes a large share of Social Security's 75-year shortfall.", b: 212, who: { hi: 0.60, mid: 0.25, sen: 0.15 }, heat: 3, entCut: 1, src: SRC_CBO },
+  { id: "pi30", c: "ss", g: "form", side: "spend", k: "ss", t: "Slow Benefit Growth for the Top 30% of Earners", d: "Phased in over 9 years.", b: 53, who: { hi: 0.80, sen: 0.20 }, heat: 2, entCut: 1, src: SRC_CBO },
   { id: "flat", c: "ss", g: "form", side: "spend", k: "ss", t: "Flat Benefit at 150% of the Poverty Line", d: "Turns Social Security into an anti-poverty floor rather than wage replacement.", b: 324, who: { sen: 0.55, mid: 0.35, hi: 0.10 }, heat: 5, entCut: 1, src: SRC_CBO },
   { id: "slg", c: "ss", side: "rev", k: "payroll", t: "Cover Newly Hired State and Local Workers", d: "About a quarter of these workers are outside Social Security today. Brings in payroll tax revenue.", b: 158, who: { mid: 0.60, net: 0.40 }, heat: 2, src: SRC_CBO },
   { id: "ssdi", c: "ss", side: "spend", k: "ss", t: "Tighten the Recent-Work Test for Disability", d: "Applicants must have worked 4 of the last 6 years.", b: 59, who: { net: 0.85, mid: 0.15 }, heat: 3, entCut: 1, src: SRC_CBO },
@@ -151,8 +151,8 @@ export const O = [
   { id: "gme", c: "health", side: "spend", k: "medicare", t: "Turn Medical Residency Payments Into a Capped Grant", d: "Replaces open-ended graduate medical education payments.", b: 140, who: { corp: 0.65, net: 0.35 }, heat: 2, entCut: 1, src: SRC_CBO },
   { id: "340b", c: "health", side: "spend", k: "medicare", t: "Cut 340B Hospital Drug Payments", d: "Pays 340B hospitals less for Part B drugs.", b: 101, who: { corp: 0.60, net: 0.40 }, heat: 3, entCut: 1, src: SRC_CBO },
   { id: "bad", c: "health", side: "spend", k: "medicare", t: "End Medicare Reimbursement of Hospital Bad Debt", d: "", b: 51, who: { corp: 0.75, net: 0.25 }, heat: 2, entCut: 1, src: SRC_CBO },
-  { id: "mcap", c: "health", g: "mcd", side: "spend", k: "medicaid", t: "Per-Person Caps on Federal Medicaid Funding", d: "Comes on top of the roughly $1T in Medicaid cuts in the 2025 tax and spending law.", b: 500, who: { net: 0.85, corp: 0.15 }, heat: 5, src: SRC_CBO },
-  { id: "fmap", c: "health", g: "mcd", side: "spend", k: "medicaid", t: "Lower the Medicaid Matching Floor From 50% to 40%", d: "Wealthier states get a smaller federal share.", b: 530, who: { net: 0.70, mid: 0.30 }, heat: 4, src: SRC_CBO },
+  { id: "mcap", c: "health", g: "mcd", side: "spend", k: "medicaid", t: "Per-Person Caps on Federal Medicaid Funding", d: "Comes on top of the roughly $1T in Medicaid cuts in the 2025 tax and spending law.", b: 500, who: { net: 0.85, corp: 0.15 }, heat: 5, src: "Between CBO's Dec. 2026 versions: $324B or $729B, depending on how fast the cap grows" },
+  { id: "fmap", c: "health", g: "mcd", side: "spend", k: "medicaid", t: "Remove the 50% Floor on Medicaid Matching", d: "Washington covers at least half of every state's costs today. Wealthier states would get a smaller share.", b: 651, who: { net: 0.70, mid: 0.30 }, heat: 4, src: SRC_CBO },
   // Defense
   { id: "defx", c: "defense", side: "spend", k: "defense", t: "Change the Defense Budget Across the Board", d: "Defense will cost about $11.5T over the decade. Each 1% is about $18B in 2036.", type: "slider", per: 115, min: -20, max: 20, step: 1, def: 0, unit: "%", neg: 1, rough: 1, who: { corp: 0.45, net: 0.55 }, heat: 4, src: "Arithmetic on CBO baseline" },
   { id: "mil17", c: "defense", side: "spend", k: "defense", t: "Shrink Active-Duty Forces 17% by 2034", d: "Or find equal savings elsewhere in the Pentagon. Overlaps with the slider above.", b: 1145, who: { net: 0.60, corp: 0.40 }, heat: 5, src: SRC_CBO24 },
@@ -167,7 +167,7 @@ export const O = [
   { id: "vamt", c: "other", side: "spend", k: "other", t: "Means-Test VA Disability Pay", d: "Benefits shrink for veterans with high incomes.", b: 511, who: { hi: 0.45, mid: 0.35, net: 0.20 }, heat: 5, src: SRC_CBO },
   { id: "vaiu", c: "other", side: "spend", k: "other", t: "End 'Unemployability' Payments for Veterans 67+", d: "", b: 70, who: { sen: 0.70, net: 0.30 }, heat: 4, src: SRC_CBO24 },
   { id: "chain2", c: "other", side: "spend", k: "other", t: "Chained CPI for Other Federal Programs", d: "Federal pensions, SSI and others, excluding Social Security.", b: 71, who: { sen: 0.50, net: 0.50 }, heat: 3, src: SRC_CBO },
-  { id: "pay", c: "other", side: "spend", k: "other", t: "Smaller Raises for Federal Civilian Workers", d: "0.5 points less per year.", b: 64, who: { mid: 0.80, net: 0.20 }, heat: 2, src: SRC_CBO },
+  { id: "pay", c: "other", side: "spend", k: "other", t: "Smaller Raises for Federal Civilian Workers", d: "0.5 points less per year.", b: 48, who: { mid: 0.80, net: 0.20 }, heat: 2, src: SRC_CBO },
   { id: "fers", c: "other", side: "spend", k: "other", t: "Federal Workers Contribute More to Pensions", d: "", b: 35, who: { mid: 0.85, sen: 0.15 }, heat: 2, src: SRC_CBO },
   { id: "crop", c: "other", side: "spend", k: "other", t: "Cut Crop Insurance Premium Subsidies", d: "Federal share drops to 40%.", b: 35, who: { corp: 0.70, mid: 0.30 }, heat: 3, src: SRC_CBO24 },
   { id: "cdbg", c: "other", side: "spend", k: "other", t: "Halve Community Development Block Grants", d: "", b: 25, who: { net: 1 }, heat: 2, src: SRC_CBO24 },
@@ -273,6 +273,17 @@ export const Y36_PER_10YR = (() => {
   const p = savingsPath(1);
   return p.sav[9] + p.intSav[9];
 })();
+
+// 10-year savings (policy plus the interest it avoids) that zero out the 2036 deficit.
+// This is what the "10-yr savings" box reads at balance.
+export const SAVINGS_TO_BALANCE = (() => {
+  const p = savingsPath(BASE_DEF_36 / Y36_PER_10YR);
+  return [...p.sav, ...p.intSav].reduce((a, b) => a + b, 0);
+})();
+
+function fmtRoundT(b) {
+  return "$" + Math.round(b / 1000) + "T";
+}
 
 export function effect2036(b10) {
   return b10 * Y36_PER_10YR;
@@ -612,8 +623,8 @@ export function conflictInfo(o, S = {}) {
   if (id === "l_std" && (S.item0 || S.item15)) return { block: false, msg: "Baseline note: Interacts with your itemized deduction changes, which were scored assuming the bigger standard deduction stays." };
   if (id === "l_amt" && S.item0) return { block: false, msg: "Overlap note: Eliminating itemized deductions overlaps with undoing the 2025 itemized deduction changes." };
   if (id === "item0" && S.l_amt) return { block: false, msg: 'Overlap note: Overlaps with "Undo the AMT and Itemized Deduction Changes."' };
-  if ((id === "l_salt" || id === "l_saltp") && S.item15) return { block: false, msg: "Interaction note: Capping itemized deductions at 15% shrinks the revenue impact of changing the SALT cap." };
-  if (id === "item15" && (S.l_salt || S.l_saltp)) return { block: false, msg: "Interaction note: Changing the SALT cap alters the base affected by the 15% itemized deduction cap." };
+  if ((id === "l_salt" || id === "l_saltp") && S.item15) return { block: false, msg: "Interaction note: Capping itemized deductions at 22% shrinks the revenue impact of changing the SALT cap." };
+  if (id === "item15" && (S.l_salt || S.l_saltp)) return { block: false, msg: "Interaction note: Changing the SALT cap alters the base affected by the 22% itemized deduction cap." };
   if (id === "l_def" && (S.defx || 0) < 0) return { block: false, msg: "Overlap note: Overlaps slightly (~1.5%) with your across-the-board defense cut, since the 2025 law's funding is already in the baseline." };
   if (id === "l_def" && (S.defx || 0) > 0) return { block: false, msg: "Contradiction note: Canceling the 2025 law's extra defense money pulls in the opposite direction of your defense budget increase." };
   if (id === "mil17" && (S.defx || 0) < 0) return { block: false, msg: "Overlap note: Shrinking active-duty forces overlaps with your across-the-board defense cut." };
@@ -734,10 +745,10 @@ export function computeTradeoffs(S = {}, r = null) {
       color = "var(--green)";
     } else if (heatSum < 14 && thirdRails <= 1) {
       tier = "Uphill Battle";
-      color = "var(--gold)";
+      color = "var(--gold-ink)";
     } else if (heatSum < 24 && thirdRails <= 2) {
       tier = "Heavy Lift";
-      color = "var(--gold)";
+      color = "var(--gold-ink)";
     } else {
       tier = "DOA in Congress";
       color = "var(--red)";
@@ -823,7 +834,7 @@ export function analystVerdict(S = {}, r = null, tr = null) {
   }
 
   if (closed < 15 && tot < 1200) {
-    return "You've closed " + closedTxt + " of the gap—small targeted changes barely dent a $20T shortfall compared to major tax brackets, healthcare, or retirement levers.";
+    return "You've closed " + closedTxt + " of the gap—small targeted changes barely dent a " + fmtRoundT(SAVINGS_TO_BALANCE) + " shortfall compared to major tax brackets, healthcare, or retirement levers.";
   }
 
   if (tarImpact > 0 && run.rev10 > 0 && tarImpact >= 0.4 * tot && closed < 80) {
@@ -851,7 +862,7 @@ export function analystVerdict(S = {}, r = null, tr = null) {
   }
 
   if (closed < 15) {
-    return "You've closed " + closedTxt + " of the gap—small targeted changes barely dent a $20T shortfall compared to major tax brackets, healthcare, or retirement levers.";
+    return "You've closed " + closedTxt + " of the gap—small targeted changes barely dent a " + fmtRoundT(SAVINGS_TO_BALANCE) + " shortfall compared to major tax brackets, healthcare, or retirement levers.";
   }
 
   if (closed >= 65) {

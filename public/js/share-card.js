@@ -169,7 +169,7 @@ export function renderDesktopCardCanvas() {
   ctx.fillRect(0, 0, 1200, 630);
 
   // Eyebrow
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 16px " + FONT_UBUNTU;
   const ch = activeCh(app.curCh);
   ctx.fillText("BALANCE THE BUDGET · MY " + TARGET_YEAR + " PLAN" + (ch ? " · " + ch.n.toUpperCase() : ""), 64, 68);
@@ -234,7 +234,7 @@ export function renderDesktopCardCanvas() {
       k: TARGET_YEAR + " DEBT / GDP",
       v: Math.round(debtPct) + "%",
       n: "baseline " + bPctRound + "% · today ~100%",
-      col: isDebtStable(debtPct) ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#b8861f" : "#1b1f27")
+      col: isDebtStable(debtPct) ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#8a600f" : "#1b1f27")
     },
     {
       k: savingsLabel(totNet, true),
@@ -272,7 +272,7 @@ export function renderDesktopCardCanvas() {
   ctx.lineWidth = 1.5;
   drawRoundRect(ctx, 64, py, pw, ph, 16);
   ctx.stroke();
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 13px " + FONT_SAIRA;
   ctx.fillText("TOP POLICY PICKS (10-YEAR IMPACT)", 88, py + 32);
 
@@ -310,7 +310,7 @@ function oddsPalette(tier) {
     return { fg: "#2b8a57", dot: "#2b8a57", bg: "rgba(43,138,87,0.12)", border: "rgba(43,138,87,0.42)" };
   }
   if (tier === "Uphill Battle" || tier === "Heavy Lift") {
-    return { fg: "#9a6c13", dot: "#b8861f", bg: "rgba(184,134,31,0.13)", border: "rgba(184,134,31,0.45)" };
+    return { fg: "#8a600f", dot: "#b8861f", bg: "rgba(184,134,31,0.13)", border: "rgba(184,134,31,0.45)" };
   }
   if (tier === "DOA in Congress") {
     return { fg: "#c2413a", dot: "#c2413a", bg: "rgba(194,65,58,0.12)", border: "rgba(194,65,58,0.42)" };
@@ -373,7 +373,7 @@ export function renderMobileCardCanvas() {
   const ch = activeCh(app.curCh);
   const eyebrowTxt = "BALANCE THE BUDGET · MY " + TARGET_YEAR + " PLAN" + (ch ? " · " + ch.n.toUpperCase() : "");
   const eyebrowMaxW = Math.max(240, pillX - padX - 18);
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   fitFont(ctx, eyebrowTxt, eyebrowMaxW, 19, 13, "700", FONT_UBUNTU);
   ctx.fillText(eyebrowTxt, padX, 74);
 
@@ -443,7 +443,7 @@ export function renderMobileCardCanvas() {
       k: TARGET_YEAR + " DEBT / GDP",
       v: Math.round(debtPct) + "%",
       n: "baseline " + bPctRound + "% · today ~100%",
-      col: isDebtStable(debtPct) ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#b8861f" : "#1b1f27")
+      col: isDebtStable(debtPct) ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#8a600f" : "#1b1f27")
     },
     {
       k: savingsLabel(totNet, true),
@@ -486,7 +486,7 @@ export function renderMobileCardCanvas() {
   drawRoundRect(ctx, padX, py, innerW, ph, 22);
   ctx.stroke();
 
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 20px " + FONT_SAIRA;
   ctx.fillText("TOP 3 CHOICES (10-YEAR IMPACT)", padX + 32, py + 40);
 
@@ -531,7 +531,7 @@ export function renderMobileCardCanvas() {
       ctx.strokeStyle = "#e2ddd2";
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillStyle = "#b8861f";
+      ctx.fillStyle = "#8a600f";
       ctx.font = "700 22px " + FONT_UBUNTU;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -573,7 +573,7 @@ export function renderMobileCardCanvas() {
   drawRoundRect(ctx, padX, fy, innerW, fh, 22);
   ctx.stroke();
 
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 20px " + FONT_SAIRA;
   ctx.fillText("PLAN FEEDBACK", padX + 32, fy + 40);
 
@@ -595,7 +595,7 @@ export function renderMobileCardCanvas() {
   ctx.fillRect(vx, vy, 6, vh);
   ctx.restore();
 
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 15px " + FONT_UBUNTU;
   ctx.fillText("ANALYST VERDICT", vx + 22, vy + 28);
 

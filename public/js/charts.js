@@ -604,7 +604,7 @@ export function renderTradeoffs(r) {
       let lbl = "Neutral";
       let lcol = "var(--muted)";
       if (v >= 1500) { lbl = "Heavy Hit"; lcol = "var(--red)"; }
-      else if (v >= 450) { lbl = "Moderate Hit"; lcol = "var(--gold)"; }
+      else if (v >= 450) { lbl = "Moderate Hit"; lcol = "var(--gold-ink)"; }
       else if (v >= 80) { lbl = "Light Hit"; lcol = "var(--muted)"; }
       else if (v <= -1500) { lbl = "Big Relief"; lcol = "var(--green)"; }
       else if (v <= -450) { lbl = "Net Relief"; lcol = "var(--green)"; }
@@ -653,7 +653,7 @@ export function renderMixAndBadges(r, d36, g36, debtPct) {
     if (mixTxt) {
       mixTxt.innerHTML =
         '<b style="color:var(--blue)">' + Math.round(a) + '% new revenue</b> (' + fmtB(r.rev10) + ') · ' +
-        '<b style="color:var(--gold)">' + Math.round(100 - a) + '% spending cuts</b> (' + fmtB(r.spe10) + ')' +
+        '<b style="color:var(--gold-ink)">' + Math.round(100 - a) + '% spending cuts</b> (' + fmtB(r.spe10) + ')' +
         (cost ? '<br>Minus ' + fmtB(cost) + ' for the tax cuts and new spending you added.' : "");
     }
   } else if (mixTxt) {

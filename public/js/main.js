@@ -100,7 +100,7 @@ function update(opts = {}) {
   const cDebtD = $("cDebtD");
   tween(cDebt, debtPct, v => Math.round(v) + "%");
   if (cDebt) {
-    cDebt.style.color = isDebtStable(debtPct) ? "var(--green)" : (debtPct < basePct - 0.5 ? "var(--gold)" : "var(--ink)");
+    cDebt.style.color = isDebtStable(debtPct) ? "var(--green)" : (debtPct < basePct - 0.5 ? "var(--gold-ink)" : "var(--ink)");
   }
   if (cDebtD) {
     cDebtD.innerHTML = '<span class="hide-xs">baseline ' + baseDebtRound + '% · today ~100%</span><span class="show-xs">base ' + baseDebtRound + '%</span>';

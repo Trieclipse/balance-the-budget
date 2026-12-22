@@ -130,7 +130,7 @@ export function openWinModal(kind, chObj, run, badges, hooks = {}) {
   }
 
   const defColor = d36 <= 0 ? "var(--green)" : "var(--red)";
-  const debtColor = isDebtStable(debtPct) ? "var(--green)" : (debtPct < basePct - 0.5 ? "var(--gold)" : "var(--ink)");
+  const debtColor = isDebtStable(debtPct) ? "var(--green)" : (debtPct < basePct - 0.5 ? "var(--gold-ink)" : "var(--ink)");
   const savColor = totNet > 0.5 ? "var(--green)" : (totNet < -0.5 ? "var(--red)" : "var(--ink)");
 
   const statsEl = $("winStats");
@@ -144,7 +144,7 @@ export function openWinModal(kind, chObj, run, badges, hooks = {}) {
   const mixEl = $("winMix");
   if (mixEl) {
     const mixStr = tot > 0
-      ? '<b style="color:var(--blue)">' + Math.round((r.rev10 / tot) * 100) + '% new revenue</b> · <b style="color:var(--gold)">' + Math.round((r.spe10 / tot) * 100) + '% spending cuts</b>'
+      ? '<b style="color:var(--blue)">' + Math.round((r.rev10 / tot) * 100) + '% new revenue</b> · <b style="color:var(--gold-ink)">' + Math.round((r.spe10 / tot) * 100) + '% spending cuts</b>'
       : "No net deficit reduction";
     mixEl.innerHTML =
       '<span>' + mixStr + '</span>' +

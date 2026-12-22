@@ -50,6 +50,35 @@ test("page copy states the model's baseline", () => {
   assert.ok(html.includes("$24.4 trillion in deficits over 2027–2036"));
 });
 
+test("the intro quotes what the savings box reads at balance", () => {
+  const need = M.BASE_DEF_36 / M.Y36_PER_10YR;
+  const p = M.savingsPath(need);
+  assert.ok(Math.abs(sum(p.sav) + sum(p.intSav) - M.SAVINGS_TO_BALANCE) < 1e-6);
+  assert.ok(html.includes(`roughly $${Math.round(M.SAVINGS_TO_BALANCE / 1000)} trillion in 10-year savings, interest included`));
+});
+
+// CBO, Options for Reducing the Deficit: 2027 to 2036 (Dec. 2026), 10-year savings in billions.
+// Sliders are CBO's total divided by the size of the change it scored.
+const CBO_DEC_2026 = {
+  brk: 2933.1 / 2, top4: 763.5 / 2, sur: 1191.2 / 2, cgd: 757.5, carry: 280.4, cg2: 129.0, cint: 196.5,
+  niit: 342.2, item0: 1483.5, item15: 711.2, ehi50: 1206.4, ehi75: 677.1, hoh: 324.1, ss250: 1893.3,
+  pnew: 2732.6 / 2, corp: 309.8 / 2, glob: 467.6, lifo: 94.8, lihtc: 94.5, vat: 4400 / 5, carb: 980.6,
+  carbg: 760.9, ftt: 339.9, gas: 283.7, alc: 94.7, tob: 49.9, fra70: 127.1, pi50: 212, pi30: 53, flat: 324,
+  slg: 158.3, ssdi: 59.3, ma10: 524, maup: 136, site: 183, partb: 575, gme: 140, "340b": 101, bad: 51.2,
+  fmap: 650.5, f22: 44, ford: 24.3, lrso: 15.1, tricare: 15.4, aid: 106, grant: 353, vamt: 511, pay: 47.9,
+  fers: 35.3, amc: 10.4, gse: 23.2
+};
+
+test("every policy citing CBO's Dec. 2026 report uses its score", () => {
+  for (const o of O.filter(x => x.src === M.SRC_CBO && x.id !== "cpi" && x.id !== "chain2")) {
+    const cbo = CBO_DEC_2026[o.id];
+    assert.ok(cbo, `${o.id} cites the report but has no score here`);
+    assert.ok(Math.abs((o.per ?? o.b) - cbo) <= 0.51, `${o.id}: app ${o.per ?? o.b}, CBO ${cbo}`);
+  }
+  // CBO scored chained CPI once for all programs; the app splits out Social Security.
+  assert.ok(Math.abs(BY.cpi.b + BY.chain2.b - 301.3) <= 0.51);
+});
+
 test("every card moves the 2036 banner by exactly the figure shown", () => {
   for (const o of O) {
     const S = o.type === "wealth" ? { wt_thr: 1, wt_rate: 2, wt_sur: 1, wt_av: 15 }

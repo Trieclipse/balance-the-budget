@@ -53,7 +53,7 @@
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
     </div>
     <h1 class="hero-title">Balance the Budget</h1>
-    <p class="hdr-lead">Washington spent <b>$7.40 trillion</b> in fiscal 2026 — including <b>$1.05 trillion in net interest</b>, more than the $965 billion defense budget — and collected <b>$5.40 trillion</b>, leaving a <b class="lead-red">$2.00 trillion deficit</b>. On current law, CBO sees the yearly gap reaching <b>$3.1 trillion by 2036</b>, with debt climbing to 120% of the economy. Pick tax and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $23 trillion in 10-year savings, interest included.</p>
+    <p class="hdr-lead">Washington spent <b>$7.40 trillion</b> in fiscal 2026 — including <b>$1.05 trillion in net interest</b>, more than the $965 billion defense budget — and collected <b>$5.40 trillion</b>, leaving a <b class="lead-red">$2.00 trillion deficit</b>. On current law, CBO sees the yearly gap reaching <b>$3.1 trillion by 2036</b>, with debt climbing to 120% of the economy. Pick tax and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $22 trillion in 10-year savings, interest included.</p>
   </div>
 </header>
 
@@ -205,8 +205,8 @@
       <div class="notes">
         <div><h3>The Baseline</h3><p>FY2026 actuals come from Treasury's final Monthly Treasury Statement (Sept. 2026) and CBO's Nov. 2026 Monthly Budget Review ($5.40T revenue, $7.40T outlays, $2.00T deficit, debt at 100% of GDP). The 10-year path follows CBO's February 2026 outlook: about $24.4 trillion in deficits over 2027–2036, a $3.1 trillion deficit in 2036, and debt reaching 120% of GDP. The 2036 revenue and spending splits shown here are rounded approximations of that baseline.</p></div>
         <div><h3>The Options</h3><p>Most estimates come directly from CBO's <i>Options for Reducing the Deficit: 2027 to 2036</i> (Dec. 2026), scored on the post-2025-law baseline, supplemented by CBO's Dec. 2024 compendium (via CRFB) for options not rescored in 2026. Per-point sliders split CBO's score evenly (it priced a 2-point bracket hike and a 5% VAT, for example). The Medicaid per-person cap sits between CBO's two versions, $324B and $729B, which differ in how fast the cap grows. Options marked <span class="tag">Rough</span> use Treasury, CBO cost estimates for past bills, or simple arithmetic on the baseline. Treat every number as a well-sourced ballpark, not an official legislative score.</p></div>
-        <div><h3>Simplifications</h3><p>Savings ramp up with the economy over 10 years. Each dollar of deficit reduction also cuts interest costs (about 3.6% a year on the lower debt). Options don't interact, so stacking overlapping ideas (say, two Medicare Advantage cuts) can double count, which is why some options are grouped so you can pick only one. Economic feedback is left out.</p></div>
-        <div><h3>Who Feels It &amp; Political Odds</h3><p>Distributional bars and passage odds are illustrative indicators, not CBO scores. Each option carries rough incidence weights across five groups (High earners, Middle class, Seniors, Corporations, Safety net &amp; public) and a political difficulty score (1–5), scaled by dollar size to highlight real-world trade-offs.</p></div>
+        <div><h3>Simplifications</h3><p>Savings arrive on CBO's year-by-year schedule, so slow builders like a higher retirement age count for more in 2036 than their 10-year totals suggest. Policies without a published schedule grow with the economy (4.5% a year), and temporary breaks and one-time money in the 2025 law stop counting once they run out. Each dollar of deficit reduction also cuts interest costs (about 3.6% a year on the lower debt). Options don't interact, so stacking overlapping ideas (say, two Medicare Advantage cuts) can double count, which is why some options are grouped as <span class="tag">Pick One</span>: choosing one locks the rest. Economic feedback is left out.</p></div>
+        <div><h3>Who Feels It &amp; Political Odds</h3><p>Distributional bars and passage odds are illustrative indicators, not CBO scores. Each option carries rough incidence weights across five groups (High earners, Middle class, Seniors, Corporations, Safety net &amp; public) and a political difficulty score (1–5). The odds are graded on a curve: they average that difficulty per dollar, then dock points for touching third rails, for sheer size, and for plans that are nearly all taxes or all cuts.</p></div>
         <div><h3>The Wealth Tax Model</h3><p>Taxable wealth above each line comes from Forbes billionaire data ($8.2T across 938 households in Jan. 2026) and Saez and Zucman's tax bases, grown with Federal Reserve wealth data; the $10M and $100M lines are interpolated. Fortunes grow 4.5% a year before tax, and the tax itself slowly shrinks them. The avoidance slider is the big unknown, which is why expert estimates for the same plan differ by almost 2 to 1.</p></div>
         <div><h3>The New Big Ideas</h3><p>The 2025 tax law options use CBO's scores of the enacted law as tallied by CRFB (2025–34). The public option is scaled up from CBO's 2013 estimate. UBI and free college have no official scores, so they're straight arithmetic: people covered × dollars per person, raised with inflation.</p></div>
         <div class="notes-src">
@@ -217,6 +217,7 @@
             <li>CBO, <i>Monthly Budget Review: Summary for Fiscal Year 2026</i> (Nov. 2026)</li>
             <li>CBO, <a href="https://www.cbo.gov/publication/62259" target="_blank" rel="noopener"><i>Options for Reducing the Deficit: 2027 to 2036</i></a> (Dec. 2026)</li>
             <li>CBO, <a href="https://www.cbo.gov/publication/60557" target="_blank" rel="noopener"><i>Options for Reducing the Deficit: 2025 to 2034</i></a> (Dec. 2024), via CRFB</li>
+            <li>Joint Committee on Taxation, <a href="https://www.jct.gov/getattachment/f402bf1b-246a-4fc0-8f55-0a033b41cff3/x-26-25R.pdf" target="_blank" rel="noopener">JCX-26-25R</a> (June 2025), for how the 2025 law's temporary breaks phase out</li>
             <li>Treasury FY2025 Green Book; CBO cost estimates for past legislation</li>
           </ul>
           <p>Tariff note: the Supreme Court ruled on Feb. 20, 2026 (<i>Learning Resources, Inc. v. Trump</i>) that IEEPA does not authorize tariffs; FY2026 customs receipts were about $173B after refunds.</p>
@@ -234,7 +235,7 @@
 
 <div class="modal-backdrop" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-hidden="true">
   <div class="modal">
-    <button class="modal-close" id="winClose" type="button" aria-label="Close celebration dialog">×</button>
+    <button class="modal-close" id="winClose" type="button" aria-label="Close dialog">×</button>
     <div class="modal-eyebrow" id="winEyebrow">BUDGET BALANCED</div>
     <h2 class="modal-title" id="winTitle">You Balanced the 2036 Budget!</h2>
     <p class="modal-sub" id="winSub"></p>

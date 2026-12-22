@@ -10,7 +10,7 @@ import {
 } from "./state.js";
 import {
   initMenu, setDrawer, renderPresets, renderChallenges,
-  updateChallengeStatus, renderTabs, syncTabScroll, renderOpts
+  updateChallengeStatus, leaveChallenge, renderTabs, syncTabScroll, renderOpts
 } from "./ui-menu.js";
 import {
   legend, stacks, renderAllCharts, renderTradeoffs, renderMixAndBadges,
@@ -63,7 +63,8 @@ function initTheme() {
 // ---------- Scoreboard & Full Sync ----------
 const modalActionHooks = {
   onShare: btn => sharePlan(btn),
-  onCard: () => downloadPlanCard()
+  onCard: () => downloadPlanCard(),
+  onUnlock: leaveChallenge
 };
 
 function settleWinCheck() {

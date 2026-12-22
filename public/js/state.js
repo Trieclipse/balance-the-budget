@@ -22,6 +22,7 @@ export const app = {
   lastRun: null,
   prevBalanced: false,
   prevChWin: false,
+  prevDefeat: false,
   undoSnap: null
 };
 
@@ -38,6 +39,7 @@ export function clearPlanState() {
   app.chClearedMsg = "";
   app.prevBalanced = false;
   app.prevChWin = false;
+  app.prevDefeat = false;
 }
 
 export function totalActiveCount(S = app.S) {

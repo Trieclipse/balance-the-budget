@@ -50,10 +50,15 @@ test("page copy states the model's baseline", () => {
   assert.ok(html.includes("$24.4 trillion in deficits over 2027–2036"));
 });
 
-test("the intro quotes what the savings box reads at balance", () => {
-  const need = M.BASE_DEF_36 / M.Y36_PER_10YR;
-  const p = M.savingsPath(need);
-  assert.ok(Math.abs(sum(p.sav) + sum(p.intSav) - M.SAVINGS_TO_BALANCE) < 1e-6);
+test("the intro quotes about what the savings box reads at balance", () => {
+  const near = randomPlans(20000, 22)
+    .map(S => { delete S.ubi; return M.compute(S); })
+    .filter(r => Math.abs(r.def[9]) < 100)
+    .map(r => r.tot + r.totInt)
+    .sort((a, b) => a - b);
+  assert.ok(near.length > 50, `only ${near.length} near-balanced plans`);
+  const median = near[Math.floor(near.length / 2)];
+  assert.ok(Math.abs(median - M.SAVINGS_TO_BALANCE) < 1000, `median ${median}, constant ${M.SAVINGS_TO_BALANCE}`);
   assert.ok(html.includes(`roughly $${Math.round(M.SAVINGS_TO_BALANCE / 1000)} trillion in 10-year savings, interest included`));
 });
 
@@ -84,16 +89,38 @@ test("every card moves the 2036 banner by exactly the figure shown", () => {
     const S = o.type === "wealth" ? { wt_thr: 1, wt_rate: 2, wt_sur: 1, wt_av: 15 }
       : { [o.id]: o.type === "slider" ? (o.max !== o.def ? o.max : o.min) : true };
     const moved = M.BASE_DEF_36 - M.compute(S).def[9];
-    assert.ok(Math.abs(moved - M.effect2036(M.impact(o, S))) < 1e-6, o.id);
+    assert.ok(Math.abs(moved - M.effect2036(o, M.impact(o, S), S)) < 1e-6, o.id);
   }
+});
+
+test("in any plan, the cards add up to the banner", () => {
+  for (const S of PLANS) {
+    const cards = O.reduce((a, o) => a + M.effect2036(o, M.impact(o, S), S), 0);
+    assert.ok(Math.abs(M.BASE_DEF_36 - cards - M.compute(S).def[9]) < 1e-6, M.serializePlanParam(S));
+  }
+});
+
+// CBO's own 2036 column (Dec. 2026), policy effect only, before the interest it saves.
+test("policies hit CBO's 2036 figure, not a generic growth curve", () => {
+  const cbo36 = {
+    fra70: 50, pi50: 68, flat: 100, ehi50: 235.3, ehi75: 139.7, partb: 101, ma10: 89, fmap: 85,
+    cgd: 114.5, carb: 127.3, lifo: 2.1, lrso: 0.6, ss250: 225.6
+  };
+  for (const [id, x] of Object.entries(cbo36)) {
+    const got = BY[id].b * M.shapeOf(BY[id])[9];
+    assert.ok(Math.abs(got - x) <= Math.max(0.6, x * 0.01), `${id}: app ${got}, CBO ${x}`);
+  }
+  for (const o of O) assert.ok(Math.abs(sum(M.shapeOf(o)) - 1) < 1e-9, o.id);
 });
 
 test("per-unit dollar figures in slider descriptions match the model", () => {
   const unit = { hi: 0.1, ubi: 100 };
   for (const o of O.filter(x => x.type === "slider")) {
-    const amt = M.fmt2036(o.per * (unit[o.id] || 1)).replace("−", "");
+    const amt = M.fmt2036(M.effect2036(o, o.per * (unit[o.id] || 1))).replace("−", "");
     assert.ok(o.d.includes(amt), `${o.id}: copy should say ${amt}: "${o.d}"`);
   }
+  const parts = BY.l_brkp.d.match(/\$(\d+)B/g).map(x => parseInt(x.slice(1), 10));
+  assert.equal(sum(parts), Math.round(-M.effect2036(BY.l_brkp, BY.l_brkp.b)));
 });
 
 test("presets have no conflicts, and the Grand Bargain's mix matches its blurb", () => {
@@ -158,4 +185,71 @@ test("challenges lock what they say they lock", () => {
   }
   const { S } = M.parsePlanParam("ch=notax,vat=10,cpi,corp=28");
   assert.equal(M.compute(S).rev10, 0);
+});
+
+test("every Pick One option locks its rivals", () => {
+  const groups = [...new Set(O.filter(o => o.g).map(o => o.g))];
+  assert.equal(groups.length, 13);
+  for (const g of groups) {
+    const members = O.filter(o => o.g === g);
+    assert.ok(members.length > 1, g);
+    for (const a of members) {
+      assert.equal(M.conflictInfo(a, { [a.id]: true }), null, `${a.id} stays free to turn off`);
+      for (const b of members) {
+        if (b === a) continue;
+        const cf = M.conflictInfo(b, { [a.id]: true });
+        assert.ok(cf && cf.block && cf.msg.includes(a.t), `${a.id} should lock ${b.id}`);
+      }
+    }
+  }
+});
+
+test("No New Taxes is impossible, and says how far short it falls", () => {
+  const ch = CHALLENGES.find(c => c.id === "notax");
+  const gap = M.maxCutsGap();
+  assert.ok(ch.impossible && gap > 0);
+  assert.ok(ch.desc.includes(M.fmtB(gap)));
+  // Nothing the challenge leaves open beats it: every unlocked policy at its best setting, one per group.
+  let best = 0;
+  const groups = {};
+  for (const o of O.filter(x => !M.isLocked(x, "notax"))) {
+    const top = o.type === "slider" ? (o.def - o.min) * (o.neg ? o.per : 0) : Math.max(0, M.potential(o, {}));
+    const x = Math.max(0, M.effect2036(o, top));
+    if (o.g) groups[o.g] = Math.max(groups[o.g] || 0, x);
+    else best += x;
+  }
+  assert.ok(Math.abs(M.BASE_DEF_36 - best - sum(groups) - gap) < 1e-6);
+});
+
+test("the defeat screen waits until nothing is left to cut", () => {
+  const cuts = O.filter(o => o.side === "spend" && M.topLeverPotential(o) > 0);
+  const S = {};
+  for (const o of cuts) {
+    if (o.g && cuts.some(p => p.g === o.g && S[p.id])) continue;
+    S[o.id] = o.type === "slider" ? o.min : true;
+  }
+  assert.ok(M.cutEverything(S));
+  assert.ok(M.compute(S).def[9] >= M.maxCutsGap() - 1e-6);
+  assert.ok(!M.cutEverything({ ...S, defx: -19 }));
+  assert.ok(!M.cutEverything({ ...S, sci: true }));
+  assert.ok(!M.cutEverything({}));
+  for (const id of Object.keys(S)) assert.ok(!M.cutEverything({ ...S, [id]: BY[id].def ?? false }), id);
+});
+
+test("odds reward shared pain and don't punish size alone", () => {
+  const tier = S => M.computeTradeoffs(S).tier;
+  const preset = id => PRESETS.find(p => p.id === id).set;
+  assert.equal(tier({}), "Baseline");
+  assert.equal(tier({ cint: true }), "Could Pass");
+  assert.equal(tier(preset("bargain")), "Long Shot");
+  assert.equal(tier(preset("prog")), "Hail Mary");
+  assert.equal(tier(preset("cuts")), "DOA");
+  assert.equal(tier(preset("pop")), "Popular, Broke");
+  const color = { "Could Pass": "green", "Long Shot": "gold-ink", "Hail Mary": "gold-ink", DOA: "red", "Popular, Broke": "red", Baseline: "muted" };
+  for (const S of PLANS) {
+    const t = M.computeTradeoffs(S);
+    assert.equal(t.color, `var(--${color[t.tier]})`);
+    assert.ok(t.pct >= 0 && t.pct <= 96);
+    if (t.why.startsWith("Small enough")) assert.equal(t.tier, "Could Pass");
+  }
 });

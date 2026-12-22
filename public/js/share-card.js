@@ -2,7 +2,7 @@
 import {
   BASE_DEF_36, BASE_DEBT_PCT, TARGET_YEAR, YEARS, BASE_DEF,
   fmtB, savingsLabel, interestSublabel,
-  activeCh, totalActive, analystVerdict, rankedPicks, isDebtStable, gapClosedPct
+  activeCh, totalActive, analystVerdict, rankedPicks, isDebtStable, gapClosedPct, cutEverything
 } from "./budget-model.js";
 import { app, $, flushHash, isMobileView } from "./state.js";
 import { openCardModal, closeCardModal, closeWinModal } from "./modals.js";
@@ -48,6 +48,9 @@ export function buildSummaryText(includeUrl = true) {
     "• Mix: " + mixStr + " · Odds: " + tr.tier,
     "• Badges: " + badgesGot + "/" + B.length + " ★"
   ];
+  if (ch && ch.impossible && cutEverything(app.S)) {
+    lines.splice(1, 0, "I cut everything on the menu and still came up " + fmtB(d36) + " short.");
+  }
   if (includeUrl) lines.push(location.href);
   return lines.join("\n");
 }
@@ -305,14 +308,14 @@ export function renderDesktopCardCanvas() {
 }
 
 // ---------- Mobile Card Styling Helpers ----------
-function oddsPalette(tier) {
-  if (tier === "Plausible") {
+function oddsPalette(color) {
+  if (color === "var(--green)") {
     return { fg: "#2b8a57", dot: "#2b8a57", bg: "rgba(43,138,87,0.12)", border: "rgba(43,138,87,0.42)" };
   }
-  if (tier === "Uphill Battle" || tier === "Heavy Lift") {
+  if (color === "var(--gold-ink)") {
     return { fg: "#8a600f", dot: "#b8861f", bg: "rgba(184,134,31,0.13)", border: "rgba(184,134,31,0.45)" };
   }
-  if (tier === "DOA in Congress") {
+  if (color === "var(--red)") {
     return { fg: "#c2413a", dot: "#c2413a", bg: "rgba(194,65,58,0.12)", border: "rgba(194,65,58,0.42)" };
   }
   return { fg: "#5f6775", dot: "#8d96a6", bg: "rgba(95,103,117,0.10)", border: "#d5cfc2" };
@@ -341,7 +344,7 @@ export function renderMobileCardCanvas() {
 
   // Header (y: 52..246)
   // Right-aligned Congressional Passage Odds pill on eyebrow row
-  const odds = oddsPalette(tr.tier);
+  const odds = oddsPalette(tr.color);
   const pillText = tr.tier;
   ctx.font = "700 18px " + FONT_SAIRA;
   const pillTextW = ctx.measureText(pillText).width;

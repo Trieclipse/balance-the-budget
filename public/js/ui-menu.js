@@ -1,7 +1,7 @@
 // Policy menu UI: tabs, drawers, presets, challenges, in-place DOM patching, and Wealth Tax panel.
 import {
   O, BY, CATS, CAT_MAP, PRESETS, CHALLENGES, WT_THR, WT_PRESETS,
-  fmtB, fmt2036, wealthCalc, wealthOn, activeCh, isLocked, effSliderMax, enforceChallenge,
+  fmtB, fmt2036, effect2036, wealthCalc, wealthOn, activeCh, isLocked, effSliderMax, enforceChallenge,
   potential, impact, optionMagnitude, isOptionActive, isOptionSuppressed,
   getSuppressionReason, magScale, conflictInfo, isTopLever, topLeverPotential,
   TOP_LEVER_2036
@@ -129,6 +129,7 @@ export function renderChallenges() {
       b.dataset.ch = c.id;
       b.title = c.desc;
       b.textContent = c.n;
+      if (c.impossible) b.insertAdjacentHTML("beforeend", ' <span class="imp">Impossible</span>');
       b.addEventListener("click", () => {
         const prevSnap = app.undoSnap;
         captureUndo();
@@ -162,6 +163,20 @@ export function renderChallenges() {
     meta.textContent = ch ? ch.n : "Optional rules";
     meta.classList.toggle("active", !!ch);
   }
+}
+
+// "Unlock Taxes" on the defeat screen: drop the challenge, keep the plan, show the big levers.
+export function leaveChallenge() {
+  app.curCh = null;
+  app.chClearedMsg = "";
+  app.curCat = "top";
+  app.query = "";
+  const q = $("q");
+  if (q) q.value = "";
+  renderChallenges();
+  renderTabs({ smoothTab: true, centerTab: true });
+  renderOpts();
+  hooks.onUpdate({ userAction: false });
 }
 
 export function updateChallengeStatus(r, d36, debtPct) {
@@ -306,20 +321,8 @@ export function renderTabs(opts = {}) {
 // ---------- In-Place Patching Helpers ----------
 function patchAmtEl(amtEl, o) {
   if (!amtEl) return;
-  if (o.type === "wealth") {
-    const on = wealthOn(app.S);
-    const val = on ? Math.round(wealthCalc(app.S).tot) : 0;
-    amtEl.className = "opt-amt " + (val > 0 ? "pos" : val < 0 ? "neg" : "zero");
-    amtEl.textContent = val === 0 ? "$0" : fmt2036(val, true);
-    return;
-  }
-  if (o.type === "slider") {
-    const x = impact(o, app.S);
-    amtEl.className = "opt-amt " + (x > 0 ? "pos" : x < 0 ? "neg" : "zero");
-    amtEl.textContent = x === 0 ? "$0" : fmt2036(x, true);
-    return;
-  }
-  const pot = potential(o, app.S);
+  const live = o.type === "wealth" || o.type === "slider";
+  const pot = effect2036(o, live ? impact(o, app.S) : potential(o, app.S), app.S);
   if (isOptionSuppressed(o, app.S) && pot !== 0) {
     amtEl.className = "opt-amt zero";
     amtEl.innerHTML = "<s>" + escHtml(fmt2036(pot, true)) + "</s>$0";
@@ -341,7 +344,7 @@ function patchMagEl(fillEl, o) {
   } else if (o.type === "slider") {
     const x = impact(o, app.S);
     if (x) {
-      pct = magScale(Math.abs(x));
+      pct = magScale(optionMagnitude(o, app.S));
       cls = x > 0 ? "pos" : "neg";
     }
   } else {
@@ -531,11 +534,6 @@ function createOptionCard(o, showCatTag) {
       }
       app.curPreset = null;
       renderPresets();
-      if (cb.checked && o.g) {
-        O.forEach(p => {
-          if (p.g === o.g && p.id !== o.id) app.S[p.id] = false;
-        });
-      }
       app.S[o.id] = cb.checked;
       renderTabs();
       if (app.curCat === "selected" && !app.query && !isOptionActive(o, app.S)) {
@@ -766,7 +764,7 @@ export function renderOpts() {
     }
   } else if (app.curCat === "selected") {
     list = O.filter(o => isOptionActive(o, app.S))
-      .sort((a, b) => Math.abs(impact(b, app.S)) - Math.abs(impact(a, app.S)));
+      .sort((a, b) => optionMagnitude(b, app.S) - optionMagnitude(a, app.S));
     if (!list.length) {
       box.innerHTML =
         '<div class="empty-sel">' +

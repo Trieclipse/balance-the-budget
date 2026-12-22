@@ -58,7 +58,7 @@ function h(type, style, ...children) {
 function resolveTierStyle(tr) {
   const tier = (tr && tr.tier) || "Baseline";
   const color = (tr && tr.color) || "";
-  if (color === "var(--green)" || tier === "Plausible") {
+  if (color === "var(--green)") {
     return {
       tier,
       fg: "#2b8a57",
@@ -67,7 +67,7 @@ function resolveTierStyle(tr) {
       border: "rgba(43, 138, 87, 0.55)"
     };
   }
-  if (color === "var(--gold-ink)" || tier === "Uphill Battle" || tier === "Heavy Lift") {
+  if (color === "var(--gold-ink)") {
     return {
       tier,
       fg: "#8a600f",
@@ -76,7 +76,7 @@ function resolveTierStyle(tr) {
       border: "rgba(184, 134, 31, 0.58)"
     };
   }
-  if (color === "var(--red)" || tier === "DOA in Congress") {
+  if (color === "var(--red)") {
     return {
       tier,
       fg: "#c2413a",

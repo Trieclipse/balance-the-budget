@@ -625,7 +625,7 @@ export function renderTradeoffs(r) {
   const polBox = $("polBox");
   if (polBox) {
     polBox.innerHTML =
-      '<div class="pol-top"><span class="pol-title">Congressional Passage Odds</span><span class="pol-badge" style="color:' + tr.color + ';border-color:' + tr.color + '">' + tr.tier + '</span></div>' +
+      '<div class="pol-top"><span class="pol-title">Passage Odds</span><span class="pol-badge" style="color:' + tr.color + ';border-color:' + tr.color + '">' + tr.tier + '</span></div>' +
       '<div class="pol-meter"><div class="pol-meter-fill" style="width:' + tr.pct + '%;background:' + tr.color + '"></div></div>' +
       '<div class="pol-why">' + tr.why + '</div>';
   }

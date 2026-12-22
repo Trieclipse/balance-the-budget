@@ -1,6 +1,6 @@
 // Accessible focus-trapped modals (#winModal, #cardModal), scroll lock, and Undo #toast.
 import {
-  BASE_DEF_36, TARGET_YEAR, fmtB, savingsLabel, isDebtStable
+  BASE_DEF_36, TARGET_YEAR, fmtB, savingsLabel, isDebtStable, gapClosedPct, maxCutsGap, cutEverything
 } from "./budget-model.js";
 import { app, $, getCardActionLabel } from "./state.js";
 
@@ -14,7 +14,7 @@ const FOCUSABLE = [
 ].join(",");
 
 let activeDialog = null; // { el, prevFocus, onClose }
-let modalHooks = { onShare: null, onCard: null };
+let modalHooks = { onShare: null, onCard: null, onUnlock: null };
 let modalsInitialized = false;
 
 let toastTimer = null;
@@ -114,8 +114,19 @@ export function openWinModal(kind, chObj, run, badges, hooks = {}) {
   const eyebrow = $("winEyebrow");
   const title = $("winTitle");
   const sub = $("winSub");
+  const defeat = kind === "defeat";
+  modal.classList.toggle("defeat", defeat);
 
-  if (kind === "challenge" && chObj) {
+  if (defeat) {
+    const ceiling = maxCutsGap();
+    if (eyebrow) eyebrow.textContent = "YOU CUT EVERYTHING";
+    if (title) title.textContent = "And It Still Wasn't Enough";
+    if (sub) {
+      sub.textContent = d36 - ceiling < 1
+        ? "You maxed out every spending cut on the menu and closed " + gapClosedPct(d36) + "% of the gap. The other " + fmtB(d36) + " has to come from taxes."
+        : "You took a cut from everything on the menu and closed " + gapClosedPct(d36) + "% of the gap. Swap in the bigger version of each one and you'd still be " + fmtB(ceiling) + " short.";
+    }
+  } else if (kind === "challenge" && chObj) {
     if (eyebrow) eyebrow.textContent = "CHALLENGE COMPLETE";
     if (title) title.textContent = "Challenge Complete: " + chObj.n + "!";
     if (sub) sub.textContent = chObj.goal + " — " + (chResult ? chResult.txt : "Goal met") + ".";
@@ -137,8 +148,10 @@ export function openWinModal(kind, chObj, run, badges, hooks = {}) {
   if (statsEl) {
     statsEl.innerHTML =
       '<div class="modal-stat"><div class="k">' + TARGET_YEAR + (d36 <= 0 ? " Surplus" : " Deficit") + '</div><div class="v" style="color:' + defColor + '">' + (d36 <= 0 ? "+" + fmtB(-d36) : fmtB(d36)) + '</div></div>' +
-      '<div class="modal-stat"><div class="k">' + TARGET_YEAR + ' Debt / GDP</div><div class="v" style="color:' + debtColor + '">' + Math.round(debtPct) + '%</div></div>' +
-      '<div class="modal-stat"><div class="k">' + savingsLabel(totNet) + '</div><div class="v" style="color:' + savColor + '">' + fmtB(Math.abs(totNet)) + '</div></div>';
+      '<div class="modal-stat"><div class="k">Debt / GDP</div><div class="v" style="color:' + debtColor + '">' + Math.round(debtPct) + '%</div></div>' +
+      (defeat
+        ? '<div class="modal-stat"><div class="k">Taxes raised</div><div class="v">$0</div></div>'
+        : '<div class="modal-stat"><div class="k">' + savingsLabel(totNet) + '</div><div class="v" style="color:' + savColor + '">' + fmtB(Math.abs(totNet)) + '</div></div>');
   }
 
   const mixEl = $("winMix");
@@ -153,12 +166,16 @@ export function openWinModal(kind, chObj, run, badges, hooks = {}) {
 
   const badgesEl = $("winBadges");
   if (badgesEl) {
-    const earned = B.filter(b => b[1]);
+    const earned = defeat ? [] : B.filter(b => b[1]);
     badgesEl.innerHTML = earned.map(b => '<span class="badge got">★ ' + b[0] + '</span>').join("");
   }
 
   const cardBtn = $("winCardBtn");
   if (cardBtn) cardBtn.textContent = getCardActionLabel();
+  const shareBtn = $("winShareBtn");
+  if (shareBtn) shareBtn.textContent = defeat ? "Share My Defeat" : "Share Plan";
+  const keepBtn = $("winKeepBtn");
+  if (keepBtn) keepBtn.textContent = defeat ? "Unlock Taxes" : "Keep Tweaking";
 
   openDialog(modal, {
     initialFocusEl: $("winKeepBtn") || getWinCloseBtn()
@@ -169,10 +186,16 @@ export function syncWinBaseline(run) {
   if (!run) {
     app.prevBalanced = false;
     app.prevChWin = false;
+    app.prevDefeat = false;
     return;
   }
   app.prevBalanced = run.d36 <= 0;
   app.prevChWin = !!(run.ch && run.chResult && run.chResult.ok);
+  app.prevDefeat = isDefeat(run);
+}
+
+function isDefeat(run) {
+  return !!(run.ch && run.ch.impossible && cutEverything(app.S));
 }
 
 export function checkWinState(run, hooks = {}) {
@@ -181,12 +204,17 @@ export function checkWinState(run, hooks = {}) {
   const nowChWin = !!(run.ch && run.chResult && run.chResult.ok);
   const wonCh = !!(run.ch && !app.prevChWin && nowChWin);
   const wonBal = !app.prevBalanced && nowBalanced;
+  const nowDefeat = isDefeat(run);
+  const lost = nowDefeat && !app.prevDefeat;
   app.prevBalanced = nowBalanced;
   app.prevChWin = nowChWin;
+  app.prevDefeat = nowDefeat;
   if (wonCh) {
     openWinModal("challenge", run.ch, run, run.B, hooks);
   } else if (wonBal) {
     openWinModal("balanced", null, run, run.B, hooks);
+  } else if (lost) {
+    openWinModal("defeat", run.ch, run, run.B, hooks);
   }
 }
 
@@ -226,7 +254,13 @@ export function initModals(hooks = {}) {
   const winClose = getWinCloseBtn();
   if (winClose) winClose.addEventListener("click", closeWinModal);
   const winKeep = $("winKeepBtn");
-  if (winKeep) winKeep.addEventListener("click", closeWinModal);
+  if (winKeep) {
+    winKeep.addEventListener("click", () => {
+      const defeat = $("winModal").classList.contains("defeat");
+      closeWinModal();
+      if (defeat && typeof modalHooks.onUnlock === "function") modalHooks.onUnlock();
+    });
+  }
 
   const winShare = $("winShareBtn");
   if (winShare) {

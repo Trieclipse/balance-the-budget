@@ -5,7 +5,8 @@
 export const BASE_YEAR = 2026;
 export const TARGET_YEAR = 2036;
 export const YEARS = [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036];
-export const BASE_DEF = [1890, 2010, 2130, 2240, 2360, 2480, 2620, 2790, 2950, 3100];
+// CBO's published yearly deficits, FY2027–2036 (via CRFB's Feb. 2026 outlook analysis, Fig. 9). Sums to $24.4T.
+export const BASE_DEF = [1887, 2080, 2020, 2201, 2286, 2439, 2781, 2819, 2779, 3115];
 export const DEBT0 = 31900;
 export const GDP0 = 31600;
 export const GDP_G = 0.04;
@@ -31,8 +32,9 @@ export const W = (() => {
   return a.map(x => x / s);
 })();
 
-export const R36 = { indiv: 4400, payroll: 2600, corp: 500, customs: 300, otherrev: 500 };
-export const S36 = { ss: 2800, medicare: 2000, medicaid: 1100, defense: 1300, interest: 2100, other: 2100 };
+// Rounded 2036 splits. The residual "other" lines make them sum to CBO's $8,301B in revenue and $11,416B in outlays.
+export const R36 = { indiv: 4400, payroll: 2600, corp: 500, customs: 300, otherrev: 501 };
+export const S36 = { ss: 2800, medicare: 2000, medicaid: 1100, defense: 1300, interest: 2100, other: 2116 };
 
 export const REV_META = {
   indiv: ["Income Tax", "var(--c1)"],

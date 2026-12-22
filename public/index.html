@@ -52,15 +52,15 @@
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
     </div>
     <h1 class="hero-title">Balance the Budget</h1>
-    <p class="hdr-lead">Washington spent <b>$7.40 trillion</b> in fiscal 2026 — including <b>$1.05 trillion in net interest</b>, more than the $965 billion defense budget — and collected <b>$5.40 trillion</b>, leaving a <b class="lead-red">$2.00 trillion deficit</b>. On current law, CBO sees the yearly gap reaching <b>$3.1 trillion by 2036</b>, with debt climbing to 121% of the economy. Pick tax and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $20 trillion in 10-year savings.</p>
+    <p class="hdr-lead">Washington spent <b>$7.40 trillion</b> in fiscal 2026 — including <b>$1.05 trillion in net interest</b>, more than the $965 billion defense budget — and collected <b>$5.40 trillion</b>, leaving a <b class="lead-red">$2.00 trillion deficit</b>. On current law, CBO sees the yearly gap reaching <b>$3.1 trillion by 2036</b>, with debt climbing to 120% of the economy. Pick tax and spending changes below, scored by CBO and other nonpartisan sources, and see if you can close it. Fair warning: balancing by 2036 takes roughly $20 trillion in 10-year savings.</p>
   </div>
 </header>
 
 <div class="board" id="board">
   <div class="board-in">
     <div class="counters">
-      <div class="ctr"><div class="k">2036 deficit</div><div class="v" id="cDef">$3.10T</div><div class="d" id="cDefD"><span class="hide-xs">baseline $3.10T</span><span class="show-xs">base $3.10T</span></div></div>
-      <div class="ctr"><div class="k">2036 debt / GDP</div><div class="v" id="cDebt">121%</div><div class="d" id="cDebtD"><span class="hide-xs">baseline 121% · today ~100%</span><span class="show-xs">base 121%</span></div></div>
+      <div class="ctr"><div class="k">2036 deficit</div><div class="v" id="cDef">$3.12T</div><div class="d" id="cDefD"><span class="hide-xs">baseline $3.12T</span><span class="show-xs">base $3.12T</span></div></div>
+      <div class="ctr"><div class="k">2036 debt / GDP</div><div class="v" id="cDebt">120%</div><div class="d" id="cDebtD"><span class="hide-xs">baseline 120% · today ~100%</span><span class="show-xs">base 120%</span></div></div>
       <div class="ctr"><div class="k" id="cSavLbl">10-yr savings</div><div class="v" id="cSav">$0B</div><div class="d" id="cSavD"><span class="hide-xs">incl. $0B interest</span><span class="show-xs">incl. $0B int.</span></div></div>
     </div>
     <div class="meter">
@@ -153,7 +153,7 @@
       <div class="panel rail-card ov-card">
         <div class="ov-pol-hd"><h2>Political Odds &amp; Analyst Verdict</h2><span class="pol-badge" id="ovPolBadge">Baseline</span></div>
         <div class="pol-meter"><div class="pol-meter-fill" id="ovPolBar"></div></div>
-        <p class="ov-verdict" id="ovVerdict">Baseline current law adds ~$24.6T in deficits over 10 years—pick trillion-dollar levers below to bend the debt curve.</p>
+        <p class="ov-verdict" id="ovVerdict">Baseline current law adds ~$24.4T in deficits over 10 years—pick trillion-dollar levers below to bend the debt curve.</p>
       </div>
     </div>
     <div class="rail-panel" id="railCharts" role="tabpanel" aria-labelledby="tabCharts" hidden>
@@ -176,7 +176,7 @@
     <div class="rail-panel" id="railTradeoffs" role="tabpanel" aria-labelledby="tabTradeoffs" hidden>
       <div class="panel verdict-card">
         <div class="verdict-k">Analyst Verdict</div>
-        <p class="verdict-txt" id="verdictText">Baseline current law adds ~$24.6T in deficits over 10 years—pick trillion-dollar levers below to bend the debt curve.</p>
+        <p class="verdict-txt" id="verdictText">Baseline current law adds ~$24.4T in deficits over 10 years—pick trillion-dollar levers below to bend the debt curve.</p>
       </div>
       <div class="panel">
         <h2>Who Feels It? &amp; Political Odds</h2>
@@ -202,7 +202,7 @@
     </button>
     <div class="math-body" id="mathBody">
       <div class="notes">
-        <div><h3>The Baseline</h3><p>FY2026 actuals come from Treasury's final Monthly Treasury Statement (Sept. 2026) and CBO's Nov. 2026 Monthly Budget Review ($5.40T revenue, $7.40T outlays, $2.00T deficit, debt at 100% of GDP). The 10-year path follows CBO's February 2026 outlook: about $24.6 trillion in deficits over 2027–2036, a $3.1 trillion deficit in 2036, and debt reaching 121% of GDP. The 2036 revenue and spending splits shown here are rounded approximations of that baseline.</p></div>
+        <div><h3>The Baseline</h3><p>FY2026 actuals come from Treasury's final Monthly Treasury Statement (Sept. 2026) and CBO's Nov. 2026 Monthly Budget Review ($5.40T revenue, $7.40T outlays, $2.00T deficit, debt at 100% of GDP). The 10-year path follows CBO's February 2026 outlook: about $24.4 trillion in deficits over 2027–2036, a $3.1 trillion deficit in 2036, and debt reaching 120% of GDP. The 2036 revenue and spending splits shown here are rounded approximations of that baseline.</p></div>
         <div><h3>The Options</h3><p>Most estimates come directly from CBO's <i>Options for Reducing the Deficit: 2027 to 2036</i> (Dec. 2026), scored on the post-2025-law baseline, supplemented by CBO's Dec. 2024 compendium (via CRFB) for options not rescored in 2026. Options marked <span class="tag">Rough</span> use Treasury, CBO cost estimates for past bills, or simple arithmetic on the baseline. Treat every number as a well-sourced ballpark, not an official legislative score.</p></div>
         <div><h3>Simplifications</h3><p>Savings ramp up with the economy over 10 years. Each dollar of deficit reduction also cuts interest costs (about 3.6% a year on the lower debt). Options don't interact, so stacking overlapping ideas (say, two Medicare Advantage cuts) can double count, which is why some options are grouped so you can pick only one. Economic feedback is left out.</p></div>
         <div><h3>Who Feels It &amp; Political Odds</h3><p>Distributional bars and passage odds are illustrative indicators, not CBO scores. Each option carries rough incidence weights across five groups (High earners, Middle class, Seniors, Corporations, Safety net &amp; public) and a political difficulty score (1–5), scaled by dollar size to highlight real-world trade-offs.</p></div>

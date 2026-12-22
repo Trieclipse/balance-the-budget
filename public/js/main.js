@@ -1,16 +1,16 @@
 // Application entry point: theme, sticky board observer, scoreboard updates, drawers, and UI wiring.
 import {
   GDP, BASE_DEF_36, BASE_DEBT_PCT, TARGET_YEAR,
-  fmtB, savingsLabel, interestSublabel, activeCh, compute
+  fmtB, savingsLabel, interestSublabel, activeCh, compute, isDebtStable, gapClosedPct
 } from "./budget-model.js";
 import {
   app, $, tween, saveHash, loadHash, initBoardObserver,
   totalActiveCount, syncCardActionLabels, clearPlanState,
-  captureUndo, restoreUndo
+  captureUndo, restoreUndo, isOwnPlan
 } from "./state.js";
 import {
   initMenu, setDrawer, renderPresets, renderChallenges,
-  updateChallengeStatus, renderTabs, syncTabScroll, renderOpts
+  updateChallengeStatus, leaveChallenge, renderTabs, syncTabScroll, renderOpts
 } from "./ui-menu.js";
 import {
   legend, stacks, renderAllCharts, renderTradeoffs, renderMixAndBadges,
@@ -63,7 +63,8 @@ function initTheme() {
 // ---------- Scoreboard & Full Sync ----------
 const modalActionHooks = {
   onShare: btn => sharePlan(btn),
-  onCard: () => downloadPlanCard()
+  onCard: () => downloadPlanCard(),
+  onUnlock: leaveChallenge
 };
 
 function settleWinCheck() {
@@ -100,7 +101,7 @@ function update(opts = {}) {
   const cDebtD = $("cDebtD");
   tween(cDebt, debtPct, v => Math.round(v) + "%");
   if (cDebt) {
-    cDebt.style.color = debtPct <= 101 ? "var(--green)" : (debtPct < basePct - 0.5 ? "var(--gold)" : "var(--ink)");
+    cDebt.style.color = isDebtStable(debtPct) ? "var(--green)" : (debtPct < basePct - 0.5 ? "var(--gold-ink)" : "var(--ink)");
   }
   if (cDebtD) {
     cDebtD.innerHTML = '<span class="hide-xs">baseline ' + baseDebtRound + '% · today ~100%</span><span class="show-xs">base ' + baseDebtRound + '%</span>';
@@ -125,7 +126,7 @@ function update(opts = {}) {
   if (meterLbl) {
     meterLbl.textContent = d36 <= 0
       ? "Balanced! Surplus in " + TARGET_YEAR
-      : Math.round(closed) + "% of the " + TARGET_YEAR + " gap closed";
+      : gapClosedPct(d36) + "% of the " + TARGET_YEAR + " gap closed";
   }
 
   renderAllCharts(r);
@@ -300,7 +301,8 @@ function boot() {
   setMathOpen(false);
 
   const wasShared = loadHash();
-  if (wasShared) {
+  // Your own plan also lives in the URL, so a refresh shouldn't announce it as someone else's.
+  if (wasShared && !isOwnPlan()) {
     const sb = $("sharedBar");
     if (sb) sb.classList.add("show");
   }

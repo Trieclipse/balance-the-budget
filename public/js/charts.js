@@ -2,7 +2,7 @@
 import {
   BASE_YEAR, TARGET_YEAR, YEARS, BASE_DEF, DEBT0, GDP0, GDP,
   REV_META, SPE_META, PRESETS, WHO_GROUPS,
-  fmtB, compute, computeTradeoffs, analystVerdict, netImpacts
+  fmtB, compute, computeTradeoffs, analystVerdict, netImpacts, isDebtStable, FY26_ACTUALS
 } from "./budget-model.js";
 import { app, $, flushHash } from "./state.js";
 
@@ -314,7 +314,7 @@ export function renderDebtChart(svgEl, tipEl, r, { compact = false, compareRun =
     const cy = y(mine[i]);
     let tipText;
     if (i === 0) {
-      tipText = "FY" + yr + " · Debt " + Math.round(mine[0]) + "% of GDP (~$32T) · Starting actuals";
+      tipText = "FY" + yr + " · Debt ~" + FY26_ACTUALS.debtPct + "% of GDP (~$32T) · Starting actuals";
     } else {
       const d = r.def[i - 1];
       const defTxt = d <= 0 ? "Surplus +" + fmtB(-d) : "Deficit " + fmtB(d);
@@ -604,7 +604,7 @@ export function renderTradeoffs(r) {
       let lbl = "Neutral";
       let lcol = "var(--muted)";
       if (v >= 1500) { lbl = "Heavy Hit"; lcol = "var(--red)"; }
-      else if (v >= 450) { lbl = "Moderate Hit"; lcol = "var(--gold)"; }
+      else if (v >= 450) { lbl = "Moderate Hit"; lcol = "var(--gold-ink)"; }
       else if (v >= 80) { lbl = "Light Hit"; lcol = "var(--muted)"; }
       else if (v <= -1500) { lbl = "Big Relief"; lcol = "var(--green)"; }
       else if (v <= -450) { lbl = "Net Relief"; lcol = "var(--green)"; }
@@ -625,7 +625,7 @@ export function renderTradeoffs(r) {
   const polBox = $("polBox");
   if (polBox) {
     polBox.innerHTML =
-      '<div class="pol-top"><span class="pol-title">Congressional Passage Odds</span><span class="pol-badge" style="color:' + tr.color + ';border-color:' + tr.color + '">' + tr.tier + '</span></div>' +
+      '<div class="pol-top"><span class="pol-title">Passage Odds</span><span class="pol-badge" style="color:' + tr.color + ';border-color:' + tr.color + '">' + tr.tier + '</span></div>' +
       '<div class="pol-meter"><div class="pol-meter-fill" style="width:' + tr.pct + '%;background:' + tr.color + '"></div></div>' +
       '<div class="pol-why">' + tr.why + '</div>';
   }
@@ -653,7 +653,7 @@ export function renderMixAndBadges(r, d36, g36, debtPct) {
     if (mixTxt) {
       mixTxt.innerHTML =
         '<b style="color:var(--blue)">' + Math.round(a) + '% new revenue</b> (' + fmtB(r.rev10) + ') · ' +
-        '<b style="color:var(--gold)">' + Math.round(100 - a) + '% spending cuts</b> (' + fmtB(r.spe10) + ')' +
+        '<b style="color:var(--gold-ink)">' + Math.round(100 - a) + '% spending cuts</b> (' + fmtB(r.spe10) + ')' +
         (cost ? '<br>Minus ' + fmtB(cost) + ' for the tax cuts and new spending you added.' : "");
     }
   } else if (mixTxt) {
@@ -665,8 +665,8 @@ export function renderMixAndBadges(r, d36, g36, debtPct) {
   const B = [
     ["Balanced by " + TARGET_YEAR, d36 <= 0],
     ["Deficit Under 3% of GDP", d36 / g36 <= 0.03],
-    ["Debt Stops Growing vs. GDP", debtPct <= 101],
-    ["Bent the Curve: Debt Below 110%", debtPct < 110],
+    ["Debt Stops Growing vs. GDP", isDebtStable(debtPct)],
+    ["Bent the Curve: Debt Below 110%", Math.round(debtPct) < 110],
     ["Interest Bill Under $1.5T", r.spe36.interest < 1500],
     ["Bipartisan-ish: At Least 30% From Each Side", tot > 0 && r.rev10 / tot >= 0.3 && r.spe10 / tot >= 0.3],
     ["Big Spender: Added $2T+ in Costs", cost >= 2000]

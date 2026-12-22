@@ -1,8 +1,8 @@
 // Share Plan (native Web Share on mobile/touch + clipboard fallback) and 1200x630 / 1080x1350 PNG Share Cards.
 import {
   BASE_DEF_36, BASE_DEBT_PCT, TARGET_YEAR, YEARS, BASE_DEF,
-  O, fmtB, savingsLabel, interestSublabel,
-  activeCh, isOptionActive, impact, totalActive, analystVerdict
+  fmtB, savingsLabel, interestSublabel,
+  activeCh, totalActive, analystVerdict, rankedPicks, isDebtStable, gapClosedPct, cutEverything
 } from "./budget-model.js";
 import { app, $, flushHash, isMobileView } from "./state.js";
 import { openCardModal, closeCardModal, closeWinModal } from "./modals.js";
@@ -42,12 +42,15 @@ export function buildSummaryText(includeUrl = true) {
 
   const lines = [
     "🏛️ Balance the Budget (" + TARGET_YEAR + " Plan)" + (ch ? " · " + ch.n : ""),
-    bar + " " + (d36 <= 0 ? "Balanced!" : Math.round(closed) + "% of gap closed"),
+    bar + " " + (d36 <= 0 ? "Balanced!" : gapClosedPct(d36) + "% of gap closed"),
     "• " + TARGET_YEAR + " Deficit: " + (d36 <= 0 ? "+" + fmtB(-d36) + " surplus" : fmtB(d36)) + " (baseline " + baseDefTxt + ")",
     "• " + TARGET_YEAR + " Debt/GDP: " + Math.round(debtPct) + "% (baseline " + baseDebtRound + "%)",
     "• Mix: " + mixStr + " · Odds: " + tr.tier,
     "• Badges: " + badgesGot + "/" + B.length + " ★"
   ];
+  if (ch && ch.impossible && cutEverything(app.S)) {
+    lines.splice(1, 0, "I cut everything on the menu and still came up " + fmtB(d36) + " short.");
+  }
   if (includeUrl) lines.push(location.href);
   return lines.join("\n");
 }
@@ -149,17 +152,12 @@ async function waitCardFonts() {
 }
 
 function getTopPicks(limit) {
-  return O
-    .filter(o => isOptionActive(o, app.S))
-    .map(o => ({ t: o.t, x: impact(o, app.S) }))
-    .filter(p => p.x !== 0)
-    .sort((a, b) => Math.abs(b.x) - Math.abs(a.x))
-    .slice(0, limit);
+  return rankedPicks(app.S).slice(0, limit);
 }
 
 // ---------- Desktop 1200x630 Card ----------
 export function renderDesktopCardCanvas() {
-  const { r, d36, debtPct, basePct, closed, tr, tot, totNet } = app.lastRun;
+  const { r, d36, debtPct, basePct, tr, tot, totNet } = app.lastRun;
   const cv = document.createElement("canvas");
   cv.width = 1200;
   cv.height = 630;
@@ -174,7 +172,7 @@ export function renderDesktopCardCanvas() {
   ctx.fillRect(0, 0, 1200, 630);
 
   // Eyebrow
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 16px " + FONT_UBUNTU;
   const ch = activeCh(app.curCh);
   ctx.fillText("BALANCE THE BUDGET · MY " + TARGET_YEAR + " PLAN" + (ch ? " · " + ch.n.toUpperCase() : ""), 64, 68);
@@ -182,7 +180,7 @@ export function renderDesktopCardCanvas() {
   // Headline
   ctx.fillStyle = "#1b1f27";
   ctx.font = "700 54px " + FONT_UBUNTU;
-  ctx.fillText(d36 <= 0 ? "I Balanced the Budget" : Math.round(closed) + "% of the " + TARGET_YEAR + " Gap Closed", 64, 132);
+  ctx.fillText(d36 <= 0 ? "I Balanced the Budget" : gapClosedPct(d36) + "% of the " + TARGET_YEAR + " Gap Closed", 64, 132);
 
   // Subtitle
   ctx.fillStyle = "#5f6775";
@@ -239,7 +237,7 @@ export function renderDesktopCardCanvas() {
       k: TARGET_YEAR + " DEBT / GDP",
       v: Math.round(debtPct) + "%",
       n: "baseline " + bPctRound + "% · today ~100%",
-      col: debtPct <= 101 ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#b8861f" : "#1b1f27")
+      col: isDebtStable(debtPct) ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#8a600f" : "#1b1f27")
     },
     {
       k: savingsLabel(totNet, true),
@@ -277,7 +275,7 @@ export function renderDesktopCardCanvas() {
   ctx.lineWidth = 1.5;
   drawRoundRect(ctx, 64, py, pw, ph, 16);
   ctx.stroke();
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 13px " + FONT_SAIRA;
   ctx.fillText("TOP POLICY PICKS (10-YEAR IMPACT)", 88, py + 32);
 
@@ -310,14 +308,14 @@ export function renderDesktopCardCanvas() {
 }
 
 // ---------- Mobile Card Styling Helpers ----------
-function oddsPalette(tier) {
-  if (tier === "Plausible") {
+function oddsPalette(color) {
+  if (color === "var(--green)") {
     return { fg: "#2b8a57", dot: "#2b8a57", bg: "rgba(43,138,87,0.12)", border: "rgba(43,138,87,0.42)" };
   }
-  if (tier === "Uphill Battle" || tier === "Heavy Lift") {
-    return { fg: "#9a6c13", dot: "#b8861f", bg: "rgba(184,134,31,0.13)", border: "rgba(184,134,31,0.45)" };
+  if (color === "var(--gold-ink)") {
+    return { fg: "#8a600f", dot: "#b8861f", bg: "rgba(184,134,31,0.13)", border: "rgba(184,134,31,0.45)" };
   }
-  if (tier === "DOA in Congress") {
+  if (color === "var(--red)") {
     return { fg: "#c2413a", dot: "#c2413a", bg: "rgba(194,65,58,0.12)", border: "rgba(194,65,58,0.42)" };
   }
   return { fg: "#5f6775", dot: "#8d96a6", bg: "rgba(95,103,117,0.10)", border: "#d5cfc2" };
@@ -346,7 +344,7 @@ export function renderMobileCardCanvas() {
 
   // Header (y: 52..246)
   // Right-aligned Congressional Passage Odds pill on eyebrow row
-  const odds = oddsPalette(tr.tier);
+  const odds = oddsPalette(tr.color);
   const pillText = tr.tier;
   ctx.font = "700 18px " + FONT_SAIRA;
   const pillTextW = ctx.measureText(pillText).width;
@@ -378,12 +376,12 @@ export function renderMobileCardCanvas() {
   const ch = activeCh(app.curCh);
   const eyebrowTxt = "BALANCE THE BUDGET · MY " + TARGET_YEAR + " PLAN" + (ch ? " · " + ch.n.toUpperCase() : "");
   const eyebrowMaxW = Math.max(240, pillX - padX - 18);
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   fitFont(ctx, eyebrowTxt, eyebrowMaxW, 19, 13, "700", FONT_UBUNTU);
   ctx.fillText(eyebrowTxt, padX, 74);
 
   // Bold Ubuntu Headline (52px)
-  const headlineTxt = balanced ? "I Balanced the Budget" : Math.round(closed) + "% of the " + TARGET_YEAR + " Gap Closed";
+  const headlineTxt = balanced ? "I Balanced the Budget" : gapClosedPct(d36) + "% of the " + TARGET_YEAR + " Gap Closed";
   ctx.fillStyle = "#1b1f27";
   fitFont(ctx, headlineTxt, innerW, 52, 36, "700", FONT_UBUNTU);
   ctx.fillText(headlineTxt, padX, 148);
@@ -448,7 +446,7 @@ export function renderMobileCardCanvas() {
       k: TARGET_YEAR + " DEBT / GDP",
       v: Math.round(debtPct) + "%",
       n: "baseline " + bPctRound + "% · today ~100%",
-      col: debtPct <= 101 ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#b8861f" : "#1b1f27")
+      col: isDebtStable(debtPct) ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#8a600f" : "#1b1f27")
     },
     {
       k: savingsLabel(totNet, true),
@@ -491,7 +489,7 @@ export function renderMobileCardCanvas() {
   drawRoundRect(ctx, padX, py, innerW, ph, 22);
   ctx.stroke();
 
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 20px " + FONT_SAIRA;
   ctx.fillText("TOP 3 CHOICES (10-YEAR IMPACT)", padX + 32, py + 40);
 
@@ -536,7 +534,7 @@ export function renderMobileCardCanvas() {
       ctx.strokeStyle = "#e2ddd2";
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillStyle = "#b8861f";
+      ctx.fillStyle = "#8a600f";
       ctx.font = "700 22px " + FONT_UBUNTU;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -578,7 +576,7 @@ export function renderMobileCardCanvas() {
   drawRoundRect(ctx, padX, fy, innerW, fh, 22);
   ctx.stroke();
 
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 20px " + FONT_SAIRA;
   ctx.fillText("PLAN FEEDBACK", padX + 32, fy + 40);
 
@@ -600,7 +598,7 @@ export function renderMobileCardCanvas() {
   ctx.fillRect(vx, vy, 6, vh);
   ctx.restore();
 
-  ctx.fillStyle = "#b8861f";
+  ctx.fillStyle = "#8a600f";
   ctx.font = "700 15px " + FONT_UBUNTU;
   ctx.fillText("ANALYST VERDICT", vx + 22, vy + 28);
 

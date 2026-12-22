@@ -7,6 +7,7 @@ import {
   fmtB,
   savingsLabel,
   interestSublabel,
+  isDebtStable,
   BASE_DEF,
   BASE_DEF_36,
   BASE_DEBT_PCT,
@@ -57,7 +58,7 @@ function h(type, style, ...children) {
 function resolveTierStyle(tr) {
   const tier = (tr && tr.tier) || "Baseline";
   const color = (tr && tr.color) || "";
-  if (color === "var(--green)" || tier === "Plausible") {
+  if (color === "var(--green)") {
     return {
       tier,
       fg: "#2b8a57",
@@ -66,16 +67,16 @@ function resolveTierStyle(tr) {
       border: "rgba(43, 138, 87, 0.55)"
     };
   }
-  if (color === "var(--gold)" || tier === "Uphill Battle" || tier === "Heavy Lift") {
+  if (color === "var(--gold-ink)") {
     return {
       tier,
-      fg: "#9a6c12",
+      fg: "#8a600f",
       dot: "#b8861f",
       bg: "rgba(184, 134, 31, 0.12)",
       border: "rgba(184, 134, 31, 0.58)"
     };
   }
-  if (color === "var(--red)" || tier === "DOA in Congress") {
+  if (color === "var(--red)") {
     return {
       tier,
       fg: "#c2413a",
@@ -288,7 +289,7 @@ function statCard(label, value, valueColor, sub) {
   );
 }
 
-const OG_CACHE_VERSION = "v3";
+const OG_CACHE_VERSION = "v4";
 
 export async function renderOgImage(request, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -330,7 +331,7 @@ export async function renderOgImage(request, ctx) {
 
   const headline = plan.d36 <= 0
     ? "I Balanced the Budget"
-    : `${Math.round(plan.closed)}% of the ${targetYear} Gap Closed`;
+    : `${plan.closedPct}% of the ${targetYear} Gap Closed`;
 
   const eyebrow = plan.ch
     ? `BALANCE THE BUDGET · ${plan.ch.toUpperCase()}`
@@ -346,7 +347,7 @@ export async function renderOgImage(request, ctx) {
 
   const debtVal = `${Math.round(plan.debtPct)}%`;
   const debtSub = `baseline ${basePct}% · today ~100%`;
-  const debtCol = plan.debtPct <= 101 ? "#2b8a57" : (plan.debtPct < basePct - 0.5 ? "#b8861f" : "#1b1f27");
+  const debtCol = isDebtStable(plan.debtPct) ? "#2b8a57" : (plan.debtPct < basePct - 0.5 ? "#8a600f" : "#1b1f27");
 
   const totNet = plan.tot + plan.totInt;
   const savTitle = savingsLabel(totNet, true);
@@ -444,7 +445,7 @@ export async function renderOgImage(request, ctx) {
             fontSize: "15px",
             fontWeight: 700,
             letterSpacing: "0.13em",
-            color: "#b8861f"
+            color: "#8a600f"
           },
           eyebrow
         ),
@@ -544,7 +545,7 @@ export async function renderOgImage(request, ctx) {
           fontFamily: "Saira",
           fontSize: "13px",
           fontWeight: 700,
-          color: "#b8861f",
+          color: "#8a600f",
           letterSpacing: "0.06em",
           marginBottom: "8px"
         },

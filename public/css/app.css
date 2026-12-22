@@ -14,6 +14,7 @@
   --green: #2b8a57;
   --blue: #2c5fa8;
   --gold: #b8861f;
+  --gold-ink: #8a600f; /* gold for text: 4.5:1 or better on every light surface */
   --navy: #1d2b4a;
   --font-body: "Saira", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-head: "Ubuntu", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -45,6 +46,7 @@
     --green: #4cc082;
     --blue: #79a6f2;
     --gold: #e3b04f;
+    --gold-ink: #e3b04f;
     --navy: #c9d6f2;
     --c1: #5a92ec;
     --c2: #2ec4b6;
@@ -74,6 +76,7 @@
   --green: #4cc082;
   --blue: #79a6f2;
   --gold: #e3b04f;
+  --gold-ink: #e3b04f;
   --navy: #c9d6f2;
   --c1: #5a92ec;
   --c2: #2ec4b6;
@@ -155,7 +158,7 @@ select:focus-visible {
 .eyebrow {
   margin: 0;
   font-family: var(--font-head);
-  color: var(--gold);
+  color: var(--gold-ink);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 12px;
@@ -510,7 +513,7 @@ select:focus-visible {
 }
 
 .drawer-preset .drawer-badge {
-  color: var(--gold);
+  color: var(--gold-ink);
   background: color-mix(in srgb, var(--gold) 16%, var(--card));
 }
 
@@ -638,6 +641,16 @@ select:focus-visible {
   background: var(--navy);
   border-color: var(--navy);
   color: var(--bg);
+}
+
+.imp {
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #c2413a;
+  color: #fff;
+  border-radius: 99px;
+  padding: 1px 7px;
+  margin-left: 4px;
 }
 
 .ch-status {
@@ -774,7 +787,7 @@ select:focus-visible {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--gold) 58%, var(--line));
   background: var(--card);
-  color: var(--gold);
+  color: var(--gold-ink);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   cursor: pointer;
   align-items: center;
@@ -1006,7 +1019,7 @@ select:focus-visible {
 
 .opt-cf,
 .wt-bmt {
-  color: var(--gold);
+  color: var(--gold-ink);
   font-weight: 550;
 }
 
@@ -1108,7 +1121,7 @@ select:focus-visible {
 
 .tag.conflict {
   border-color: var(--gold);
-  color: var(--gold);
+  color: var(--gold-ink);
   background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
@@ -1475,7 +1488,7 @@ select:focus-visible {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--gold);
+  color: var(--gold-ink);
   margin: 0 0 4px;
 }
 
@@ -1634,7 +1647,7 @@ select:focus-visible {
 /* Methodology Notes & Footer */
 .math-wrap {
   padding: 0;
-  margin-bottom: 16px;
+  margin-bottom: 48px;
   overflow: hidden;
   transition: border-color 0.18s ease;
 }
@@ -1727,14 +1740,20 @@ select:focus-visible {
   color: var(--muted);
 }
 
-.foot {
-  color: var(--muted);
-  font-size: 12.5px;
-  padding: 10px 0 48px;
-  margin: 0;
+.notes-src {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
-.foot a {
+.notes-src ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notes-src a {
   color: var(--blue);
 }
 
@@ -1785,6 +1804,7 @@ select:focus-visible {
   bottom: 20px;
   transform: translate(-50%, 18px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   z-index: 60;
   display: flex;
@@ -1798,12 +1818,14 @@ select:focus-visible {
   border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
   font-size: 13.5px;
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease, visibility 0s linear 0.22s;
 }
 
 .toast.show {
   transform: translate(-50%, 0);
   opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
   pointer-events: auto;
 }
 
@@ -1861,13 +1883,16 @@ select:focus-visible {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   opacity: 0;
+  visibility: hidden; /* keeps closed dialogs out of the tab order */
   pointer-events: none;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.22s ease, visibility 0s linear 0.22s;
   overflow-y: auto;
 }
 
 .modal-backdrop.show {
   opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
   pointer-events: auto;
 }
 
@@ -1936,6 +1961,24 @@ select:focus-visible {
   padding: 3px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
+}
+
+.defeat .modal {
+  border-color: color-mix(in srgb, var(--red) 40%, var(--line));
+}
+
+.defeat .modal::before {
+  background: var(--red);
+}
+
+.defeat .modal-eyebrow {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--red) 40%, var(--line));
+}
+
+.defeat .modal-meta {
+  display: none;
 }
 
 .modal-title {
@@ -2359,7 +2402,7 @@ select:focus-visible {
   }
 
   .opt-head-btn:active {
-    color: var(--gold);
+    color: var(--gold-ink);
   }
 
   .opt-chev {
@@ -2379,7 +2422,7 @@ select:focus-visible {
 
   .opt.desc-open .opt-chev {
     transform: rotate(180deg);
-    color: var(--gold);
+    color: var(--gold-ink);
     background: color-mix(in srgb, var(--gold) 15%, var(--card));
   }
 

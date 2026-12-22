@@ -21,6 +21,9 @@ let lastTabCat = null;
 
 export function initMenu(callbacks = {}) {
   hooks = { ...hooks, ...callbacks };
+  if (window.matchMedia) {
+    window.matchMedia("(max-width: 600px)").addEventListener("change", renderOpts);
+  }
 }
 
 function escHtml(str) {
@@ -127,11 +130,16 @@ export function renderChallenges() {
       b.title = c.desc;
       b.textContent = c.n;
       b.addEventListener("click", () => {
+        const prevSnap = app.undoSnap;
+        captureUndo();
         app.curCh = (app.curCh === c.id) ? null : c.id;
         app.curPreset = null;
         app.prevChWin = false;
         const enf = enforceChallenge(app.S, app.curCh);
         app.chClearedMsg = enf ? enf.msg : "";
+        // Only offer Undo when the challenge's rules removed picks.
+        if (enf && enf.cleared) hooks.onToast(enf.msg);
+        else app.undoSnap = prevSnap;
         renderPresets();
         renderChallenges();
         renderTabs();
@@ -360,7 +368,8 @@ function buildStaticTagsHTML(o, showCatTag) {
 
 function buildTitleHeadHTML(o, showCatTag, descOpen) {
   const inner = escHtml(o.t) + buildStaticTagsHTML(o, showCatTag) + '<span class="opt-dyn-tags"></span>';
-  if (o.d) {
+  // Descriptions only collapse on phones; elsewhere the title is plain text, not a button that does nothing.
+  if (o.d && isMobileNarrow()) {
     return '<button type="button" class="opt-head-btn" aria-expanded="' + String(descOpen) + '">' +
       '<span class="opt-title-txt">' + inner + '</span>' +
       '<span class="opt-chev" aria-hidden="true">▾</span>' +

@@ -120,6 +120,7 @@ export function tween(el, to, fmt) {
 }
 
 // ---------- Debounced URL Sync ----------
+const OWN_PLAN_KEY = "btb_own_plan";
 let hashTimer = null;
 
 function writeHashNow() {
@@ -131,6 +132,18 @@ function writeHashNow() {
     const url = serialized ? basePath + "?p=" + serialized : basePath;
     history.replaceState(null, "", url);
   } catch (e) {}
+  try {
+    sessionStorage.setItem(OWN_PLAN_KEY, serialized);
+  } catch (e) {}
+}
+
+// True when the plan just loaded from the URL is the one this tab last saved (i.e. a refresh).
+export function isOwnPlan() {
+  try {
+    return sessionStorage.getItem(OWN_PLAN_KEY) === serializePlanParam(app.S, app.curCh);
+  } catch (e) {
+    return false;
+  }
 }
 
 export function saveHash() {

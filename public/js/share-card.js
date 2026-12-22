@@ -1,8 +1,8 @@
 // Share Plan (native Web Share on mobile/touch + clipboard fallback) and 1200x630 / 1080x1350 PNG Share Cards.
 import {
   BASE_DEF_36, BASE_DEBT_PCT, TARGET_YEAR, YEARS, BASE_DEF,
-  O, fmtB, savingsLabel, interestSublabel,
-  activeCh, isOptionActive, impact, totalActive, analystVerdict
+  fmtB, savingsLabel, interestSublabel,
+  activeCh, totalActive, analystVerdict, rankedPicks, isDebtStable, gapClosedPct
 } from "./budget-model.js";
 import { app, $, flushHash, isMobileView } from "./state.js";
 import { openCardModal, closeCardModal, closeWinModal } from "./modals.js";
@@ -42,7 +42,7 @@ export function buildSummaryText(includeUrl = true) {
 
   const lines = [
     "🏛️ Balance the Budget (" + TARGET_YEAR + " Plan)" + (ch ? " · " + ch.n : ""),
-    bar + " " + (d36 <= 0 ? "Balanced!" : Math.round(closed) + "% of gap closed"),
+    bar + " " + (d36 <= 0 ? "Balanced!" : gapClosedPct(d36) + "% of gap closed"),
     "• " + TARGET_YEAR + " Deficit: " + (d36 <= 0 ? "+" + fmtB(-d36) + " surplus" : fmtB(d36)) + " (baseline " + baseDefTxt + ")",
     "• " + TARGET_YEAR + " Debt/GDP: " + Math.round(debtPct) + "% (baseline " + baseDebtRound + "%)",
     "• Mix: " + mixStr + " · Odds: " + tr.tier,
@@ -149,17 +149,12 @@ async function waitCardFonts() {
 }
 
 function getTopPicks(limit) {
-  return O
-    .filter(o => isOptionActive(o, app.S))
-    .map(o => ({ t: o.t, x: impact(o, app.S) }))
-    .filter(p => p.x !== 0)
-    .sort((a, b) => Math.abs(b.x) - Math.abs(a.x))
-    .slice(0, limit);
+  return rankedPicks(app.S).slice(0, limit);
 }
 
 // ---------- Desktop 1200x630 Card ----------
 export function renderDesktopCardCanvas() {
-  const { r, d36, debtPct, basePct, closed, tr, tot, totNet } = app.lastRun;
+  const { r, d36, debtPct, basePct, tr, tot, totNet } = app.lastRun;
   const cv = document.createElement("canvas");
   cv.width = 1200;
   cv.height = 630;
@@ -182,7 +177,7 @@ export function renderDesktopCardCanvas() {
   // Headline
   ctx.fillStyle = "#1b1f27";
   ctx.font = "700 54px " + FONT_UBUNTU;
-  ctx.fillText(d36 <= 0 ? "I Balanced the Budget" : Math.round(closed) + "% of the " + TARGET_YEAR + " Gap Closed", 64, 132);
+  ctx.fillText(d36 <= 0 ? "I Balanced the Budget" : gapClosedPct(d36) + "% of the " + TARGET_YEAR + " Gap Closed", 64, 132);
 
   // Subtitle
   ctx.fillStyle = "#5f6775";
@@ -239,7 +234,7 @@ export function renderDesktopCardCanvas() {
       k: TARGET_YEAR + " DEBT / GDP",
       v: Math.round(debtPct) + "%",
       n: "baseline " + bPctRound + "% · today ~100%",
-      col: debtPct <= 101 ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#b8861f" : "#1b1f27")
+      col: isDebtStable(debtPct) ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#b8861f" : "#1b1f27")
     },
     {
       k: savingsLabel(totNet, true),
@@ -383,7 +378,7 @@ export function renderMobileCardCanvas() {
   ctx.fillText(eyebrowTxt, padX, 74);
 
   // Bold Ubuntu Headline (52px)
-  const headlineTxt = balanced ? "I Balanced the Budget" : Math.round(closed) + "% of the " + TARGET_YEAR + " Gap Closed";
+  const headlineTxt = balanced ? "I Balanced the Budget" : gapClosedPct(d36) + "% of the " + TARGET_YEAR + " Gap Closed";
   ctx.fillStyle = "#1b1f27";
   fitFont(ctx, headlineTxt, innerW, 52, 36, "700", FONT_UBUNTU);
   ctx.fillText(headlineTxt, padX, 148);
@@ -448,7 +443,7 @@ export function renderMobileCardCanvas() {
       k: TARGET_YEAR + " DEBT / GDP",
       v: Math.round(debtPct) + "%",
       n: "baseline " + bPctRound + "% · today ~100%",
-      col: debtPct <= 101 ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#b8861f" : "#1b1f27")
+      col: isDebtStable(debtPct) ? "#2b8a57" : (debtPct < bPctRound - 0.5 ? "#b8861f" : "#1b1f27")
     },
     {
       k: savingsLabel(totNet, true),

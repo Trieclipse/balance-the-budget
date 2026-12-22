@@ -49,7 +49,7 @@ export async function handleOgMeta(request, env) {
 
     const title = plan.d36 <= 0
       ? `Balance the Budget: I balanced the ${targetYear} budget!${plan.ch ? ` (${plan.ch})` : ""}`
-      : `Balance the Budget: ${Math.round(plan.closed)}% of the ${targetYear} gap closed${plan.ch ? ` (${plan.ch})` : ""}`;
+      : `Balance the Budget: ${plan.closedPct}% of the ${targetYear} gap closed${plan.ch ? ` (${plan.ch})` : ""}`;
 
     const defText = plan.d36 <= 0
       ? `+${fmtB(-plan.d36)} surplus`

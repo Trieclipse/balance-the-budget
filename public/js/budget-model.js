@@ -208,7 +208,7 @@ export const O = [
   { id: "l_def", c: "law25", side: "spend", k: "defense", t: "Cancel the Law's Extra Defense Money", d: "Shipbuilding, missile defense and munitions.", b: 173, who: { corp: 0.60, net: 0.40 }, heat: 3, src: SRC_LAW },
   { id: "l_bord", c: "law25", side: "spend", k: "other", t: "Cancel the Law's Extra Border and Immigration Enforcement Money", d: "Border wall, detention and more agents.", b: 176, who: { net: 1 }, heat: 3, src: SRC_LAW },
   // Big ideas
-  { id: "ubi", c: "big", side: "spend", k: "other", t: "Universal Basic Income for Every Adult", d: "A monthly check to all ~265 million adults, raised with inflation. Every $100 a month adds about $566B to the 2036 deficit.", type: "slider", per: 36.3, min: 0, max: 1500, step: 100, def: 0, neg: 1, lab: v => "$" + v.toLocaleString("en-US") + "/mo", rough: 1, who: { mid: 0.45, net: 0.40, sen: 0.15 }, heat: 4, src: "Arithmetic: Census adult population × payment" },
+  { id: "ubi", c: "big", side: "spend", k: "other", t: "Universal Basic Income for Every Adult", d: "A monthly check to all ~265 million adults, raised with inflation. Every $100 a month adds about $571B to the 2036 deficit.", type: "slider", per: 36.3, min: 0, max: 1500, step: 100, def: 0, neg: 1, lab: v => "$" + v.toLocaleString("en-US") + "/mo", rough: 1, who: { mid: 0.45, net: 0.40, sen: 0.15 }, heat: 4, src: "Arithmetic: Census adult population × payment" },
   { id: "ubiph", offset: "ubi", c: "big", side: "spend", k: "other", t: "Phase the UBI Out Above $75K Single / $150K Married", d: "Higher earners pay it back through their taxes, which cuts the cost by roughly 30%. Does nothing unless the UBI slider is above $0.", fn: (S = {}) => Math.round(0.30 * 36.3 * (S.ubi || 0)), rough: 1, who: { hi: 0.80, mid: 0.20 }, heat: 2, src: "Rough share of adults above those incomes" },
   { id: "pubopt", c: "big", side: "spend", k: "medicaid", t: "Add a Government-Run Public Option to the ACA Marketplaces", d: "Pays providers near Medicare rates, so premiums run 7–8% below private plans. That lowers federal premium subsidies, so it actually saves money.", b: 400, rough: 1, who: { corp: 0.75, mid: -0.25 }, heat: 3, src: "Scaled from CBO's 2013 budget option ($158B over 2014–23)" },
   { id: "cfa", c: "big", g: "college", side: "spend", k: "other", t: "Tuition-Free Public College (College for All Act)", d: "Free tuition at public colleges for families under $300K and free community college for everyone. Washington pays at least 80%, states the rest.", b: -800, rough: 1, who: { mid: 0.55, net: 0.45 }, heat: 3, src: "Arithmetic: ~10M full-time public students × average tuition; the bill has no official score" },
@@ -226,7 +226,7 @@ export const PRESETS = [
   {
     id: "bargain",
     n: "Bipartisan Grand Bargain",
-    d: "A roughly 50/50 revenue and spending deal inspired by Simpson-Bowles and CRFB frameworks.",
+    d: "A roughly 60/40 revenue and spending deal inspired by Simpson-Bowles and CRFB frameworks.",
     set: { top4: 2, item15: true, ehi75: true, niit: true, corp: 25, carb: true, ss90: true, cpi: true, pi50: true, fra70: true, ma10: true, site: true, partb: true, defx: -5, ndd: -5, chain2: true }
   },
   {
@@ -288,6 +288,20 @@ export function fmt2036(b10, sign = false) {
   else if (a < 9.95) t = "$" + a.toFixed(1).replace(/\.0$/, "") + "B";
   else t = "$" + Math.round(a) + "B";
   return s + t;
+}
+
+// Goals and badges are judged on the same rounded figures the user sees on screen, so a
+// scoreboard reading "101%" always meets a "≤ 101%" target.
+export const STABLE_DEBT_PCT = 101;
+
+export function isDebtStable(debtPct) {
+  return Math.round(debtPct) <= STABLE_DEBT_PCT;
+}
+
+// Whole-number share of the 2036 gap closed. Only a balanced budget reads as 100%.
+export function gapClosedPct(d36) {
+  if (d36 <= 0) return 100;
+  return Math.max(0, Math.min(99, Math.round(((BASE_DEF_36 - d36) / BASE_DEF_36) * 100)));
 }
 
 export function savingsLabel(totNet, upper = false) {
@@ -460,7 +474,7 @@ export const CHALLENGES = [
     desc: "All options open. Stop the debt from growing faster than the economy.",
     lock: () => false,
     check: (r, d36, debtPct) => ({
-      ok: debtPct <= 101,
+      ok: isDebtStable(debtPct),
       txt: "2036 Debt/GDP: " + Math.round(debtPct) + "% (target ≤ 101%)"
     })
   },
@@ -769,7 +783,7 @@ export function analystVerdict(S = {}, r = null, tr = null) {
   const revPct = Math.round(revShare * 100);
   const cutPct = 100 - revPct;
   const closed = Math.max(0, ((BASE_DEF_36 - d36) / BASE_DEF_36) * 100);
-  const closedPct = Math.round(closed);
+  const closedPct = gapClosedPct(d36);
   const closedTxt = closed > 0 && closedPct === 0 ? "under 1%" : closedPct + "%";
   const totNet = run.tot + run.totInt;
 
@@ -779,13 +793,13 @@ export function analystVerdict(S = {}, r = null, tr = null) {
 
   if (d36 <= 0) {
     if (revShare >= 0.7 && !hasMidTax) {
-      return "Balanced! Closing the " + TARGET_YEAR + " gap on high-earner and corporate taxes alone (" + revPct + "% revenue) cuts debt to " + debtRound + "% of GDP, though economists warn of steep base-erosion risk.";
+      return "Balanced! Closing the " + TARGET_YEAR + " gap mostly with high-earner and corporate taxes (" + revPct + "% revenue) cuts debt to " + debtRound + "% of GDP, though economists warn of steep base-erosion risk.";
     }
     if (revShare >= 0.7) {
       return "Balanced! Your tax-led plan (" + revPct + "% revenue) relies on broad-based taxes to close the " + TARGET_YEAR + " gap, lowering debt to " + debtRound + "% of GDP and saving " + fmtB(run.totInt) + " in interest.";
     }
     if (revShare <= 0.3 && !hasEntCut) {
-      return "Balanced! Eliminating the " + TARGET_YEAR + " deficit via discretionary cuts alone (" + cutPct + "% cuts) pulls debt to " + debtRound + "% of GDP—a historically steep squeeze outside Social Security and Medicare.";
+      return "Balanced! Eliminating the " + TARGET_YEAR + " deficit mostly with cuts outside Social Security and Medicare (" + cutPct + "% cuts) pulls debt to " + debtRound + "% of GDP—a historically steep squeeze on everything else.";
     }
     if (revShare <= 0.3) {
       return "Balanced! Your spending-cut plan (" + cutPct + "% cuts, including entitlements) closes the " + TARGET_YEAR + " gap and lowers debt to " + debtRound + "% of GDP, saving " + fmtB(run.totInt) + " in interest.";
@@ -812,7 +826,7 @@ export function analystVerdict(S = {}, r = null, tr = null) {
     return "You've closed " + closedTxt + " of the gap—small targeted changes barely dent a $20T shortfall compared to major tax brackets, healthcare, or retirement levers.";
   }
 
-  if (tarImpact > 0 && run.rev10 > 0 && tarImpact >= 0.4 * run.rev10 && closed < 80) {
+  if (tarImpact > 0 && run.rev10 > 0 && tarImpact >= 0.4 * tot && closed < 80) {
     return "You've closed " + closedTxt + " of the gap leaning heavily on tariffs—even a 10% universal tariff covers less than a tenth of the 10-year shortfall.";
   }
 
@@ -821,10 +835,10 @@ export function analystVerdict(S = {}, r = null, tr = null) {
   }
 
   if (revShare <= 0.35 && !hasEntCut) {
-    return "You've closed " + closedTxt + " of the gap with discretionary cuts alone. Because Social Security, Medicare, and interest drive over half the budget, balancing without touching entitlements or taxes is nearly impossible.";
+    return "You've closed " + closedTxt + " of the gap mostly with cuts outside Social Security and Medicare. Because those two plus interest drive over half the budget, balancing without touching them or taxes is nearly impossible.";
   }
 
-  if (debtPct <= 101) {
+  if (isDebtStable(debtPct)) {
     return "You've stabilized " + TARGET_YEAR + " debt at " + debtRound + "% of GDP (" + closedTxt + " of the gap closed)—many economists treat stabilizing debt-to-GDP as a realistic milestone even without hitting $0.";
   }
 
@@ -916,6 +930,23 @@ export function serializePlanParam(S = {}, curCh = null) {
   return parts.join(",");
 }
 
+// Largest policy effects first, netting offsets (e.g. the UBI phase-out) into the policy they modify.
+// Used by the downloadable cards and the link-preview image so the same plan always shows the same picks.
+export function rankedPicks(S = {}) {
+  const nets = netImpacts(S);
+  return Object.keys(nets)
+    .filter(id => nets[id] && BY[id])
+    .map(id => {
+      let t = BY[id].t;
+      if (id === "wt") {
+        const w = wState(S);
+        t = `${t} (${w.rate}%${w.sur ? ` / +${w.sur}% >$1B` : ""})`;
+      }
+      return { id, t, x: nets[id] };
+    })
+    .sort((a, b) => Math.abs(b.x) - Math.abs(a.x));
+}
+
 export function scorePlan(raw) {
   const { S, curCh } = parsePlanParam(raw);
   const chObj = activeCh(curCh);
@@ -925,22 +956,7 @@ export function scorePlan(raw) {
   const r = compute(S);
   const tr = computeTradeoffs(S, r);
   const verdict = analystVerdict(S, r, tr);
-  const nets = netImpacts(S);
-
-  const picks = [];
-  for (const id of Object.keys(nets)) {
-    const x = nets[id];
-    if (!x) continue;
-    const o = BY[id];
-    if (!o) continue;
-    let t = o.t;
-    if (id === "wt") {
-      const w = wState(S);
-      t = `${o.t} (${w.rate}%${w.sur ? ` / +${w.sur}% >$1B` : ""})`;
-    }
-    picks.push({ id, t, x });
-  }
-  picks.sort((a, b) => Math.abs(b.x) - Math.abs(a.x));
+  const picks = rankedPicks(S);
 
   const tot = r.tot;
   const totInt = r.totInt;
@@ -963,13 +979,14 @@ export function scorePlan(raw) {
     debtPct,
     basePct,
     closed,
+    closedPct: gapClosedPct(d36),
     def: r.def,
     rev10: r.rev10,
     spe10: r.spe10,
     revPct,
     spePct,
     mixTot,
-    pickCount: picks.length,
+    pickCount: totalActive(S),
     topPicks: picks.slice(0, 4),
     savingsLbl: savingsLabel(totNet),
     interestTxt: interestSublabel(totInt),

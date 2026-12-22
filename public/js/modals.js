@@ -1,6 +1,6 @@
 // Accessible focus-trapped modals (#winModal, #cardModal), scroll lock, and Undo #toast.
 import {
-  BASE_DEF_36, TARGET_YEAR, fmtB, savingsLabel
+  BASE_DEF_36, TARGET_YEAR, fmtB, savingsLabel, isDebtStable
 } from "./budget-model.js";
 import { app, $, getCardActionLabel } from "./state.js";
 
@@ -130,7 +130,7 @@ export function openWinModal(kind, chObj, run, badges, hooks = {}) {
   }
 
   const defColor = d36 <= 0 ? "var(--green)" : "var(--red)";
-  const debtColor = debtPct <= 101 ? "var(--green)" : (debtPct < basePct - 0.5 ? "var(--gold)" : "var(--ink)");
+  const debtColor = isDebtStable(debtPct) ? "var(--green)" : (debtPct < basePct - 0.5 ? "var(--gold)" : "var(--ink)");
   const savColor = totNet > 0.5 ? "var(--green)" : (totNet < -0.5 ? "var(--red)" : "var(--ink)");
 
   const statsEl = $("winStats");

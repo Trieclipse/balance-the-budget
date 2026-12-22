@@ -2,7 +2,7 @@
 import {
   BASE_YEAR, TARGET_YEAR, YEARS, BASE_DEF, DEBT0, GDP0, GDP,
   REV_META, SPE_META, PRESETS, WHO_GROUPS,
-  fmtB, compute, computeTradeoffs, analystVerdict, netImpacts
+  fmtB, compute, computeTradeoffs, analystVerdict, netImpacts, isDebtStable, FY26_ACTUALS
 } from "./budget-model.js";
 import { app, $, flushHash } from "./state.js";
 
@@ -314,7 +314,7 @@ export function renderDebtChart(svgEl, tipEl, r, { compact = false, compareRun =
     const cy = y(mine[i]);
     let tipText;
     if (i === 0) {
-      tipText = "FY" + yr + " · Debt " + Math.round(mine[0]) + "% of GDP (~$32T) · Starting actuals";
+      tipText = "FY" + yr + " · Debt ~" + FY26_ACTUALS.debtPct + "% of GDP (~$32T) · Starting actuals";
     } else {
       const d = r.def[i - 1];
       const defTxt = d <= 0 ? "Surplus +" + fmtB(-d) : "Deficit " + fmtB(d);
@@ -665,8 +665,8 @@ export function renderMixAndBadges(r, d36, g36, debtPct) {
   const B = [
     ["Balanced by " + TARGET_YEAR, d36 <= 0],
     ["Deficit Under 3% of GDP", d36 / g36 <= 0.03],
-    ["Debt Stops Growing vs. GDP", debtPct <= 101],
-    ["Bent the Curve: Debt Below 110%", debtPct < 110],
+    ["Debt Stops Growing vs. GDP", isDebtStable(debtPct)],
+    ["Bent the Curve: Debt Below 110%", Math.round(debtPct) < 110],
     ["Interest Bill Under $1.5T", r.spe36.interest < 1500],
     ["Bipartisan-ish: At Least 30% From Each Side", tot > 0 && r.rev10 / tot >= 0.3 && r.spe10 / tot >= 0.3],
     ["Big Spender: Added $2T+ in Costs", cost >= 2000]

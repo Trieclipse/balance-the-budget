@@ -7,6 +7,7 @@ import {
   fmtB,
   savingsLabel,
   interestSublabel,
+  isDebtStable,
   BASE_DEF,
   BASE_DEF_36,
   BASE_DEBT_PCT,
@@ -288,7 +289,7 @@ function statCard(label, value, valueColor, sub) {
   );
 }
 
-const OG_CACHE_VERSION = "v3";
+const OG_CACHE_VERSION = "v4";
 
 export async function renderOgImage(request, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -330,7 +331,7 @@ export async function renderOgImage(request, ctx) {
 
   const headline = plan.d36 <= 0
     ? "I Balanced the Budget"
-    : `${Math.round(plan.closed)}% of the ${targetYear} Gap Closed`;
+    : `${plan.closedPct}% of the ${targetYear} Gap Closed`;
 
   const eyebrow = plan.ch
     ? `BALANCE THE BUDGET · ${plan.ch.toUpperCase()}`
@@ -346,7 +347,7 @@ export async function renderOgImage(request, ctx) {
 
   const debtVal = `${Math.round(plan.debtPct)}%`;
   const debtSub = `baseline ${basePct}% · today ~100%`;
-  const debtCol = plan.debtPct <= 101 ? "#2b8a57" : (plan.debtPct < basePct - 0.5 ? "#b8861f" : "#1b1f27");
+  const debtCol = isDebtStable(plan.debtPct) ? "#2b8a57" : (plan.debtPct < basePct - 0.5 ? "#b8861f" : "#1b1f27");
 
   const totNet = plan.tot + plan.totInt;
   const savTitle = savingsLabel(totNet, true);
